@@ -141,6 +141,11 @@ try {
     if ($LASTEXITCODE -eq 3) { Fail "runtime write ratchet NOT CONFIRMED (exit 3) -- see the unresolved targets above." }
     if ($LASTEXITCODE -ne 0) { Fail "runtime write ratchet failed (see findings above)." }
 
+    Write-Host "==> glossary ratchet (no new use of an avoided word)..." -ForegroundColor Cyan
+    & $python "scripts/glossary_ratchet.py"
+    if ($LASTEXITCODE -eq 3) { Fail "glossary ratchet NOT CONFIRMED (exit 3) -- it could not read a glossary, a file or the tree." }
+    if ($LASTEXITCODE -ne 0) { Fail "glossary ratchet failed (see findings above)." }
+
     # Runtime write probe, first half: what already sits untracked or ignored under the code
     # folders, so the probe after the suites names only what they wrote.
     $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
