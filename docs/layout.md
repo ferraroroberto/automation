@@ -23,7 +23,7 @@ Each of these sits under the preset's `tools/` root because the repo is a grab-b
 | `tools/audio/` | Audio extraction, normalisation, trimming, OGG→MP3 conversion, transcript collation |
 | `tools/excel/` | Excel automation |
 | `tools/excel/accounting_stripe/` | Stripe accounting CSV structure comparison |
-| `tools/google/` | Gmail, Drive and Google Photos automation, with the shared `_auth.py` |
+| `tools/google/` | Weekly Google Photos album and its Gmail draft, through the web UIs |
 | `tools/html/` | Standalone HTML utilities (countdown timer, settings demo) |
 | `tools/html/assets/` | Images the HTML pages use |
 | `tools/image/` | Image formatting, resizing, collage, PDF/HEIC conversion, photo archive, illustration distribution |

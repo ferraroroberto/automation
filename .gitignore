@@ -9,6 +9,8 @@
 tools/parking/.browser-profile/
 tools/parking/state/
 tools/parking/logs/
+# tools/google credential, token and config names stay ignored although no tool
+# reads most of them: a copy left in a checkout must never be committed
 tools/google/config.json
 tools/google/config_gmail_drive.json
 tools/google/config_weekly_photo.json

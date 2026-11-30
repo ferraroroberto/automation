@@ -50,8 +50,6 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 
 All thirty must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
 
-Conditional: after changing `tools/google/gmail_drive_automation.py`, also run its offline diagnostics (they import the module and call its `build_sheet_row()` and `filter_new_emails()`) — `cd tools\google && ..\..\.venv\Scripts\python.exe diag_gmail_drive.py`. Must run from inside `tools/google/`; its sample-config lookup is CWD-relative and resolves wrong from the repo root.
-
 ## Where code goes
 
 [`docs/layout.md`](docs/layout.md) lists every top-level folder and subpackage and says where new code and tests go. Tests live under `tests/<domain>/`, mirroring the tool path, never beside the code.
@@ -70,7 +68,7 @@ Nine ratchets gate the verification run, in the order listed above. Each `script
 
 ## Internal architecture
 
-[`docs/architecture.mmd`](docs/architecture.mmd) is a hand-authored Mermaid diagram of this repo's internal structure — the domain folders, shared per-domain helpers (`tools/google/_auth.py`, `tools/notion/utils.py`), and the external services each domain talks to. Update it in the same PR as any material structural change: a new domain folder, a shared helper added/moved, a script relocated. Not auto-generated, not covered by any test suite.
+[`docs/architecture.mmd`](docs/architecture.mmd) is a hand-authored Mermaid diagram of this repo's internal structure — the domain folders, shared per-domain helpers (`tools/notion/utils.py`), and the external services each domain talks to. Update it in the same PR as any material structural change: a new domain folder, a shared helper added/moved, a script relocated. Not auto-generated, not covered by any test suite.
 
 ## Naming
 
