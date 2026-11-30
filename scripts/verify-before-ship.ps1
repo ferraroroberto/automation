@@ -1,7 +1,7 @@
 # Pre-ship verification gate.
 #
 # Runs the pipeline documented in CLAUDE.md's "Verification" section as one
-# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, comment, conventions, request budget and runtime write ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
+# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, comment, conventions, request budget, runtime write and personal data ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
 #
 # Usage:
 #   C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -File scripts/verify-before-ship.ps1
@@ -145,6 +145,15 @@ try {
     & $python "scripts/glossary_ratchet.py"
     if ($LASTEXITCODE -eq 3) { Fail "glossary ratchet NOT CONFIRMED (exit 3) -- it could not read a glossary, a file or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "glossary ratchet failed (see findings above)." }
+
+    # Opt-in via .fleet.toml [personal_data_ratchet]. Exit 1 is a file whose count of personal-data
+    # hits (local user path, email, handle, term-list word) rose above its baseline; exit 3 is "not
+    # confirmed" (no term list on this machine, git unusable, a file it cannot read). Findings name
+    # file, line and rule, never the matched text. Every non-zero exit fails.
+    Write-Host "==> personal data ratchet..." -ForegroundColor Cyan
+    & $python "scripts/personal_data_ratchet.py"
+    if ($LASTEXITCODE -eq 3) { Fail "personal data ratchet NOT CONFIRMED (exit 3) -- a rule is unknown (no term list) or the tree could not be read." }
+    if ($LASTEXITCODE -ne 0) { Fail "personal data ratchet failed (see findings above)." }
 
     # Runtime write probe, first half: what already sits untracked or ignored under the code
     # folders, so the probe after the suites names only what they wrote.
