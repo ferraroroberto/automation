@@ -2,24 +2,16 @@
 
 ## 🚀 Overview
 
-This folder holds two Google automations — Gmail→Drive email tracking (Google APIs) and a weekly Google Photos album sharer for the kids (web UIs) — plus the diagnostic helpers used with them.
+This folder holds one Google automation, a weekly Google Photos album sharer for the kids, driven through the web UIs.
 
 ## 📚 Documentation
 
-- [`gmail_drive_automation.md`](gmail_drive_automation.md) — monitors Gmail for emails matching a search query and logs new ones (subject, date, from, content preview) into a Google Sheet in Drive, skipping ones already recorded.
-- [`photos_weekly_album.md`](photos_weekly_album.md) — builds the week's (Saturday–Friday) Google Photos album by driving the Photos web UI with Playwright in real Chrome, leaving screenshots out, then shares it by link and saves a Gmail draft to the configured list (sent only with `--send`; Gmail helper: `gmail_web.py`); run as `python -m tools.google.photos_weekly_album` from the repo root, or on Saturday mornings by the app-launcher job `run_photos_weekly_album.bat` (`photos_weekly_album_job.py`), which sends a Telegram message with the outcome. Replaces the earlier Photos Library API script, which stopped working in March 2025 when the API could no longer see the whole library.
-- [`diag_check_google_config.md`](diag_check_google_config.md) — describes `diag_check_google_config.py`, a diagnostic that checks gcloud project/account, the credentials and token files named in the gmail_drive config, and live Gmail/Drive auth in one pass.
+- [`photos_weekly_album.md`](photos_weekly_album.md) — builds the week's (Saturday–Friday) Google Photos album by driving the Photos web UI with Playwright in real Chrome, leaving screenshots out, then shares it by link and saves a Gmail draft to the configured list (sent only with `--send`; Gmail helper: `gmail_web.py`); run as `python -m tools.google.photos_weekly_album` from the repo root, or on Saturday mornings by the app-launcher job `run_photos_weekly_album.bat` (`photos_weekly_album_job.py`), which sends a Telegram message with the outcome. The Google Photos Library API cannot see the whole library or share albums, which is why this drives a browser.
 
-## 🔧 Setup & diagnostic helpers
+## 🔐 Google access
 
-The `diag_*` scripts in this folder aren't automations themselves — they're one-shot diagnostics, not part of a pytest test tier.
+| Script | How it reaches Google | OAuth client and scopes |
+| --- | --- | --- |
+| `photos_weekly_album.py`, `photos_weekly_album_job.py`, `gmail_web.py` | a dedicated Chrome profile signed in by hand | none |
 
-### `diag_gmail_drive.py`
-
-Offline diagnostic suite for `gmail_drive_automation.py` — makes no Google API calls and needs no credentials. It runs three checks: that `config_gmail_drive.json.sample` exists and contains the `auth`/`spreadsheet`/`gmail`/`settings` sections the automation expects; that the module's real `build_sheet_row()` turns mock email dicts into the correct 4-column row with content truncated to 100 characters plus `...`; and that its real `filter_new_emails()` drops duplicate emails (by stripped subject, header row ignored) from a mock incoming batch. Exits 0 only if all three pass.
-
-Run it after changing `gmail_drive_automation.py`'s data-processing logic (row building, dedup, or spreadsheet-shape assumptions), or as a fast sanity check before scheduling a run, since it needs no network access or live credentials:
-
-```bash
-..\..\.venv\Scripts\python.exe diag_gmail_drive.py
-```
+Nothing here holds an OAuth client or a token. A script that needs a Google API uses the fleet's shared client through project-scaffolding's vendored `google_oauth` component, with its own token and the narrowest scope the component offers; sending mail and full mailbox access are not among them.

@@ -41,17 +41,10 @@ flowchart TB
   STEALTH -.->|imported by| SYSTEM
 
   subgraph googlebox["tools/google/"]
-    GAUTH["_auth.py\nshared OAuth token/config loader"]
-    GMAIL["gmail_drive_automation.py"]
     GALBUM["photos_weekly_album.py\nweekly album, share link + Gmail draft via the web UIs (Playwright)"]
     GJOB["photos_weekly_album_job.py\nSaturday app-launcher job: run the album, notify the outcome"]
     GMWEB["gmail_web.py\nGmail web drafts/sends by exact subject"]
-    GDIAG["diag_gmail_drive.py"]
   end
-  GAUTH --> GMAIL
-  GDIAG --> GMAIL
-  ENV --> GAUTH
-  GMAIL --> GAPIS["Gmail / Drive APIs"]
   STEALTH --> GALBUM
   GALBUM --> GPWEB["Google Photos web UI"]
   GALBUM --> GMWEB

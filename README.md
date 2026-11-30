@@ -16,7 +16,7 @@ automation/
 └── 📁 tools/           # One folder per tool domain
     ├── 📁 audio/       # Audio recording, transcription, and conversion tools
     ├── 📁 excel/       # Excel automation (e.g. Stripe accounting)
-    ├── 📁 google/      # Gmail, Drive, and Google Photos automation
+    ├── 📁 google/      # Weekly Google Photos album and its Gmail draft
     ├── 📁 html/        # HTML utilities (e.g. countdown timer)
     ├── 📁 image/       # Image processing, formatting, and Instagram tools
     ├── 📁 linkedin/    # LinkedIn reverse-image search, profile opening, and profile data extraction
@@ -30,7 +30,7 @@ automation/
 
 [`docs/layout.md`](docs/layout.md) says what each folder and subpackage holds and where new code and tests go; the structure ratchet in the gate enforces it.
 
-[`docs/architecture.mmd`](docs/architecture.mmd) is the hand-authored Mermaid diagram of how those folders relate — the domain folders, the shared per-domain helpers (`tools/google/_auth.py`, `tools/notion/utils.py`), and the external services each domain talks to. `CLAUDE.md` requires it be updated in the same PR as any structural change.
+[`docs/architecture.mmd`](docs/architecture.mmd) is the hand-authored Mermaid diagram of how those folders relate — the domain folders, the shared per-domain helpers (`tools/notion/utils.py`), and the external services each domain talks to. `CLAUDE.md` requires it be updated in the same PR as any structural change.
 
 Configuration uses a root `.env` file (see [Configuration](#️-configuration)); copy from `.env.sample` if present.
 
@@ -159,11 +159,8 @@ Full per-script reference: [`tools/text/README.md`](tools/text/README.md).
 
 ### ☁️ Google Integration (`tools/google/`)
 
-**Gmail, Drive & Photos**
-- **`gmail_drive_automation.py`** - Gmail and Google Drive automation — see [`tools/google/gmail_drive_automation.md`](tools/google/gmail_drive_automation.md)
+**Photos & Gmail (web UIs)**
 - **`photos_weekly_album.py`** - Builds the weekly Google Photos album, shares it by link and drafts the email to a configured list through the web UIs (Playwright, real Chrome; sends only with `--send`); `photos_weekly_album_job.py` runs it as the Saturday-morning app-launcher job and sends a Telegram message with the outcome — see [`tools/google/photos_weekly_album.md`](tools/google/photos_weekly_album.md)
-- **`diag_gmail_drive.py`** - Offline diagnostic for the Gmail/Drive automation — see [`tools/google/README.md`](tools/google/README.md)
-
 ### 📊 Excel Automation (`tools/excel/`)
 
 - **`accounting_stripe/`** - Stripe accounting and Excel workflows
@@ -309,7 +306,7 @@ python -m venv .venv
 ## 🔒 Secrets
 
 - API keys, tokens, and machine-local paths live in the root `.env` (git-ignored); `.env.sample` documents the keys.
-- `client_secret.json` and `token.json` under `tools/google/` are credentials — never commit them.
+- No tool here holds a Google OAuth client or token ([`tools/google/README.md`](tools/google/README.md)); the ignore rules for such files under `tools/google/` keep any copy left in a checkout out of git.
 - Git author email is pinned to the GitHub noreply address; see [`docs/git-author-email.md`](docs/git-author-email.md).
 
 ## 🧪 Conventions
