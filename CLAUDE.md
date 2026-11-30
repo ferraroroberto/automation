@@ -26,6 +26,7 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe scripts\conventions_ratchet.py
 & .\.venv\Scripts\python.exe scripts\request_budget_ratchet.py
 & .\.venv\Scripts\python.exe scripts\glossary_ratchet.py
+& .\.venv\Scripts\python.exe scripts\personal_data_ratchet.py
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/scripts -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/system/foldersearcher -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/system -p "test_*.py"
@@ -48,7 +49,7 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m pytest -q tests/parking
 ```
 
-All thirty must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
+All thirty-two must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
 
 ## Where code goes
 
@@ -65,6 +66,8 @@ Nine ratchets gate the verification run, in the order listed above. Each `script
 - **Comment:** counts issue references in the comments of product code (`.py`, `.js`, `.css`, `.ps1`; tests and vendored scripts are left out). A comment states the present-tense why; the history lives in the issue and `git log`.
 - **Conventions:** three `ast` rules, `no-window` (a `subprocess` spawn passes `creationflags=`, which here means `no_window.NO_WINDOW`), `no-drive-path` (no hardcoded drive-letter path in a string) and `subprocess-timeout` (a blocking `subprocess.run`/`call`/`check_*` passes `timeout=`, sized to the call, with the `TimeoutExpired` path reporting its own error; the exempt marker fits only a foreground runner that serves until stopped). A legitimate exception keeps a reasoned `# <rule>-exempt: <why>` marker on the call. The other rules stay off: no `app/` or `src/` folder (`logging-not-print`), no constant-time compare helper (`secret-compare`), no git wrapper (`git-wrapper`).
 - **Request budget:** counts polling and background-loop waste per file and rule: a fixed-rate browser poll, a poll interval under 2 s, an unwatched server loop (a `while` that sleeps under 5 s, sleeps an unfixed interval or spawns a program each pass), a directory scan in a request handler, `asyncio.to_thread` / `run_in_executor(None, ...)` on the default pool, and a web app without the timing middleware. This repo serves no HTTP, so only `unwatched-loop` applies, and every loop the tools run is declared in `.fleet.toml` under `[[request_budget.loops]]` with its interval and reason. A new loop that must run while nobody is viewing gets the same declaration (the function key is the enclosing `Class.method`), or carries a reasoned `# request-budget-exempt: <why>` marker. `scan-per-request` is off (no `handler_dirs`: there are no request handlers).
+
+The personal data ratchet (`scripts/personal_data_ratchet.py`) also gates the run, and its baseline records existing hits that may only shrink. It reads a machine-local term list; with none to read it reports exit 3. A finding names file, line and rule only: never print, quote or commit a listed term.
 
 ## Internal architecture
 
