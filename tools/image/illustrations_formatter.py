@@ -27,6 +27,7 @@ import logging
 import os
 import sys
 import time
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -497,10 +498,16 @@ class IllustrationsFormatter:
 
         self.logger.info(f"Found {total} image(s) to process")
         successful = failed = skipped = 0
+        stem_counts = Counter(p.stem.lower() for p in image_files)
 
         for idx, img_path in enumerate(image_files, 1):
             try:
-                out = dest_path / img_path.name
+                # Every save path writes PNG data. Sources that share a stem keep their
+                # extension in the name so that one cannot hide or overwrite another.
+                name = img_path.stem
+                if stem_counts[name.lower()] > 1 and img_path.suffix.lower() != '.png':
+                    name = f"{name}_{img_path.suffix[1:].lower()}"
+                out = dest_path / f"{name}.png"
                 if out.exists():
                     try:
                         with Image.open(out) as ex:

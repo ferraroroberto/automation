@@ -77,7 +77,7 @@ class WordToMarkdownConverter:
         if match:
             heading_level = int(match.group(1))
 
-        has_title = 'title' in style_name
+        has_title = style_name == 'title'
         logger.debug(
             f"🔎 style_name='{style_name}' | heading_level={heading_level} | has_title={has_title}"
         )

@@ -46,6 +46,13 @@ class ResumeTests(unittest.TestCase):
     def test_fresh_download_writes_the_body(self):
         self.assertEqual(_download(_FakeResponse(200, b"hello"), b""), b"hello")
 
+    def test_stream_without_content_length_finishes_after_one_request(self):
+        response = _FakeResponse(200, b"hello")
+        response.headers = {}
+        # A retry sleeps first, so failing the sleep ends what would otherwise loop forever.
+        with mock.patch.object(video_download.time, "sleep", side_effect=AssertionError("re-requested")):
+            self.assertEqual(_download(response, b""), b"hello")
+
 
 if __name__ == "__main__":
     unittest.main()

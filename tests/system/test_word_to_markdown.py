@@ -52,5 +52,17 @@ class ConversionFailureTests(unittest.TestCase):
         self.assertIn("Hello from a synthetic document", source.with_suffix(".md").read_text(encoding="utf-8"))
 
 
+class HeadingStyleTests(unittest.TestCase):
+    def _markdown(self, style: str) -> str:
+        paragraph = Document().add_paragraph("Synthetic line", style=style)
+        return w2m.WordToMarkdownConverter()._paragraph_to_markdown(paragraph)
+
+    def test_title_style_is_a_level_one_heading(self):
+        self.assertEqual(self._markdown("Title"), "# Synthetic line\n\n")
+
+    def test_subtitle_style_stays_a_paragraph(self):
+        self.assertEqual(self._markdown("Subtitle"), "Synthetic line\n\n")
+
+
 if __name__ == "__main__":
     unittest.main()

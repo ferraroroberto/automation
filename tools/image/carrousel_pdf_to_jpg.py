@@ -13,6 +13,7 @@ module's own docstring / ``README_PDF_Converter.md`` for its side.
 
 import logging
 import os
+import re
 import sys
 import tkinter as tk
 from pathlib import Path
@@ -50,9 +51,11 @@ def clean_up_existing_images(folder_path: str, pdf_name: str) -> Tuple[List[str]
     """Delete existing JPG images that match the PDF file name and the naming convention in the specified folder."""
     deleted_files = []
     failed_deletions = []
+    # The folder is shared by every PDF beside it, so only this PDF's page images match.
+    page_image = re.compile(re.escape(pdf_name) + r"_P\d+\.jpg")
 
     for filename in os.listdir(folder_path):
-        if filename.startswith(pdf_name) and filename.endswith(".jpg"):
+        if page_image.fullmatch(filename):
             file_path = os.path.join(folder_path, filename)
             try:
                 os.remove(file_path)
