@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 List all saved Wi-Fi networks and passwords on Windows.
-Outputs to console and saves wifi_export.json next to this script
-(wifi_passwords.json is this tool's own config file, not the export).
+Outputs to console and saves wifi_export.json in the machine-local runtime folder
+(runtime_files.runtime_data_dir()): the export holds clear-text passwords and writes
+inside the checkout are refused. wifi_passwords.json is this tool's own config, not
+the export.
 
 Usage:
     python wifi_passwords.py
@@ -168,6 +170,7 @@ def save_json(rows: List[Dict[str, Any]], output_file: str, config: Dict[str, An
         }
     
     try:
+        runtime_files.make_dirs(Path(output_file).resolve().parent)
         with runtime_files.open_for_write(output_file, "w", encoding="utf-8") as f:
             json.dump(
                 output_data, 
@@ -242,15 +245,15 @@ Examples:
             """
         )
         
-        # The config default is a bare filename; resolve it next to this script so
-        # the export always lands in a predictable place regardless of the caller's
-        # current directory. A user-supplied --output stays relative to the CWD, as
-        # is normal for an explicit CLI argument.
-        default_output_path = str(SCRIPT_DIR / config["default_output"]) if not os.path.isabs(config["default_output"]) else config["default_output"]
+        # The config default is a bare filename; resolve it in the runtime folder so
+        # the export lands in a predictable place outside the checkout. An absolute
+        # default is kept as is, and a user-supplied --output stays relative to the
+        # CWD, as is normal for an explicit CLI argument.
+        default_output_path = str(runtime_files.runtime_data_dir() / config["default_output"])
         parser.add_argument(
             "--output", "-o",
             default=default_output_path,
-            help=f"Output JSON file path (default: {config['default_output']}, next to this script)"
+            help=f"Output JSON file path (default: {default_output_path.replace('%', '%%')})"
         )
         
         parser.add_argument(

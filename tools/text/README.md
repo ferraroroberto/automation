@@ -35,7 +35,7 @@ Regex patterns are loaded from `cleaning_patterns.json` in the same directory as
 | `emails` | `user@domain.tld`-shaped strings |
 | `ips` | dotted-quad IPv4 addresses |
 | `urls` | `http://` / `https://` URLs |
-| `secrets` | `api_key`/`token`/`secret`/`password`/`pw`/`pwd`/`auth` (case-insensitive) followed by a `=`/`:`/quote-delimited value |
+| `secrets` | `api_key`/`token`/`secret`/`password`/`pw`/`pwd`/`auth` (case-insensitive) followed by a `=`/`:`/quote-delimited value, redacted up to the next whitespace |
 | `services` | a fixed list of internal service names (`internal_db`, `prod_db`, `auth_service`, `user_service`, `admin_service`, `payment_service`) |
 | `numbers` | runs of 5+ digits |
 | `guids` | standard 8-4-4-4-12 hex GUID/UUID format |

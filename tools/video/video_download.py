@@ -161,9 +161,8 @@ def download_direct_url(url, output_path, filename, status_callback=None, progre
                 resuming = existing_file_size > 0 and response.status_code == 206
                 if not resuming:
                     existing_file_size = 0
-                total_size = int(response.headers.get('content-length', 0)) + existing_file_size
-                if total_size == 0:
-                    total_size = existing_file_size
+                content_length = response.headers.get('content-length')
+                total_size = int(content_length) + existing_file_size if content_length else 0
                 block_size = 8192
                 if status_callback:
                     status_callback(f"Downloading: {url[:50]}...")
@@ -172,7 +171,8 @@ def download_direct_url(url, output_path, filename, status_callback=None, progre
                         f.write(data)
                         if total_size > 0 and progress_callback:
                             progress_callback(min(100.0, 100.0 * f.tell() / total_size))
-                if total_size > 0 and os.path.getsize(output_file) >= total_size:
+                # With no declared length, a stream that ended without an error is the whole file.
+                if total_size == 0 or os.path.getsize(output_file) >= total_size:
                     if progress_callback:
                         progress_callback(100)
                     if status_callback:

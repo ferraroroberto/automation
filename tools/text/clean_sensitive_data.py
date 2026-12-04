@@ -68,7 +68,7 @@ class DataCleanerBase:
             "emails": r'[\w\.-]+@[\w\.-]+\.\w+',
             "ips": r'\b\d{1,3}(?:\.\d{1,3}){3}\b',
             "urls": r'https?:\/\/[^\s]+',
-            "secrets": r'(?i)(api[_-]?key|token|secret|password|pw|pwd|auth)[\'"\s:=]+[A-Za-z0-9\-_\.]+',
+            "secrets": r'(?i)(api[_-]?key|token|secret|password|pw|pwd|auth)[\'"\s:=]+\S+',
             "services": r'\b(internal_db|prod_db|auth_service|user_service|admin_service|payment_service)\b',
             "numbers": r'\b\d{5,}\b',
             "guids": r'\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'
