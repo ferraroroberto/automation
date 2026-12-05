@@ -70,3 +70,6 @@ tools/linkedin/profiles_data_extractor/common/linkedin_profiles_data.json
 tools/notion/journal_automation.json
 tools/notion/sample_illustrations.json
 tools/system/foldersearcher/foldersearcher.json
+
+# Launcher scratch (pasted images and uploads written into the project folder)
+.launcher-tmp/
