@@ -10,6 +10,10 @@ from datetime import datetime
 from tkinter import filedialog, messagebox, ttk
 from typing import Any, List
 
+# NTFS formats volumes up to 16 TB with 4 KB clusters by default. It is assumed rather than read
+# from the volume: it only shapes the estimate for a file whose GetCompressedFileSizeW call failed.
+ASSUMED_CLUSTER_BYTES = 4096
+
 
 class TreeSizeAnalyzer:
     def __init__(self) -> None:
@@ -76,8 +80,8 @@ class TreeSizeAnalyzer:
                     file_size = stat.st_size
                     if file_size == 0:
                         return 0
-                    cluster_size = self.get_cluster_size(os.path.dirname(path))
-                    return ((file_size + cluster_size - 1) // cluster_size) * cluster_size
+                    clusters = (file_size + ASSUMED_CLUSTER_BYTES - 1) // ASSUMED_CLUSTER_BYTES
+                    return clusters * ASSUMED_CLUSTER_BYTES
             except Exception as e:
                 logging.debug(f"Error getting disk space for {path}: {e}")
         return os.path.getsize(path) if os.path.exists(path) else 0
@@ -95,14 +99,6 @@ class TreeSizeAnalyzer:
         except Exception as e:
             logging.debug(f"GetCompressedFileSizeW failed for {path}: {e}")
             return None
-
-    def get_cluster_size(self, path: str) -> int:
-        try:
-            if platform.system() == 'Windows':
-                return 4096
-        except Exception:
-            pass
-        return 4096
 
     def format_size(self, size: int) -> str:
         for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
