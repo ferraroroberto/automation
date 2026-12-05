@@ -25,7 +25,7 @@ Each run (`python -m tools.parking.poller`, from the repo root):
 
 No slot found is silent. It alerts on: booked, a free slot whose booking failed, login needed, token expiring (3 days), repeated errors. It stops and backs off (state in `tools/parking/state/state.json`) on 401/403/429/5xx instead of pushing through.
 
-The booked confirmation, the not-confirmed and booking-failed alerts, and the sweep-summary report (see below) attach up to 4 headless screenshots as one Telegram message - each configured center's calendar, this month and next (same logged-in profile as `login.py`) - so the outcome can be verified at a glance without opening the site. Capture is best-effort and per-shot: a failure on one center doesn't lose the others, fewer than 4 still goes out as whatever was captured, and none captured (or the send itself failing) falls back to plain text. The screenshots are deleted right after the send attempt, pass or fail, so they never pile up in `tools/parking/logs/screenshots/` between polls.
+The booked confirmation and the not-confirmed and booking-failed alerts attach up to 4 headless screenshots as one Telegram message - each configured center's calendar, this month and next (same logged-in profile as `login.py`) - so the outcome can be verified at a glance without opening the site. Capture is best-effort and per-shot: a failure on one center doesn't lose the others, fewer than 4 still goes out as whatever was captured, and none captured (or the send itself failing) falls back to plain text. The screenshots are deleted right after the send attempt, pass or fail, so they never pile up in `tools/parking/logs/screenshots/` between polls.
 
 ## Setup
 
@@ -58,8 +58,7 @@ A dedicated Chrome window opens (profile in `tools/parking/.browser-profile/`): 
 | `treat_placeless_as_covered` | `true`: a day with an ACTIVE booking that has no slot number counts as booked |
 | `poll_minutes`, `poll_windows`, `timezone` | default minutes between polls; ordered `{start, end, every_minutes}` windows override it (`0` = don't poll, end exclusive, may wrap midnight; first match wins); optional `days` (e.g. `["thu"]`, default every day) and `verbose` (live log to Telegram, see below); clock for all |
 | `jitter_max_seconds`, `request_pause_seconds` | politeness toward the site |
-| `sweep_report_until` | optional trial switch, local ISO time (e.g. `2026-09-23T00:00`): until then every sweep that reaches the site (or fails trying) sends one Telegram line with its outcome; early/skipped runs send nothing. Remove it or let it pass to go quiet again |
-| `thursday_burst` | optional; see "Thursday 16:00" below. `{enabled, target, watch_before_minutes, duration_seconds, poll_interval_seconds, trial_dates}` - `trial_dates` (ISO dates) burst the same way on non-Thursdays, a rehearsal to watch it work; drop them once past |
+| `thursday_burst` | optional; see "Thursday 16:00" below. `{enabled, target, watch_before_minutes, duration_seconds, poll_interval_seconds}` |
 
 ## Schedule
 
@@ -82,7 +81,7 @@ While a burst runs, Telegram gets one "burst armed" message, a short ping per wo
 
 **Rehearsal.** `& .\.venv\Scripts\python.exe -m tools.parking.poller --rehearse-burst` runs the whole burst about 20 seconds from now for 30 seconds - windows, consoles, real read-only queries against the site - in **forced dry-run** whatever `.env` says: `createBooking` is never called, `state.json` is untouched and nothing goes to Telegram (messages only go to the log). Days already booked still get a worker so there is something to watch.
 
-**Chat cleanup.** Sweep reports (with their screenshots), verbose logs and burst messages are *disposable*: their Telegram message ids go in `tools/parking/state/sent_messages.json`, and the first message of the next run deletes them first, so the chat only shows the latest run. Booking confirmations, not-confirmed and booking-failed alerts, and login/token/error alerts are never recorded, so they stay. Telegram only lets a bot delete its own messages up to 48h old; older ids are dropped from the ledger without retrying.
+**Chat cleanup.** Verbose logs and burst messages are *disposable*: their Telegram message ids go in `tools/parking/state/sent_messages.json`, and the first message of the next run deletes them first, so the chat only shows the latest run. Booking confirmations, not-confirmed and booking-failed alerts, and login/token/error alerts are never recorded, so they stay. Telegram only lets a bot delete its own messages up to 48h old; older ids are dropped from the ledger without retrying.
 
 Rehearsal for whoever follows along: `& .\.venv\Scripts\python.exe -m tools.parking.demo` runs the real poll code against a fake site and sends the messages to the real chat, each prefixed `[DEMO]`. Nothing is booked.
 

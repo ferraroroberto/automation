@@ -3,7 +3,7 @@
 Folder Searcher headless CLI - rebuild the index without the tray app.
 
 Usage (from the repo root):
-    & .\\.venv\\Scripts\\python.exe system\\foldersearcher\\foldersearcher_cli.py scan
+    & .\\.venv\\Scripts\\python.exe tools\\system\\foldersearcher\\foldersearcher_cli.py scan
 
 Built for unattended runs (the nightly app-launcher chain hop,
 ``run-scan-nightly.bat``). It deliberately differs from the tray's

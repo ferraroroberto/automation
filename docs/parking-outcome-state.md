@@ -4,7 +4,7 @@ How a parking run and each day inside it ended is a closed set of states declare
 
 ## Why it is declared
 
-A poll or the Thursday burst books one slot per day. The poller and the burst orchestrator share the booking code, and the burst runs one worker process per day that reports back as a JSON line. Before the states were declared, five modules each decided what a status word meant: the worker, the orchestrator, the Telegram report, the poller and the sweep line. A worker's word entered the orchestrator unchecked, so a misspelt or new word passed through silently, and the run status was derived inline in the burst while the poller always said `checked`. The sweep line then read any `checked` run with nothing booked as "a slot was free but booking failed", which is the wrong sentence for a booking that was sent and never confirmed.
+A poll or the Thursday burst books one slot per day. The poller and the burst orchestrator share the booking code, and the burst runs one worker process per day that reports back as a JSON line. Before the states were declared, each module decided for itself what a status word meant: the worker, the orchestrator, the Telegram report and the poller. A worker's word entered the orchestrator unchecked, so a misspelt or new word passed through silently, and the run status was derived inline in the burst while the poller always said `checked`. A booking that was sent and never confirmed could then read the same as one that failed.
 
 Both sets are `StrEnum`s whose values are the words already on the wire (a worker's JSONL line, the Telegram text), so nothing stored or sent changes.
 
@@ -59,11 +59,11 @@ How a whole poll or burst ended. `RunResult.status` is coerced through `RunStatu
 |---|---|
 | `tools/parking/burst_worker.py` | produces day outcomes, writes the final JSONL line, exits non-zero on `ERROR` |
 | `tools/parking/burst.py` | `decode_outcome` turns a worker line into an outcome (an unknown word becomes `ERROR` with the word in `error`); builds the run result; decides the quiet period from `is_covered` |
-| `tools/parking/poller.py` | builds the run result; `sweep_summary` gives `UNCONFIRMED` and `FAILED` days their own sentences |
+| `tools/parking/poller.py` | builds the run result |
 | `tools/parking/report.py` | one Telegram message per state: booked, dry-run, unconfirmed, failed, broken |
 
 A new reader calls `derive_run_status` or asks the state; it does not re-spell a word or re-derive the run from the outcomes. A new mode is a new member plus a handler in every reader above.
 
 ## Proof
 
-`tests/parking/test_outcome_state.py` holds the table test for `derive_run_status`, the wire-word round trip, the `sweep_summary` sentence per state, and the tests marked `state-machine-proof: parking-day` and `state-machine-proof: parking-run`, which show a word outside either set is refused.
+`tests/parking/test_outcome_state.py` holds the table test for `derive_run_status`, the wire-word round trip, and the tests marked `state-machine-proof: parking-day` and `state-machine-proof: parking-run`, which show a word outside either set is refused.

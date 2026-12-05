@@ -5,9 +5,9 @@ the interpreter + script path (both in its env) and, optionally, a category.
 Without them a notification degrades to a log line.
 
 Chat cleanup: with a `ledger_path`, the ids of every *disposable* message
-(sweep reports, burst pings, verbose logs) are recorded, and the first send of
+(burst pings, verbose logs) are recorded, and the first send of
 the next run deletes them - so the chat shows the latest run, not a scroll of
-screenshots. Messages sent without `disposable=True` (bookings, failures,
+old pings. Messages sent without `disposable=True` (bookings, failures,
 login alerts) are never recorded and so never deleted.
 """
 

@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from tools.parking import burst, poller
+from tools.parking import burst
 from tools.parking.booking import (
     DayOutcome,
     DayStatus,
@@ -88,22 +88,3 @@ def test_result_from_outcomes_sorts_each_day_into_its_own_list():
          DayOutcome("e", DayStatus.UNKNOWN, error="late")])
     assert (result.booked, result.would_book, result.failed, result.unconfirmed) == (["a"], ["b"], ["c"], ["d"])
     assert result.status is RunStatus.ERROR and result.error == "e: late"
-
-
-def head(*, booked=(), would_book=(), failed=(), unconfirmed=(), status=RunStatus.CHECKED, pending=("2026-09-21",)):
-    return RunResult(status, pending=list(pending), booked=list(booked), would_book=list(would_book),
-                     failed=list(failed), unconfirmed=list(unconfirmed))
-
-
-@pytest.mark.parametrize("result, sentence", [
-    (head(failed=["2026-09-21"]),
-     "Parking sweep Sun 12:00 ⚠️ 1 open day(s), a slot was free but booking failed: 2026-09-21 - check the site."),
-    (head(unconfirmed=["2026-09-21"]),
-     "Parking sweep Sun 12:00 ⚠️ 1 open day(s), booking sent but not confirmed: 2026-09-21 - check the site."),
-    (head(), "Parking sweep Sun 12:00 ⚠️ 1 open day(s), nothing booked - check the site."),
-    (head(booked=["2026-09-21"]), "Parking sweep Sun 12:00 ✅ 1 open day(s), booked: 2026-09-21."),
-    (head(status=RunStatus.NO_SLOTS), "Parking sweep Sun 12:00 ✅ 1 open day(s), no free slot for them."),
-    (RunResult(RunStatus.NO_TOKEN), "Parking sweep Sun 12:00 ❌ login needed (no-token), site not checked."),
-])
-def test_sweep_summary_has_its_own_sentence_per_state(result, sentence):
-    assert poller.sweep_summary(result, NOW) == sentence

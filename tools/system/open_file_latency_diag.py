@@ -8,14 +8,14 @@ handlers for that file type).
 
 Run from the project venv (pywin32 is already in requirements.txt):
 
-    .venv\\Scripts\\python.exe system\\open_file_latency_diag.py
+    .venv\\Scripts\\python.exe tools\\system\\open_file_latency_diag.py
         (opens a tkinter file picker if you omit --file)
 
-    .venv\\Scripts\\python.exe system\\open_file_latency_diag.py --file C:\\path\\to\\file.pptx
+    .venv\\Scripts\\python.exe tools\\system\\open_file_latency_diag.py --file C:\\path\\to\\file.pptx
 
 Optional: average multiple iterations:
 
-    .venv\\Scripts\\python.exe system\\open_file_latency_diag.py --iterations 5
+    .venv\\Scripts\\python.exe tools\\system\\open_file_latency_diag.py --iterations 5
 
 Dependencies: ``pywin32`` (``pip install -r requirements.txt``); ``tkinter`` for the
 file picker (usually bundled with Python on Windows).
@@ -45,7 +45,7 @@ try:
 except ImportError as e:
     print(
         "This script requires pywin32. Use the project virtualenv, e.g.:\n"
-        "  .venv\\Scripts\\python.exe system\\open_file_latency_diag.py\n"
+        "  .venv\\Scripts\\python.exe tools\\system\\open_file_latency_diag.py\n"
         "Or: pip install pywin32",
         file=sys.stderr,
     )

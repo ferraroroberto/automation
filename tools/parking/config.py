@@ -6,10 +6,9 @@ import json
 import logging
 import os
 from dataclasses import dataclass, replace
-from datetime import date, datetime, time
+from datetime import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
-from zoneinfo import ZoneInfo
 
 from tools.parking.planner import WEEKDAYS
 
@@ -51,9 +50,7 @@ class ThursdayBurst:
 
     Any regular invocation landing within `watch_before_minutes` of `target`
     sleeps precisely to `target`, then polls every `poll_interval_seconds`
-    for `duration_seconds` instead of the normal cadence. `trial_dates` are
-    extra (non-Thursday) days that burst the same way - a rehearsal to watch
-    it work before a real release.
+    for `duration_seconds` instead of the normal cadence.
     """
 
     enabled: bool
@@ -61,7 +58,6 @@ class ThursdayBurst:
     watch_before_minutes: int
     duration_seconds: int
     poll_interval_seconds: float
-    trial_dates: Tuple[date, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -83,16 +79,7 @@ class Config:
     request_pause_seconds: Tuple[float, float]
     token_warning_days: int
     repeated_error_threshold: int
-    # Until then, every sweep sends a one-line summary to Telegram (None = off).
-    sweep_report_until: Optional[datetime] = None
     thursday_burst: Optional[ThursdayBurst] = None
-
-
-def _parse_until(value: Optional[str], tz: str) -> Optional[datetime]:
-    if not value:
-        return None
-    parsed = datetime.fromisoformat(value)
-    return parsed if parsed.tzinfo else parsed.replace(tzinfo=ZoneInfo(tz))
 
 
 def _parse_hhmm(value: str) -> time:
@@ -117,7 +104,6 @@ def _parse_thursday_burst(raw: Optional[dict]) -> Optional[ThursdayBurst]:
         watch_before_minutes=int(raw.get("watch_before_minutes", 6)),
         duration_seconds=int(raw.get("duration_seconds", 90)),
         poll_interval_seconds=float(raw.get("poll_interval_seconds", 1.5)),
-        trial_dates=tuple(date.fromisoformat(str(d)) for d in raw.get("trial_dates", [])),
     )
 
 
@@ -143,8 +129,6 @@ def load_config(path: Path = CONFIG_PATH) -> Config:
         request_pause_seconds=(float(pause[0]), float(pause[1])),
         token_warning_days=int(raw.get("token_warning_days", 3)),
         repeated_error_threshold=int(raw.get("repeated_error_threshold", 3)),
-        sweep_report_until=_parse_until(raw.get("sweep_report_until"),
-                                        str(raw.get("timezone", "Europe/Madrid"))),
         thursday_burst=_parse_thursday_burst(raw.get("thursday_burst")),
     )
 

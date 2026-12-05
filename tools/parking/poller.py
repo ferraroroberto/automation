@@ -106,45 +106,10 @@ def _cycle(cfg: Config, api: ParkingApi, plate: str, now: datetime, notifier: No
     return result
 
 
-def sweep_summary(result: RunResult, now: datetime) -> str:
-    """One line saying how a sweep ended, for the `sweep_report_until` trial."""
-    head = f"Parking sweep {now:%a %H:%M}"
-    if result.status == RunStatus.NOTHING_PENDING:
-        return f"{head} ✅ every target day already booked."
-    if result.status in (RunStatus.NO_TOKEN, RunStatus.TOKEN_EXPIRED):
-        return f"{head} ❌ login needed ({result.status}), site not checked."
-    if result.status == RunStatus.ERROR:
-        return f"{head} ❌ failed ({result.error}), will retry."
-    open_days = f"{len(result.pending)} open day(s)"
-    if result.booked:
-        return f"{head} ✅ {open_days}, booked: {', '.join(result.booked)}."
-    if result.would_book:
-        return f"{head} ✅ {open_days}, free (dry-run): {', '.join(result.would_book)}."
-    if result.status == RunStatus.NO_SLOTS:
-        return f"{head} ✅ {open_days}, no free slot for them."
-    if result.unconfirmed:
-        return (f"{head} ⚠️ {open_days}, booking sent but not confirmed: "
-                f"{', '.join(result.unconfirmed)} - check the site.")
-    if result.failed:
-        return f"{head} ⚠️ {open_days}, a slot was free but booking failed: {', '.join(result.failed)} - check the site."
-    return f"{head} ⚠️ {open_days}, nothing booked - check the site."
-
-
 def run_once(cfg: Config, env: Dict[str, str], now: datetime, notifier: Notifier, state: State,
              api_factory: Callable[[str, str], ParkingApi] = ParkingApi,
              sleep: Callable[[float], None] = time_module.sleep,
              rng: Optional[random.Random] = None) -> RunResult:
-    result = _run(cfg, env, now, notifier, state, api_factory, sleep, rng or random.Random())
-    reporting = cfg.sweep_report_until is not None and now < cfg.sweep_report_until
-    # Skipped runs are not sweeps; verbose windows already end with their own "Poll finished".
-    if reporting and result.status not in (RunStatus.BACKOFF, RunStatus.INACTIVE) and not is_verbose(cfg, now):
-        report.notify(notifier, cfg, env.get("PARKING_URL", ""), sweep_summary(result, now), disposable=True)
-    return result
-
-
-def _run(cfg: Config, env: Dict[str, str], now: datetime, notifier: Notifier, state: State,
-         api_factory: Callable[[str, str], ParkingApi], sleep: Callable[[float], None],
-         rng: random.Random) -> RunResult:
     if state.in_backoff(now):
         logger.info("ℹ️ not due until %s", state.next_allowed.isoformat())
         return RunResult(RunStatus.BACKOFF)
@@ -166,8 +131,8 @@ def _run(cfg: Config, env: Dict[str, str], now: datetime, notifier: Notifier, st
     if not endpoint or not plate:
         raise SystemExit("PARKING_API_URL and PARKING_LICENSE_PLATE must be set in .env")
     try:
-        result = _cycle(cfg, api_factory(endpoint, token), plate, now, notifier, state, sleep, rng, say,
-                        env.get("PARKING_URL", ""))
+        result = _cycle(cfg, api_factory(endpoint, token), plate, now, notifier, state, sleep,
+                        rng or random.Random(), say, env.get("PARKING_URL", ""))
     except AuthError:
         logger.error("❌ token rejected (401/403)")
         report.alert(state, notifier, "login-needed",

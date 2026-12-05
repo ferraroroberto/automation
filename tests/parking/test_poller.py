@@ -84,8 +84,7 @@ def cfg(tmp_path):
     # Centre order pinned here: config.json's order is the owner's preference and may change.
     raw.update({"centers": [{"id": 1, "name": "22@"}, {"id": 2, "name": "CINC"}],
                 "weekdays": ["mon"], "horizon_days": 7, "dry_run": False,
-                "treat_placeless_as_covered": False, "jitter_max_seconds": 0,
-                "sweep_report_until": None})
+                "treat_placeless_as_covered": False, "jitter_max_seconds": 0})
     path = tmp_path / "config.json"
     path.write_text(json.dumps(raw))
     return load_config(path)
@@ -358,36 +357,6 @@ def test_run_just_before_16h_does_not_block_the_16h_poll(cfg, env):
     assert not state.in_backoff(THU)  # 16:02; a 15-minute interval would block until 16:11
 
 
-def test_sweep_report_sends_one_line_per_sweep_until_the_end_time(cfg, env):
-    from dataclasses import replace
-
-    until = NOW + timedelta(hours=1)
-    trial = replace(cfg, sweep_report_until=until)
-    _, notifier, _ = run(trial, env, FakeApi([], {}))
-    assert notifier.sent == ["Parking sweep Sun 12:00 ✅ 1 open day(s), no free slot for them."]
-    _, notifier, _ = run(trial, env, FakeApi([], {(1, 3): [MON]}))
-    assert notifier.sent == ["Parking booked: 2026-09-21 at 22@ (Large)",
-                             "Parking sweep Sun 12:00 ✅ 1 open day(s), booked: 2026-09-21."]
-    _, notifier, _ = run(trial, env, FakeApi([], {}), now=until)
-    assert notifier.sent == []
-
-
-def test_sweep_report_says_when_a_sweep_fails_and_skips_early_runs(cfg, env):
-    from dataclasses import replace
-
-    from tools.parking.api import ServerError
-
-    class Broken(FakeApi):
-        def my_bookings(self):
-            raise ServerError("503")
-
-    trial = replace(cfg, sweep_report_until=NOW + timedelta(hours=1))
-    _, notifier, state = run(trial, env, Broken([], {}))
-    assert notifier.sent == ["Parking sweep Sun 12:00 ❌ failed (ServerError), will retry."]
-    _, notifier, _ = run(trial, env, FakeApi([], {}), state=state)
-    assert notifier.sent == []  # still backing off: no sweep, no report
-
-
 def _make_pngs(tmp_path, n):
     paths = []
     for i in range(n):
@@ -478,29 +447,11 @@ def test_booking_failed_alert_attaches_screenshots_when_available(cfg, env, monk
     assert len(notifier.sent_file_groups) == 1 and "booking failed" in notifier.sent_file_groups[0][0]
 
 
-def test_booked_notification_is_kept_but_sweep_report_is_disposable(cfg, env):
-    from dataclasses import replace
-
-    trial = replace(cfg, sweep_report_until=NOW + timedelta(hours=1))
+def test_booked_notification_is_never_disposable(cfg, env):
     notifier = FakeNotifier()
-    run(trial, env, FakeApi([], {(1, 3): [MON]}), notifier=notifier)
-    booked = [t for t in notifier.sent if t.startswith("Parking booked")]
-    sweeps = [t for t in notifier.sent if t.startswith("Parking sweep")]
-    assert booked and sweeps
-    assert not set(booked) & set(notifier.disposable)  # proof of booking is never deleted
-    assert set(sweeps) <= set(notifier.disposable)
-
-
-def test_sweep_report_attaches_screenshots_when_available(cfg, env, monkeypatch, tmp_path):
-    from dataclasses import replace
-
-    shots = _make_pngs(tmp_path, 4)
-    monkeypatch.setattr(report.site_screenshot, "capture_all", lambda *a, **k: list(shots))
-    trial = replace(cfg, sweep_report_until=NOW + timedelta(hours=1))
-    notifier = FakeNotifier()
-    run(trial, dict(env, PARKING_URL="https://example.invalid/book"), FakeApi([], {}), notifier=notifier)
-    assert notifier.sent == []
-    assert len(notifier.sent_file_groups) == 1 and "Parking sweep" in notifier.sent_file_groups[0][0]
+    run(cfg, env, FakeApi([], {(1, 3): [MON]}), notifier=notifier)
+    assert notifier.sent == ["Parking booked: 2026-09-21 at 22@ (Large)"]
+    assert notifier.disposable == []  # proof of booking is never deleted
 
 
 def test_all_covered_makes_no_site_call_until_the_next_release(cfg, env):

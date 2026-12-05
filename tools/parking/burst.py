@@ -68,7 +68,7 @@ def in_watch_band(burst: ThursdayBurst, now: datetime) -> bool:
     it doesn't matter which of the day's ticks it is, since the burst itself
     self-times a precise wait to `target` regardless of when it started.
     """
-    if now.weekday() != WEEKDAYS.index("thu") and now.date() not in burst.trial_dates:
+    if now.weekday() != WEEKDAYS.index("thu"):
         return False
     target = burst_target(burst, now)
     start = target - timedelta(minutes=burst.watch_before_minutes)
@@ -263,7 +263,7 @@ def run_burst(cfg: Config, env: Dict[str, str], now: datetime, notifier: Notifie
         stale.unlink(missing_ok=True)
     marker = run_dir / "running.json"
     marker.write_text(json.dumps({"started": now.isoformat(), "rehearsal": rehearsal}), encoding="utf-8")  # runtime-write-exempt: tools/parking/ is its own ROOT; state lives there, a live job reads it (owner-gated)
-    kind = "rehearsal" if rehearsal else ("Thursday" if now.weekday() == WEEKDAYS.index("thu") else "trial")
+    kind = "rehearsal" if rehearsal else "Thursday"
     logger.info("⚡ %s burst armed for %s: one worker per day %s", kind, target.isoformat(), days)
     try:
         # Workers first: Chrome starting or a slow Telegram send must never make one late for the target.

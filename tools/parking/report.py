@@ -24,7 +24,7 @@ ALERT_COOLDOWN = timedelta(hours=24)
 SCREENSHOT_DIR = LOG_DIR / "screenshots"
 
 
-def notify(notifier: Notifier, cfg: Config, site_url: str, text: str, disposable: bool = False) -> bool:
+def notify(notifier: Notifier, cfg: Config, site_url: str, text: str) -> bool:
     """Send `text`, attaching each center's calendar (this month + next) as one
     Telegram message when screenshots can be captured.
 
@@ -39,15 +39,15 @@ def notify(notifier: Notifier, cfg: Config, site_url: str, text: str, disposable
         try:
             str_paths = [str(p) for p in paths]
             if len(str_paths) == 1:
-                if notifier.send_file(text, str_paths[0], disposable=disposable):
+                if notifier.send_file(text, str_paths[0]):
                     return True
             elif str_paths:
-                if notifier.send_files(text, str_paths, disposable=disposable):
+                if notifier.send_files(text, str_paths):
                     return True
         finally:
             for path in paths:
                 path.unlink(missing_ok=True)
-    return notifier.send(text, disposable=disposable)
+    return notifier.send(text)
 
 
 def alert(state: State, notifier: Notifier, key: str, text: str, now: datetime,
