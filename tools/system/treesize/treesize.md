@@ -39,11 +39,12 @@ A simple GUI application to analyze folder sizes, similar to TreeSize Profession
 ## Size Metrics
 
 - **Actual Size**: The logical size of files (bytes of data)
-- **Space on Disk**: The actual disk space used, accounting for:
-  - File system cluster size
+- **Space on Disk**: On Windows, the size `GetCompressedFileSizeW` reports, which reflects:
   - Compressed files
   - Sparse files
   - OneDrive placeholder files
+
+  It is not rounded up to the volume's cluster size. Only when that call fails for a file is the size estimated by rounding up to an assumed 4 KB cluster. On macOS and Linux this metric equals the actual size.
 
 ## Requirements
 
