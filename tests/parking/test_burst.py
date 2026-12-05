@@ -41,12 +41,9 @@ def test_watch_band_covers_the_lead_in_and_the_burst_itself(cfg):
     assert burst.in_watch_band(band, TARGET + timedelta(seconds=91)) is False
 
 
-def test_watch_band_is_thursday_or_a_trial_date(cfg):
-    wednesday = TARGET - timedelta(days=1)
-    assert burst.in_watch_band(replace(cfg.thursday_burst, trial_dates=()), wednesday) is False
-    trial = replace(cfg.thursday_burst, trial_dates=(wednesday.date(),))
-    assert burst.in_watch_band(trial, wednesday) is True
-    assert burst.in_watch_band(trial, TARGET) is True
+def test_watch_band_is_thursday_only(cfg):
+    assert burst.in_watch_band(cfg.thursday_burst, TARGET - timedelta(days=1)) is False
+    assert burst.in_watch_band(cfg.thursday_burst, TARGET) is True
 
 
 def test_a_tick_during_a_burst_is_skipped(cfg, tmp_path):

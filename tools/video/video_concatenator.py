@@ -23,8 +23,9 @@ from tools.system._lib import runtime_files  # noqa: E402
 
 log = logging.getLogger(__name__)
 
-# Concatenating re-encodes every clip with libx264; a long set runs for an hour or more,
-# so 2 h bounds a stuck ffmpeg without cutting off a big job.
+# Bounds the fallback that runs when the stream copy fails: it re-encodes every clip with
+# libx264, an hour or more for a long set, so 2 h stops a stuck ffmpeg without cutting off
+# a big job.
 _CONCAT_TIMEOUT_S = 7200
 
 
