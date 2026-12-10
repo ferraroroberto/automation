@@ -16,7 +16,7 @@ Batch Processing tab
 Single Image → 1920 × 1080 tab
     Pick a single file (typically a 1:1 square illustration) and export
     a 1920 × 1080 version immediately.  The same *Extend border* option
-    is available.
+    is available.  The output is a PNG named after the source.
 """
 
 import json
@@ -295,10 +295,11 @@ class IllustrationsFormatterGUI:
 
         The user selects one source image file and an output folder.  The
         image is scaled (preserving aspect ratio) to fit within 1920 × 1080
-        and saved with the same filename.  The *Extend border* option
-        replicates the outermost edge pixels into the padding strips —
-        especially valuable for square illustrations whose border colour
-        is not a plain background shade.
+        and saved as a PNG named after the source (``_1920x1080`` is added
+        rather than overwrite a file in the source folder).  The
+        *Extend border* option replicates the outermost edge pixels into
+        the padding strips — especially valuable for square illustrations
+        whose border colour is not a plain background shade.
         """
         parent.columnconfigure(1, weight=1)
 
@@ -550,7 +551,11 @@ class IllustrationsFormatterGUI:
         try:
             t0 = time.time()
             input_path  = Path(self.single_input.get())
-            output_path = Path(self.single_out_dir.get()) / input_path.name
+            out_dir     = Path(self.single_out_dir.get())
+            output_path = out_dir / f"{input_path.stem}.png"
+            # A .png already in the source folder may be the source or another original.
+            if output_path.exists() and out_dir.samefile(input_path.parent):
+                output_path = out_dir / f"{input_path.stem}_1920x1080.png"
             bg = parse_color(self.single_bg.get()) if self.single_bg.get() else None
 
             self.formatter.convert_single_to_1920x1080(
