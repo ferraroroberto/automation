@@ -175,43 +175,7 @@ Full per-script reference: [`tools/text/README.md`](tools/text/README.md).
 
 ## 🚀 Quick Start
 
-### **Prerequisites**
-- Python 3.9+ installed — the floor is set by `requirements.txt`, whose pinned `en-core-web-sm` 3.8.0 wheel requires spaCy ≥ 3.8 (`Requires-Python >=3.9`). Developed and verified on 3.14.
-- FFmpeg for audio/video processing
-- Git for repository management
-
-### **Environment Setup**
-
-**Windows PowerShell:**
-```powershell
-# 1. Clone the repository
-git clone https://github.com/ferraroroberto/automation.git
-cd automation
-
-# 2. Create the virtual environment once
-python -m venv .venv
-
-# 3. Install dependencies — invoke the venv's python by path, never activate
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-**Unix/Linux/macOS:**
-```bash
-# 1. Clone the repository
-git clone https://github.com/ferraroroberto/automation.git
-cd automation
-
-# 2. Create the virtual environment once
-python3 -m venv .venv
-
-# 3. Install dependencies — invoke the venv's python by path, never activate
-./.venv/bin/python -m pip install -r requirements.txt
-```
-
-### **Configuration Setup**
-1. Copy `.env.sample` to `.env`
-2. Fill in your API keys and configuration values
-3. Ensure required system dependencies are installed (FFmpeg, etc.)
+To install and run, follow [Start here](docs/start-here.md); how the tools work once they run is in the [quick reference](docs/quick-reference.md).
 
 ## 📋 Usage Examples
 
@@ -313,7 +277,7 @@ python -m venv .venv
 
 This is a grab-bag of independent scripts, not a single application — there is no linter config and no CI workflow. What the repo does hold itself to:
 
-- **Verification before shipping:** `powershell -File scripts\verify-before-ship.ps1` — byte-compiles every module, runs the structure, instruction, doc refs, dead code, static, docs, comment, conventions, request budget and personal data ratchets, then the unit-test suites under `tests/`. See [`CLAUDE.md`](CLAUDE.md) § Verification for the current list; the script is the source of truth. It must exit 0.
+- **Verification before shipping:** `powershell -File scripts\verify-before-ship.ps1` — byte-compiles every module, runs the structure, instruction, doc refs, dead code, static, docs, start here, comment, conventions, request budget and personal data ratchets, then the unit-test suites under `tests/`. See [`CLAUDE.md`](CLAUDE.md) § Verification for the current list; the script is the source of truth. It must exit 0.
 - **The repo `.venv`, by path:** `& .\.venv\Scripts\python.exe ...` — a bare `python`/`py` is not reliably on PATH on this machine.
 - **Branch-based pipeline** (no forks): one issue → one `<type>/<issue-N>-<slug>` branch → one PR → squash-merge. Never commit to `main` directly. Full rules in [`CLAUDE.md`](CLAUDE.md).
 - **New or moved domain folders and shared helpers** update [`docs/architecture.mmd`](docs/architecture.mmd) in the same PR.
