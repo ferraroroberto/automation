@@ -13,6 +13,8 @@ depends_on  = ["fleet-config"]
 # [vendored] -- components copied byte-for-byte from project-scaffolding, with the
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
 [vendored]
+start_here_ratchet = { src = "scripts/ratchets/start_here_ratchet.py", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "scripts/start_here_ratchet.py" }
+start_here_ratchet_doc = { src = "docs/start-here-ratchet.md", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "docs/start-here-ratchet.md" }
 structure_ratchet = { src = "scripts/ratchets/structure_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/structure_ratchet.py" }
 structure_layout = { src = "scripts/structure_layout.py", sha = "480893038d0adb33031aa7cb388617cce0f39ea7", dest = "scripts/structure_layout.py" }
 structure_band = { src = "scripts/ratchets/structure_band.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/structure_band.py" }
@@ -335,3 +337,11 @@ baseline = ".ratchets/glossary.json"
 enabled  = true
 baseline = ".ratchets/personal-data.json"
 exclude  = ["LICENSE"]
+
+# [start_here_ratchet] -- the scaffold's baseline-and-ratchet stage over the two guide pages,
+# docs/start-here.md and docs/quick-reference.md, and the README's link to the first. The gate
+# runs scripts/start_here_ratchet.py with an empty baseline. Exit 3 (a page or the README
+# unreadable) fails the gate as NOT CONFIRMED. Procedure: docs/start-here-ratchet.md.
+[start_here_ratchet]
+enabled  = true
+baseline = ".ratchets/start-here.json"

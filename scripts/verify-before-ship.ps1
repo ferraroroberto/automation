@@ -1,7 +1,7 @@
 # Pre-ship verification gate.
 #
 # Runs the pipeline documented in CLAUDE.md's "Verification" section as one
-# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, comment, conventions, request budget, runtime write and personal data ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
+# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, start here, comment, conventions, request budget, runtime write and personal data ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
 #
 # Usage:
 #   C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -File scripts/verify-before-ship.ps1
@@ -108,6 +108,14 @@ try {
     & $python "scripts/docs_ratchet.py"
     if ($LASTEXITCODE -eq 3) { Fail "docs ratchet NOT CONFIRMED (exit 3) -- it could not read the docs or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "docs ratchet failed (see findings above)." }
+
+    # Opt-in via .fleet.toml [start_here_ratchet]. Exit 1 is a missing or hollow start-here or
+    # quick-reference page, or a README that does not link the first, beyond the baseline; exit 3
+    # is "not confirmed" (a page or the README unreadable). Both fail: 3 is never a pass.
+    Write-Host "==> start here ratchet..." -ForegroundColor Cyan
+    & $python "scripts/start_here_ratchet.py"
+    if ($LASTEXITCODE -eq 3) { Fail "start here ratchet NOT CONFIRMED (exit 3) -- it could not read a page or the README." }
+    if ($LASTEXITCODE -ne 0) { Fail "start here ratchet failed (see findings above)." }
 
     # Opt-in via .fleet.toml [comment_ratchet]. Exit 1 is a file whose count of issue references in
     # comments rose above its baseline; exit 3 is "not confirmed" (git unusable, a file that could

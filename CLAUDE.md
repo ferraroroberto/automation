@@ -22,6 +22,7 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe scripts\dead_code_ratchet.py
 & .\.venv\Scripts\python.exe scripts\static_ratchet.py
 & .\.venv\Scripts\python.exe scripts\docs_ratchet.py
+& .\.venv\Scripts\python.exe scripts\start_here_ratchet.py
 & .\.venv\Scripts\python.exe scripts\comment_ratchet.py
 & .\.venv\Scripts\python.exe scripts\conventions_ratchet.py
 & .\.venv\Scripts\python.exe scripts\request_budget_ratchet.py
@@ -49,7 +50,7 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m pytest -q tests/parking
 ```
 
-All thirty-two must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
+All thirty-three must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
 
 ## Where code goes
 
@@ -62,6 +63,7 @@ The verification run above is gated by vendored ratchet scripts, each configured
 - `[static_ratchet]`: `docs/static-ratchet.md`.
 - `[comment_ratchet]`: `docs/comment-ratchet.md`.
 - `[docs_ratchet]`: `docs/docs-ratchet.md`. `[docs_ratchet].include` widens it to every `extra_roots` folder.
+- `[start_here_ratchet]`: `docs/start-here-ratchet.md`. Keep the baseline empty; a change to install, run, ports, state or restarts updates `docs/start-here.md` or `docs/quick-reference.md` in the same PR.
 - `[structure_ratchet]`: `docs/structure-ratchet.md`. Shape `pipeline-cli` plus the `tools/` root; a file near 1,000 lines is split by stage into a module beside it, never recorded.
 - `[instruction_ratchet]`: `docs/instruction-ratchet.md`.
 - `[doc_refs_ratchet]`: `docs/doc-refs-ratchet.md`. Also reads the per-tool Markdown under `tools/`; `tests/scripts/test_tool_doc_venv_depth.py` pins the `..\..\.venv` chains in tool docs, which the ratchet cannot see inside a fenced block.
