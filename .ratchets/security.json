@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "semgrep:python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args:tools/linkedin/profiles_data_extractor/common/extract_data.py:455ae96c0fe1", "file": "tools/linkedin/profiles_data_extractor/common/extract_data.py"},
+    {"key": "semgrep:python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure:tools/parking/login.py:1c1f87bdb9c3", "file": "tools/parking/login.py"},
+    {"key": "semgrep:python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure:tools/parking/login.py:7c1b82771f81", "file": "tools/parking/login.py"},
+    {"key": "semgrep:python.lang.security.audit.subprocess-shell-true.subprocess-shell-true:tools/linkedin/profiles_data_extractor/common/extract_data.py:93ed8300fbc8", "file": "tools/linkedin/profiles_data_extractor/common/extract_data.py"},
+    {"key": "semgrep:python.lang.security.use-defused-xml-parse.use-defused-xml-parse:tools/system/wifi/wifi_connect.py:9812811392e4", "file": "tools/system/wifi/wifi_connect.py"},
+    {"key": "semgrep:python.lang.security.use-defused-xml-parse.use-defused-xml-parse:tools/system/wifi/wifi_passwords.py:ba201de75d93", "file": "tools/system/wifi/wifi_passwords.py"},
+    {"key": "semgrep:streamlit-unsafe-html:tools/linkedin/profiles_data_extractor/common/reachout.py:1c349e3b12f9", "file": "tools/linkedin/profiles_data_extractor/common/reachout.py"}
+  ]
+}

@@ -163,6 +163,14 @@ try {
     if ($LASTEXITCODE -eq 3) { Fail "personal data ratchet NOT CONFIRMED (exit 3) -- a rule is unknown (no term list) or the tree could not be read." }
     if ($LASTEXITCODE -ne 0) { Fail "personal data ratchet failed (see findings above)." }
 
+    # Opt-in via .fleet.toml [security_ratchet]. Maintained scanners (ruff bandit codes, Semgrep,
+    # pip-audit) keyed into one baseline: exit 1 is a new High finding, or a new finding in a touched
+    # file; exit 3 is "not confirmed" (a listed scanner missing or silent). Both fail.
+    Write-Host "==> security ratchet..." -ForegroundColor Cyan
+    & $python "scripts/security_ratchet.py"
+    if ($LASTEXITCODE -eq 3) { Fail "security ratchet NOT CONFIRMED (exit 3) -- a listed scanner is not installed or did not answer." }
+    if ($LASTEXITCODE -ne 0) { Fail "security ratchet failed (see findings above)." }
+
     # Runtime write probe, first half: what already sits untracked or ignored under the code
     # folders, so the probe after the suites names only what they wrote.
     $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
