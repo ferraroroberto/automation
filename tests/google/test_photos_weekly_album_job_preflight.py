@@ -11,8 +11,9 @@ from tools.google import photos_weekly_album as pwa
 from tools.google import photos_weekly_album_job as job
 
 SAMPLE = Path(pwa.__file__).with_name("photos_weekly_album.json.sample")
-MISMATCH = ("saw 5 selectable tiles in the week but 4 were selected (differs on 2026-10-03: selected 2, tiles 3); "
-            "the sweep missed items, so screenshots may remain")
+MISMATCH = ("5 photos in the week should be selected; 4 are ticked and Photos' counter reads 4; "
+            "not ticked (1): Photo - Landscape - Oct 3, 2026, 10:00:01 AM; "
+            "the sweep missed items, so the album would be wrong")
 
 
 class _Notifier:
@@ -106,7 +107,7 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(len(_Notifier.sent), 1)
         alert = _Notifier.sent[0]
         self.assertIn("preflight", alert)
-        self.assertIn("2026-10-03: selected 2, tiles 3", alert)
+        self.assertIn("not ticked (1): Photo - Landscape - Oct 3, 2026", alert)
         self.assertIn("Nothing was created", alert)
 
     def test_a_preflight_that_ends_without_a_dry_run_outcome_does_not_count_as_clean(self):

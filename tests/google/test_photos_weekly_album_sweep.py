@@ -131,7 +131,7 @@ class _FailingWeb:
         return None
 
     def collect(self, start, end):
-        raise pwa.FlowError("saw 78 selectable tiles in the week but 197 were selected")
+        raise pwa.FlowError("78 photos in the week should be selected; 78 are ticked and Photos' counter reads 197")
 
     def drop_selection(self):
         self.cleared = True
