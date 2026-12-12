@@ -30,55 +30,56 @@ class SettledValueTests(unittest.TestCase):
         self.assertEqual((value, len(pauses)), (115, 2))
 
 
-class CountMismatchTests(unittest.TestCase):
-    SAT, SUN = date(2026, 10, 24), date(2026, 10, 25)
+class SelectionProblemTests(unittest.TestCase):
+    """The per-photo check: each wanted photo ticked, each screenshot unticked, the counter agreeing."""
 
-    def test_equal_counts_report_nothing(self):
-        self.assertEqual(pwa.count_mismatches({self.SAT: 290, self.SUN: 40}, {self.SAT: 290, self.SUN: 40}), [])
+    @staticmethod
+    def _sweep(wanted, not_ticked=(), screenshots_ticked=()):
+        return pwa.Sweep(wanted=wanted, not_ticked=list(not_ticked), screenshots_ticked=list(screenshots_ticked))
 
-    def test_the_short_day_is_named(self):
-        got = pwa.count_mismatches({self.SAT: 279, self.SUN: 40}, {self.SAT: 290, self.SUN: 40})
-        self.assertEqual(got, ["2026-10-24: selected 279, tiles 290"])
+    def test_every_photo_ticked_and_the_counter_agreeing_passes(self):
+        self.assertIsNone(pwa.selection_problem(self._sweep(222), 222))
 
-    def test_a_day_only_the_sweep_saw_is_named(self):
-        got = pwa.count_mismatches({self.SAT: 5}, {self.SAT: 5, self.SUN: 3})
-        self.assertEqual(got, ["2026-10-25: selected 0, tiles 3"])
+    def test_the_error_prints_the_real_totals_and_names_the_photos(self):
+        got = pwa.selection_problem(self._sweep(222, ["Photo - b", "Photo - a"]), 220)
+        self.assertEqual(got, "222 photos in the week should be selected; 220 are ticked and Photos' counter "
+                              "reads 220; not ticked (2): Photo - a; Photo - b")
+
+    def test_a_screenshot_left_ticked_fails(self):
+        got = pwa.selection_problem(self._sweep(10, screenshots_ticked=["Photo - s"]), 11)
+        self.assertIn("screenshots still ticked (1): Photo - s", got)
+
+    def test_a_counter_above_the_ticked_photos_fails(self):
+        """An item selected that the sweep never saw as a tile shows only on the counter."""
+        self.assertIn("10 are ticked and Photos' counter reads 11", pwa.selection_problem(self._sweep(10), 11))
+
+    def test_a_long_list_names_five_and_counts_the_rest(self):
+        got = pwa.selection_problem(self._sweep(20, [f"Photo - {n:02d}" for n in range(8)]), 12)
+        self.assertTrue(got.endswith("Photo - 04 and 3 more"))
 
 
 class CollectGuardTests(unittest.TestCase):
     START, END = date(2026, 10, 24), date(2026, 10, 30)
 
-    def _web(self, per_day, tiles_per_day, excluded=0, selected=0):
+    def _web(self, sweep, selected):
         web = pwa.PhotosWeb.__new__(pwa.PhotosWeb)
         web.screenshot_labels = lambda s, e: {}
-        web.select_week = lambda s, e: per_day
-        # ``excluded`` screenshots, all on the first day, were taken by that day's select-all and unticked.
-        shots = {self.START: excluded} if excluded else {}
-        web.drop_excluded = lambda s, e, x: pwa.Sweep(tiles_per_day, screenshots_per_day=shots,
-                                                      unticked_per_day=shots, unticked=excluded,
-                                                      seen_screenshots=excluded)
+        web.select_week = lambda s, e: {self.START: 0}
+        web.drop_excluded = lambda s, e, x: sweep
         web._counter = lambda: selected
         return web
 
-    def test_a_short_day_aborts_and_names_the_day(self):
-        sat = self.START
-        web = self._web({sat: 279}, {sat: 290})
+    def test_a_photo_not_ticked_aborts_and_names_it(self):
+        sweep = pwa.Sweep(wanted=3, not_ticked=["Photo - Landscape - Oct 24, 2026, 10:00:01 AM"])
         with self.assertRaises(pwa.FlowError) as ctx:
-            web.collect(self.START, self.END)
-        self.assertIn("2026-10-24: selected 279, tiles 290", str(ctx.exception))
+            self._web(sweep, 2).collect(self.START, self.END)
+        self.assertIn("3 photos in the week should be selected; 2 are ticked", str(ctx.exception))
+        self.assertIn("Oct 24, 2026, 10:00:01 AM", str(ctx.exception))
 
-    def test_tiles_the_headers_never_selected_abort(self):
-        sat, sun = self.START, date(2026, 10, 25)
-        # The sweep saw 11 tiles the header's select-all left unticked; the counter confirms it.
-        web = self._web({sat: 289, sun: 40}, {sat: 300, sun: 40}, excluded=4, selected=325)
-        with self.assertRaises(pwa.FlowError) as ctx:
-            web.collect(self.START, self.END)
-        self.assertIn("2026-10-24: selected 285, tiles 296", str(ctx.exception))
-
-    def test_matching_counts_pass(self):
-        sat = self.START
-        sel = self._web({sat: 290}, {sat: 290}, excluded=4, selected=286).collect(self.START, self.END)
-        self.assertEqual((sel.week_tiles, sel.day_total, sel.selected), (286, 286, 286))
+    def test_every_photo_ticked_passes_whatever_the_day_header_counts(self):
+        sweep = pwa.Sweep(tiles_per_day={self.START: 290}, selected_per_day={self.START: 286}, wanted=286)
+        sel = self._web(sweep, 286).collect(self.START, self.END)
+        self.assertEqual((sel.wanted, sel.selected), (286, 286))
 
 
 class _LazyTimeline(pwa.PhotosWeb):
@@ -222,7 +223,9 @@ class SweepConvergenceTests(unittest.TestCase):
         web = _LateTileTimeline(self.DAYS, self.LATE, from_pass=99)
         with self.assertRaises(pwa.FlowError) as ctx:
             web.collect(self.START, self.END)
-        self.assertIn("2026-11-12: selected 40, tiles 39", str(ctx.exception))
+        # The header selected it, so only the counter sees it: one more selected than the sweep's tiles.
+        self.assertIn("51 photos in the week should be selected; 51 are ticked and Photos' counter reads 52",
+                      str(ctx.exception))
         self.assertEqual(web.passes, 2)  # a repeat that finds nothing new ends the sweep
 
 
@@ -278,7 +281,7 @@ class ScreenshotGapTests(unittest.TestCase):
         wanted = {tid for tid, day in web.tiles if self.START <= day <= self.END and tid not in shots}
         self.assertEqual(web.selected, wanted)
         self.assertEqual(sel.selected_per_day, {self.HEADER_DAY: 54, self.FALLBACK_DAY: 40, self.PLAIN_DAY: 30})
-        self.assertEqual((sel.week_tiles, sel.excluded, sel.selected), (124, 12, 124))
+        self.assertEqual((sel.wanted, sel.excluded, sel.selected), (124, 12, 124))
 
     def test_a_tick_that_never_landed_still_aborts_on_the_counter(self):
         web, _ = self._timeline()
@@ -292,7 +295,56 @@ class ScreenshotGapTests(unittest.TestCase):
         web._click_checked = drop_one_tile
         with self.assertRaises(pwa.FlowError) as ctx:
             web.collect(self.START, self.END)
-        self.assertIn("selection counter reads 115, expected 124", str(ctx.exception))
+        self.assertIn("124 photos in the week should be selected; 115 are ticked and Photos' counter reads 115; "
+                      "not ticked (9): ", str(ctx.exception))
+
+
+class _LateHeaderTimeline(_LazyTimeline):
+    """A timeline whose ``late_day`` header is not rendered until sweep pass ``from_pass``.
+
+    Like Photos' page script, each of that day's tiles then carries the key of the header rendered
+    above it in the scan (the day before's), so a first pass places them on the wrong day. Its
+    header checkbox never shows, so select_week leaves the day to the tile sweep.
+    """
+
+    def __init__(self, days, late_day, from_pass):
+        super().__init__(days, unrevealed_days=[late_day])
+        self.late_day, self.from_pass, self.passes = late_day, from_pass, 0
+
+    def _scan(self):
+        scan = super()._scan()
+        if self.passes >= self.from_pass:
+            return scan
+        days = dict(self.tiles)
+        scan["headers"] = [h for h in scan["headers"] if days[h["key"]] != self.late_day]
+        head = None
+        for tile in scan["tiles"]:
+            if days[tile["id"]] != self.late_day:
+                head = tile["head"]
+            else:
+                tile["head"] = head
+        return scan
+
+    def evaluate(self, js, arg=None):
+        if js == pwa.SCROLL_TOP_JS:
+            self.passes += 1
+        return super().evaluate(js, arg)
+
+
+class LateDayHeaderTests(unittest.TestCase):
+    """A day whose header renders only on a later pass: its tiles are ticked by hand under the day before."""
+
+    START, END = date(2026, 12, 5), date(2026, 12, 11)
+    TUE, MON = date(2026, 12, 8), date(2026, 12, 7)
+    DAYS = [(TUE, 56), (MON, 26), (date(2026, 12, 6), 55), (date(2026, 12, 4), 10)]
+
+    def test_the_week_passes_when_every_photo_is_ticked_whatever_day_a_pass_gave_it(self):
+        web = _LateHeaderTimeline(self.DAYS, self.MON, from_pass=2)
+        sel = web.collect(self.START, self.END)
+        week = {tid for tid, day in web.tiles if self.START <= day <= self.END}
+        self.assertEqual((web.selected, sel.selected), (week, 137))
+        self.assertEqual(sel.selected_per_day, {self.TUE: 56, self.MON: 26, date(2026, 12, 6): 55})
+        self.assertEqual(sel.ticked_per_day[self.MON], 26)  # its header never showed, so all by hand
 
 
 if __name__ == "__main__":

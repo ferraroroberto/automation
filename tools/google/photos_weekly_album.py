@@ -40,11 +40,11 @@ from tools.google.photos_weekly_counts import (
     Selection,
     Sweep,
     SweepState,
-    count_mismatches,
     days_of,
     label_date,
     label_kind,
     label_shape,
+    selection_problem,
     settled_value,
 )
 from tools.google.photos_weekly_js import (
@@ -451,7 +451,8 @@ class PhotosWeb:
 
         Photos renders tiles late and a single scroll pass can step over one, so the pass repeats
         from the top until one finds no tile the earlier passes had not seen (at most
-        ``SWEEP_MAX_PASSES``). The caller's count check still decides whether the sweep is whole.
+        ``SWEEP_MAX_PASSES``). Each tile's ticked state is kept as last seen, and the caller's
+        per-photo check decides whether the selection is whole.
         """
         wanted = Counter(excluded.values())
         state = SweepState()
@@ -481,17 +482,14 @@ class PhotosWeb:
                         len(state.misdated), ", ".join(f"label {side} {n}" for side, n in
                                                        sorted(Counter(state.misdated.values()).items())),
                         len(state.across_edge))
-        return Sweep(tiles_per_day=dict(Counter(state.week.values())), ticked_per_day=dict(Counter(state.ticked.values())),
-                     screenshots_per_day=dict(Counter(state.dropped_day.values())),
-                     unticked_per_day=dict(Counter(state.unticked.values())), unticked=len(state.unticked),
-                     seen_screenshots=len(state.dropped),
-                     missing_screenshots=sum((wanted - Counter(state.dropped.values())).values()))
+        return state.result(wanted)
 
     def _sweep_pass(self, start: date, end: date, wanted: Counter, state: SweepState) -> list[str]:
         """One scroll pass over the week's tiles from the top; the labels of the tiles it saw first.
 
         Each tile counts on the day ``SweepState.place`` gives it, the day of the header it sits
-        under, so it lands on the same day as the header select-all that took it.
+        under, so it lands on the same day as the header select-all that took it. Every week
+        tile's ticked state is recorded as this pass sees it, then as each click leaves it.
         """
         new: list[str] = []
         while True:
@@ -508,13 +506,16 @@ class PhotosWeb:
                 if tile["id"] not in state.week:
                     new.append(tile["label"])
                 state.week[tile["id"]] = day
+                state.labels[tile["id"]] = tile["label"]
+                state.checked[tile["id"]] = tile["checked"]
                 if tile["id"] in state.dropped or tile["id"] in state.ticked:
                     continue
                 if tile["label"] not in wanted:
                     if tile["checked"] is False:
                         self._click_checked(f'[data-pwa-tile="{tile["id"]}"]', f'a[href*="/photo/{tile["id"]}"]',
                                             True, "tile its day header missed")
-                        state.ticked[tile["id"]] = day
+                        state.ticked.add(tile["id"])
+                        state.checked[tile["id"]] = True
                     continue
                 if Counter(state.dropped.values())[tile["label"]] >= wanted[tile["label"]]:
                     raise FlowError("more items in the week share a timestamp label than there are "
@@ -524,9 +525,9 @@ class PhotosWeb:
                 if tile["checked"]:
                     self._click_checked(f'[data-pwa-tile="{tile["id"]}"]', f'a[href*="/photo/{tile["id"]}"]',
                                         False, "screenshot tile")
-                    state.unticked[tile["id"]] = day
+                    state.unticked.add(tile["id"])
+                    state.checked[tile["id"]] = False
                 state.dropped[tile["id"]] = tile["label"]
-                state.dropped_day[tile["id"]] = day
             if not self._advance(scan, start, "tile sweep"):
                 return new
 
@@ -660,24 +661,20 @@ class PhotosWeb:
         sweep = self.drop_excluded(start, end, excluded)
         result.tiles_per_day, result.ticked_per_day = sweep.tiles_per_day, sweep.ticked_per_day
         result.screenshots_per_day, result.unticked_per_day = sweep.screenshots_per_day, sweep.unticked_per_day
+        result.selected_per_day, result.wanted = sweep.selected_per_day, sweep.wanted
         result.excluded, result.excluded_missing = sweep.seen_screenshots, sweep.missing_screenshots
         result.selected = self._counter()
-        selected, selectable = result.selected_per_day, result.selectable_per_day
+        selectable = result.selectable_per_day
         for day in days_of(start, end):
-            logger.info("ℹ️ %s %s: sweep %d tiles = %d selectable + %d screenshots left out; selected %d "
-                        "(day header %d + ticked by tile %d - unticked %d); unreachable %d",
+            logger.info("ℹ️ %s %s: sweep %d tiles = %d selectable + %d screenshots left out; ticked %d "
+                        "(day header added %d, ticked by tile %d, unticked %d)",
                         day.strftime("%a"), day, result.tiles_per_day.get(day, 0), selectable.get(day, 0),
-                        result.screenshots_per_day.get(day, 0), selected.get(day, 0), result.per_day.get(day, 0),
-                        result.ticked_per_day.get(day, 0), result.unticked_per_day.get(day, 0),
-                        max(selectable.get(day, 0) - selected.get(day, 0), 0))
-        mismatches = count_mismatches(selected, selectable)
-        if mismatches:
-            raise FlowError(f"saw {result.week_tiles} selectable tiles in the week but {result.day_total} were "
-                            f"selected (differs on {'; '.join(mismatches)}); "
-                            "the sweep missed items, so screenshots may remain")
-        if result.selected != result.day_total:
-            raise FlowError(f"selection counter reads {result.selected}, expected {result.day_total} "
-                            f"({sweep.unticked} screenshots unticked)")
+                        result.screenshots_per_day.get(day, 0), result.selected_per_day.get(day, 0),
+                        result.per_day.get(day, 0), result.ticked_per_day.get(day, 0),
+                        result.unticked_per_day.get(day, 0))
+        problem = selection_problem(sweep, result.selected)
+        if problem:
+            raise FlowError(f"{problem}; the sweep missed items, so the album would be wrong")
         return result
 
 
@@ -699,7 +696,7 @@ def report(start: date, end: date, title: str, sel: Selection) -> None:
     logger.info("ℹ️ week %s (Sat) .. %s (Fri) -> title: %s", start, end, title)
     for day in sel.per_day:
         logger.info("ℹ️   %s %s  %4d", day.strftime("%a"), day, sel.selected_per_day.get(day, 0))
-    logger.info("ℹ️ %d selected (counter %d), %d screenshots left out%s", sel.day_total, sel.selected,
+    logger.info("ℹ️ %d selected (counter %d), %d screenshots left out%s", sel.wanted, sel.selected,
                 sel.excluded, f" ({sel.excluded_missing} screenshots not in the timeline)"
                 if sel.excluded_missing else "")
 

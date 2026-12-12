@@ -42,35 +42,62 @@ def days_of(start: date, end: date) -> list[date]:
     return [start + timedelta(days=n) for n in range((end - start).days + 1)]
 
 
-def count_mismatches(per_day: dict[date, int], tiles_per_day: dict[date, int]) -> list[str]:
-    """One ``<day>: selected N, tiles M`` entry per day whose two counts disagree."""
-    return [f"{day}: selected {per_day.get(day, 0)}, tiles {tiles_per_day.get(day, 0)}"
-            for day in sorted(set(per_day) | set(tiles_per_day))
-            if per_day.get(day, 0) != tiles_per_day.get(day, 0)]
-
-
 @dataclass
 class Sweep:
-    """What the per-tile pass saw and did, per day."""
+    """What the per-tile pass saw and did: per day for the log, per photo for the check."""
 
     tiles_per_day: dict[date, int] = field(default_factory=dict)  # every dated tile, screenshots included
     ticked_per_day: dict[date, int] = field(default_factory=dict)  # tiles the header missed, ticked one by one
     screenshots_per_day: dict[date, int] = field(default_factory=dict)  # tiles that are excluded items
     unticked_per_day: dict[date, int] = field(default_factory=dict)  # of those, the ones a header had selected
+    selected_per_day: dict[date, int] = field(default_factory=dict)  # wanted tiles last seen ticked
     unticked: int = 0
     seen_screenshots: int = 0
     missing_screenshots: int = 0  # excluded items the timeline never showed
+    wanted: int = 0  # week tiles that are not screenshots: each must end up ticked
+    not_ticked: list[str] = field(default_factory=list)  # labels of wanted tiles last seen unticked or boxless
+    screenshots_ticked: list[str] = field(default_factory=list)  # labels of screenshot tiles last seen ticked
+
+
+# How many failing photos an error names; the rest are counted, so the message stays one line.
+NAMED_PHOTOS = 5
+
+
+def _named(labels: list[str]) -> str:
+    more = f" and {len(labels) - NAMED_PHOTOS} more" if len(labels) > NAMED_PHOTOS else ""
+    return "; ".join(sorted(labels)[:NAMED_PHOTOS]) + more
+
+
+def selection_problem(sweep: Sweep, counter: int) -> Optional[str]:
+    """Why the selection is not exactly the week minus its screenshots, or None when it is.
+
+    The check is per photo: every wanted tile must have been seen ticked and every screenshot
+    unticked, and Photos' own "N selected" counter must agree, which also catches items selected
+    that the sweep never saw as tiles. Per-day figures depend on which header a tile was rendered
+    under, so they are logged, never checked.
+    """
+    ticked = sweep.wanted - len(sweep.not_ticked)
+    if not sweep.not_ticked and not sweep.screenshots_ticked and counter == sweep.wanted:
+        return None
+    parts = [f"{sweep.wanted} photos in the week should be selected; {ticked} are ticked and "
+             f"Photos' counter reads {counter}"]
+    if sweep.not_ticked:
+        parts.append(f"not ticked ({len(sweep.not_ticked)}): {_named(sweep.not_ticked)}")
+    if sweep.screenshots_ticked:
+        parts.append(f"screenshots still ticked ({len(sweep.screenshots_ticked)}): {_named(sweep.screenshots_ticked)}")
+    return "; ".join(parts)
 
 
 @dataclass
 class SweepState:
     """What the tile sweep has seen and done so far, kept across its passes (tile id -> value)."""
 
-    week: dict[str, date] = field(default_factory=dict)  # every dated tile of the week
-    ticked: dict[str, date] = field(default_factory=dict)  # left unticked by the header, ticked by hand
+    week: dict[str, date] = field(default_factory=dict)  # every dated tile of the week: the one day record
+    labels: dict[str, str] = field(default_factory=dict)  # week tile id -> its label
+    checked: dict[str, Optional[bool]] = field(default_factory=dict)  # week tile id -> last seen ticked (None: no box)
+    ticked: set[str] = field(default_factory=set)  # left unticked by the header, ticked by hand
     dropped: dict[str, str] = field(default_factory=dict)  # excluded tiles, by label
-    dropped_day: dict[str, date] = field(default_factory=dict)
-    unticked: dict[str, date] = field(default_factory=dict)  # excluded tiles a header had selected
+    unticked: set[str] = field(default_factory=set)  # excluded tiles a header had selected
     kinds: dict[str, str] = field(default_factory=dict)  # week tile id -> Photo / Video / Burst photo
     outside: dict[str, str] = field(default_factory=dict)  # dated tile id -> "before" / "after" the week
     undated: dict[str, str] = field(default_factory=dict)  # tile id -> label the sweep could not date
@@ -87,8 +114,9 @@ class SweepState:
         on that header's day, dated the way ``select_week`` dates the header: by its first tile. A
         tile under a header outside the week is selected by no week header and is ticked by hand,
         so it counts on its label's day. A scan that has scrolled past a header leaves its tiles
-        with no ``head``; they keep the header they were first seen under, else take the one of
-        the tile before them in the scan.
+        with no ``head``; they take the day of the tile before them in the scan, else keep the
+        one they were last seen under. A pass that first saw a day's tiles before its header was
+        rendered may so place them a day off; a later pass corrects them.
         """
         heads = {h["key"]: label_date(h["label"]) for h in scan.get("headers", ())}
         placed: list[tuple[dict, Optional[date]]] = []
@@ -96,7 +124,7 @@ class SweepState:
         for tile in scan["tiles"]:
             if tile.get("head") is not None:
                 self.head_day[tile["id"]] = heads.get(tile["head"])
-            elif tile["id"] not in self.head_day and current is not None:
+            elif current is not None:
                 self.head_day[tile["id"]] = current
             current = self.head_day.get(tile["id"])
             taken = label_date(tile["label"])
@@ -111,6 +139,21 @@ class SweepState:
         return placed
 
 
+    def result(self, wanted: Counter) -> Sweep:
+        """The sweep's outcome, every per-day figure read off ``week``, the one day record per tile."""
+        def per_day(ids) -> dict[date, int]:
+            return dict(Counter(self.week[i] for i in ids if i in self.week))
+
+        keep = [i for i in self.week if i not in self.dropped]
+        return Sweep(tiles_per_day=per_day(self.week), ticked_per_day=per_day(self.ticked),
+                     screenshots_per_day=per_day(self.dropped), unticked_per_day=per_day(self.unticked),
+                     selected_per_day=per_day(i for i in keep if self.checked.get(i)),
+                     unticked=len(self.unticked), seen_screenshots=len(self.dropped),
+                     missing_screenshots=sum((wanted - Counter(self.dropped.values())).values()),
+                     wanted=len(keep), not_ticked=[self.labels[i] for i in keep if not self.checked.get(i)],
+                     screenshots_ticked=[self.labels[i] for i in self.dropped if self.checked.get(i)])
+
+
 @dataclass
 class Selection:
     per_day: dict[date, int] = field(default_factory=dict)  # added by each day header's select-all
@@ -118,27 +161,16 @@ class Selection:
     ticked_per_day: dict[date, int] = field(default_factory=dict)  # tiles the header missed, ticked one by one
     screenshots_per_day: dict[date, int] = field(default_factory=dict)
     unticked_per_day: dict[date, int] = field(default_factory=dict)
+    selected_per_day: dict[date, int] = field(default_factory=dict)  # wanted tiles last seen ticked
+    wanted: int = 0  # week tiles that are not screenshots
     excluded: int = 0  # screenshot tiles in the week's timeline
     excluded_missing: int = 0
-    selected: int = 0
-
-    @property
-    def selected_per_day(self) -> dict[date, int]:
-        """Tiles selected once the pass is done: headers' select-all + ticked by hand - unticked screenshots."""
-        return dict(Counter(self.per_day) + Counter(self.ticked_per_day) - Counter(self.unticked_per_day))
+    selected: int = 0  # Photos' own "N selected" counter
 
     @property
     def selectable_per_day(self) -> dict[date, int]:
-        """The sweep's tiles minus the excluded ones: what the selection must equal, day by day."""
+        """The sweep's tiles minus the excluded ones, per day."""
         return dict(Counter(self.tiles_per_day) - Counter(self.screenshots_per_day))
-
-    @property
-    def day_total(self) -> int:
-        return sum(self.selected_per_day.values())
-
-    @property
-    def week_tiles(self) -> int:
-        return sum(self.selectable_per_day.values())
 
 
 def settled_value(read: Callable[[], int], pause: Callable[[], None], floor: int,
