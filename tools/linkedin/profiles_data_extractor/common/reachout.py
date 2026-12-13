@@ -435,8 +435,9 @@ def _render_edit_panel(df_all, data_path):
     with col_link:
         if st.session_state.reachout_editing and st.session_state.reachout_selected_record:
             profile_url = st.session_state.reachout_selected_record.get('url_profile', '')
-            if profile_url:
-                st.markdown(f'<a href="{profile_url}" target="_blank" style="text-decoration: none;"><button style="background-color: #0077b5; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">🔗 Open Profile</button></a>', unsafe_allow_html=True)
+            # A blank spreadsheet cell arrives as NaN, which is truthy and not a URL.
+            if isinstance(profile_url, str) and profile_url:
+                st.link_button("🔗 Open Profile", profile_url, type="primary")
     with col_discard:
         if st.session_state.reachout_editing and st.session_state.reachout_selected_record:
             if st.button("🗑️ Discard", key="discard_profile_btn", help="Mark this profile as discarded", width="stretch"):

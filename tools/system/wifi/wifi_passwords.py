@@ -91,6 +91,7 @@ def parse_profile_xmls(tempdir: str) -> List[Dict[str, Any]]:
     
     for path in xml_files:
         try:
+            # security-exempt: XML netsh just wrote into this run's private temp folder; stdlib ElementTree fetches no external entities
             root = ET.parse(path).getroot()
             
             # SSID/name can be in two places depending on schema
