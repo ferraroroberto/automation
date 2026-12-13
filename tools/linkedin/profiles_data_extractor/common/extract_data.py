@@ -14,9 +14,6 @@ sys.path.append(str(Path(__file__).resolve().parents[4]))
 from no_window import NO_WINDOW  # noqa: E402
 from tools.system._lib.pooled_http import pooled_request  # noqa: E402
 
-# `start` only asks the shell to open the file and returns at once; 30 s means it is wedged.
-_OPEN_FILE_TIMEOUT_S = 30
-
 
 def _start_chrome_debug() -> None:
     """Launch Chrome with remote debugging on port 9222 and check the port answers."""
@@ -40,6 +37,7 @@ def _start_chrome_debug() -> None:
 
             # Use subprocess.Popen to start Chrome asynchronously
             subprocess.Popen(
+                # security-exempt: argument list with no shell; the only environment value is this user's own profile folder
                 chrome_cmd,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
@@ -125,21 +123,13 @@ def _open_excel_file() -> None:
 
             if excel_path and Path(excel_path).exists():
                 # Open the Excel file with default application
-                subprocess.run(  # noqa: S602 -- `start` is a cmd builtin; the path is from the app's own config
-                    ["start", "", excel_path],
-                    shell=True,
-                    check=True,
-                    creationflags=NO_WINDOW,
-                    timeout=_OPEN_FILE_TIMEOUT_S,
-                )
+                os.startfile(excel_path)  # noqa: S606 -- no shell; the path is from the app's own config
                 st.success("✅ Excel file opened!")
             else:
                 st.error(f"❌ Excel file not found: {excel_path}")
         else:
             st.error("❌ Configuration file not found")
 
-    except subprocess.TimeoutExpired:
-        st.error(f"❌ Opening the Excel file timed out after {_OPEN_FILE_TIMEOUT_S}s")
     except Exception as e:
         st.error(f"❌ Error opening Excel file: {e}")
 

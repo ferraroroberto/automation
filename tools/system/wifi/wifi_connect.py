@@ -20,6 +20,7 @@ def connect_to_wifi() -> None:
         xml_profile_path = os.path.join(script_directory, 'wifi_connect.xml')
 
         # Parse the XML file to get the SSID
+        # security-exempt: the user's own profile file beside this script; stdlib ElementTree fetches no external entities
         tree = ET.parse(xml_profile_path)
         root = tree.getroot()
         target_ssid = root.find('.//{http://www.microsoft.com/networking/WLAN/profile/v1}name').text

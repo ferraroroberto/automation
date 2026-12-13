@@ -74,10 +74,12 @@ def main(argv: Optional[list] = None) -> int:
         logger.info("ℹ️ A Chrome window will open. Sign in by hand; it closes by itself (10 min max).")
     token = grab_token(site_url, headless=args.refresh, wait_seconds=60 if args.refresh else 600)
     if not token:
+        # security-exempt: logs one of two fixed reason strings, never the token
         logger.error("❌ no valid token found - %s", "sign in did not complete in time"
                      if not args.refresh else "the saved profile is not logged in; run without --refresh")
         return 1
     set_env_value("PARKING_TOKEN", token)
+    # security-exempt: logs only the expiry time, never the token
     logger.info("✅ token saved; expires %s", auth.jwt_expiry(token).isoformat())
     return 0
 
