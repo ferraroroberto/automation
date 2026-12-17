@@ -5,7 +5,9 @@ from unittest import mock
 
 import requests
 
-from tools.linkedin.genially_profiles_extractor import genially_profiles_extractor as gpe
+from tools.linkedin.genially_profiles_extractor import (
+    genially_profiles_extractor as gpe,
+)
 
 
 def _profile(name: str, photo: str) -> gpe.Profile:
