@@ -8,6 +8,8 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
+from tools.system._lib.pooled_http import build_session
+
 logger = logging.getLogger("tools.parking.api")
 
 SLOTS_QUERY = (
@@ -47,7 +49,7 @@ class ParkingApi:
     def __init__(self, endpoint: str, token: str, session: Optional[requests.Session] = None,
                  timeout: float = 20.0) -> None:
         self._endpoint = endpoint
-        self._session = session or requests.Session()
+        self._session = session or build_session()
         self._session.headers.update(
             {"authorization": f"Bearer {token}", "content-type": "application/json"}
         )

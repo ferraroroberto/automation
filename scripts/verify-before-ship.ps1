@@ -230,6 +230,10 @@ try {
     & $python -m unittest discover -s tests/linkedin/open_profiles -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "linkedin open_profiles unittest suite failed." }
 
+    Write-Host "==> unittest (tests/linkedin genially_profiles_extractor)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/linkedin/genially_profiles_extractor -p "test_*.py"
+    if ($LASTEXITCODE -ne 0) { Fail "linkedin genially_profiles_extractor unittest suite failed." }
+
     Write-Host "==> unittest (tests/system/apple)..." -ForegroundColor Cyan
     & $python -m unittest discover -s tests/system/apple -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "apple vcard unittest suite failed." }
