@@ -123,6 +123,9 @@ A deterministic poller (no LLM) that checks every 15 minutes for a free parking 
 - **`venv_manager.py`** - Virtual environment management and monitoring
 - **`mouse_mover.py`** - Automated mouse movement and clicking
 - **`keycaster.py`** - Keyboard input automation and monitoring
+- **`hwinfo_restart.py`** (with `hwinfo_restart.bat`) - Restart HWiNFO64 and stop its leaking Stream Deck plugin, for a recurring schedule — see [`tools/system/README.md`](tools/system/README.md)
+- **`copilot_remap/`** - Remap the Copilot key back to Right Ctrl with a low-level keyboard hook, plus autostart install scripts — see [`tools/system/copilot_remap/README.md`](tools/system/copilot_remap/README.md)
+- **`open_file_latency_diag.py`** - Compare raw file-read latency with the Windows Shell stack for the same path — see [`tools/system/open_file_latency_diag.md`](tools/system/open_file_latency_diag.md)
 - **`quickdeck/`** - Quick Deck / Stream Deck integration
 - **`textexpander/`** - Text expander and prompt templates
 - **`wifi/`** - Wi‑Fi connection scripts, saved‑password export, BAT generator GUI, and network device scanner — see [`tools/system/wifi/README.md`](tools/system/wifi/README.md)
