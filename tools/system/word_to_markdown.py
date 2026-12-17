@@ -85,18 +85,7 @@ class WordToMarkdownConverter:
         if heading_level is not None or has_title:
             level = heading_level if heading_level is not None else 1
             logger.debug(f"🏷️ Rendering as H{level}")
-            if level == 1:
-                return f"# {text}\n\n"
-            if level == 2:
-                return f"## {text}\n\n"
-            if level == 3:
-                return f"### {text}\n\n"
-            if level == 4:
-                return f"#### {text}\n\n"
-            if level == 5:
-                return f"##### {text}\n\n"
-            if level == 6:
-                return f"###### {text}\n\n"
+            return f"{'#' * level} {text}\n\n"
         
         # Check for list styles
         if paragraph.style.name.lower().startswith('list'):
