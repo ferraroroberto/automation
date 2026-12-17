@@ -8,7 +8,7 @@ import threading
 import tkinter as tk
 from datetime import datetime
 from tkinter import filedialog, messagebox, ttk
-from typing import Any, List
+from typing import Any, Callable, List
 
 # NTFS formats volumes up to 16 TB with 4 KB clusters by default. It is assumed rather than read
 # from the volume: it only shapes the estimate for a file whose GetCompressedFileSizeW call failed.
@@ -21,51 +21,30 @@ class TreeSizeAnalyzer:
         self.folder_disk_sizes = {} # Cache for folder disk sizes
         self.file_cache = {}        # Cache for file listings
 
-    def get_folder_size_deep(self, path: str) -> int:
-        if path in self.folder_sizes:
-            return self.folder_sizes[path]
+    def _walk_total(self, path: str, size_of: Callable[[str], int],
+                    cache: dict, label: str) -> int:
+        if path in cache:
+            return cache[path]
         total_size = 0
-        file_count = 0
-        error_count = 0
         try:
             for dirpath, dirnames, filenames in os.walk(path):
                 dirnames[:] = [d for d in dirnames if os.access(os.path.join(dirpath, d), os.R_OK)]
                 for filename in filenames:
-                    filepath = os.path.join(dirpath, filename)
                     try:
-                        size = os.path.getsize(filepath)
-                        total_size += size
-                        file_count += 1
+                        total_size += size_of(os.path.join(dirpath, filename))
                     except OSError:
-                        error_count += 1
+                        continue
         except OSError as e:
             if e.errno != errno.EIO:
-                logging.warning(f"Error calculating deep size for {path}: {e}")
-        self.folder_sizes[path] = total_size
+                logging.warning(f"Error calculating {label} for {path}: {e}")
+        cache[path] = total_size
         return total_size
 
+    def get_folder_size_deep(self, path: str) -> int:
+        return self._walk_total(path, os.path.getsize, self.folder_sizes, "deep size")
+
     def get_folder_disk_size_deep(self, path: str) -> int:
-        if path in self.folder_disk_sizes:
-            return self.folder_disk_sizes[path]
-        total_size = 0
-        file_count = 0
-        error_count = 0
-        try:
-            for dirpath, dirnames, filenames in os.walk(path):
-                dirnames[:] = [d for d in dirnames if os.access(os.path.join(dirpath, d), os.R_OK)]
-                for filename in filenames:
-                    filepath = os.path.join(dirpath, filename)
-                    try:
-                        size = self.get_space_on_disk(filepath)
-                        total_size += size
-                        file_count += 1
-                    except OSError:
-                        error_count += 1
-        except OSError as e:
-            if e.errno != errno.EIO:
-                logging.warning(f"Error calculating disk size for {path}: {e}")
-        self.folder_disk_sizes[path] = total_size
-        return total_size
+        return self._walk_total(path, self.get_space_on_disk, self.folder_disk_sizes, "disk size")
 
     def get_space_on_disk(self, path: str) -> int:
         if not os.path.exists(path):
