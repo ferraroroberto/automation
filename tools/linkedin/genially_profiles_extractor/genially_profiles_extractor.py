@@ -437,9 +437,6 @@ def download_photos(profiles: list[Profile], photos_dir: Path) -> None:
     place to set ``photo_local`` to a path relative to ``photos_dir.parent``.
     Already-downloaded files are reused."""
     runtime_files.make_dirs(photos_dir)
-    session = requests.Session()
-    session.headers.update({"User-Agent": USER_AGENT})
-
     for p in profiles:
         if not p.photo:
             continue
@@ -450,7 +447,7 @@ def download_photos(profiles: list[Profile], photos_dir: Path) -> None:
             p.photo_local = rel
             continue
         try:
-            r = session.get(p.photo, timeout=30)
+            r = pooled_request("GET", p.photo, headers={"User-Agent": USER_AGENT}, timeout=30)
             r.raise_for_status()
             runtime_files.save_bytes(target, r.content)
             p.photo_local = rel
