@@ -86,7 +86,7 @@ Tkinter GUI app: pick a folder and collate every image inside it into a single P
 .\.venv\Scripts\python.exe tools/image/image_to_pdf_collate.py
 ```
 
-There are no command-line arguments — it opens a small window titled "Image → PDF Collate" with a single "Choose Folder & Create PDF" button. The `image_to_pdf_collate.bat` launcher activates the repo's `.venv` (`E:\automation\automation\.venv\Scripts\activate.bat`) and runs the script with no arguments.
+There are no command-line arguments — it opens a small window titled "Image → PDF Collate" with a single "Choose Folder & Create PDF" button. The `image_to_pdf_collate.bat` launcher activates the repo's `.venv` (`.venv\Scripts\activate.bat` at the repo root) and runs the script with no arguments.
 
 ### Behavior
 

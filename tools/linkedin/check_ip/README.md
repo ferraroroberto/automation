@@ -165,7 +165,7 @@ Install the repo's root `requirements.txt` into `.venv` (`pandas`, `numpy`, `req
 ```bash
 ..\..\..\.venv\Scripts\python.exe main.py \
     --config "custom_config.json" \
-    --images-folder "C:\\Users\\rober\\custom_images" \
+    --images-folder "D:\\custom_images" \
     --linkedin-high-threshold 30 \
     --enable-similar-search
 ```
