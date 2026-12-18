@@ -98,7 +98,7 @@ One row per sampled visual type. Text fields are paired with their Notion IDs so
 ..\..\.venv\Scripts\python.exe sample_illustrations.py --config path/to/config.json
 ```
 
-Auth: reads `NOTION_API_TOKEN` from `E:\automation\automation\.env` (same env as the other Notion scripts in this folder).
+Auth: reads `NOTION_API_TOKEN` from the repo-root `.env` (same env as the other Notion scripts in this folder).
 
 ## Typical output
 

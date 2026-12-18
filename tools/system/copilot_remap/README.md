@@ -2,7 +2,7 @@
 
 Restores the physical key that Windows now treats as the **Copilot key** back to behaving like a regular **Ctrl** — including hold behavior, so combos like `Ctrl+C`, `Ctrl+V`, `Ctrl+S` all work.
 
-> **PC-specific.** This setup is configured for **this machine only** (user `rober`, paths under `E:\automation\automation\`, the venv at `.venv\Scripts\pythonw.exe`). Re-run `detect` and `install_autostart.ps1` on any other PC.
+> **PC-specific.** This setup is configured for **this machine only** (the current user, paths under this repo's checkout, the venv at `.venv\Scripts\pythonw.exe`). Re-run `detect` and `install_autostart.ps1` on any other PC.
 
 ---
 
@@ -23,12 +23,12 @@ This is what the script does, using a Win32 **low-level keyboard hook** (`SetWin
 3. **Autostart** — `install_autostart.ps1` registers a per-user **Scheduled Task** named `RemapCopilotKey` that runs the script at every logon, hidden (via `pythonw.exe`, so no console window appears).
 
    ```
-   Trigger : MSFT_TaskLogonTrigger (AtLogOn, UserId=LAPTOP\rober)
-   Action  : E:\automation\automation\.venv\Scripts\pythonw.exe
-             "E:\automation\automation\tools\system\copilot_remap\copilot_remap.py" run
+   Trigger : MSFT_TaskLogonTrigger (AtLogOn, UserId=<machine>\<user>)
+   Action  : <repo>\.venv\Scripts\pythonw.exe
+             "<repo>\tools\system\copilot_remap\copilot_remap.py" run
    Settings: ExecutionTimeLimit=0 (no limit), MultipleInstances=IgnoreNew,
              AllowStartIfOnBatteries=True
-   Principal: rober, Interactive, Limited (no admin needed)
+   Principal: <user>, Interactive, Limited (no admin needed)
    ```
 
 ---
@@ -80,16 +80,14 @@ Get-CimInstance Win32_Process -Filter "Name='pythonw.exe'" |
 ## Reinstall / change
 
 ```powershell
-# Re-detect the chord (e.g. after a driver/firmware change)
-& "e:\automation\automation\.venv\Scripts\python.exe" `
-  "e:\automation\automation\tools\system\copilot_remap\copilot_remap.py" detect
+# From the repo root. Re-detect the chord (e.g. after a driver/firmware change)
+& .\.venv\Scripts\python.exe tools\system\copilot_remap\copilot_remap.py detect
 
 # Show what's currently saved
-& "e:\automation\automation\.venv\Scripts\python.exe" `
-  "e:\automation\automation\tools\system\copilot_remap\copilot_remap.py" show
+& .\.venv\Scripts\python.exe tools\system\copilot_remap\copilot_remap.py show
 
 # Re-register the task (idempotent — uses -Force)
-& "e:\automation\automation\tools\system\copilot_remap\install_autostart.ps1"
+& .\tools\system\copilot_remap\install_autostart.ps1
 ```
 
 To change the target key (e.g. Left Ctrl instead of Right Ctrl), edit `chord.json` directly:
@@ -107,7 +105,7 @@ Then `Stop-ScheduledTask` + `Start-ScheduledTask` to pick up the change.
 ## Uninstall (full removal)
 
 ```powershell
-& "e:\automation\automation\tools\system\copilot_remap\uninstall_autostart.ps1"
+& .\tools\system\copilot_remap\uninstall_autostart.ps1
 ```
 
 This stops any running instance, unregisters the Scheduled Task, and kills any lingering `pythonw.exe` running the script. Files in this folder are left in place — delete the folder yourself if you don't want them.

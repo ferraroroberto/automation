@@ -92,7 +92,7 @@ Before using this automation, you need:
    - Select your integration
 
 3. **Add Token to .env**:
-   - Create `.env` file in `E:\automation\automation\`
+   - Create `.env` file at the repo root
    - Add: `NOTION_API_TOKEN=your_token_here`
 
 ## 📊 Output Structure
@@ -262,7 +262,7 @@ Each checkbox supports:
 ### "NOTION_API_TOKEN not found in environment variables"
 
 **Solution**: 
-1. Create `.env` file in `E:\automation\automation\`
+1. Create `.env` file at the repo root
 2. Add: `NOTION_API_TOKEN=your_token_here`
 3. Get token from https://www.notion.so/my-integrations
 

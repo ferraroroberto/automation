@@ -428,7 +428,7 @@ python main.py --enable-similar-search
 5. Full example with multiple overrides:
 python main.py \
     --config "custom_config.json" \
-    --images-folder "C:\\Users\\rober\\custom_images" \
+    --images-folder "D:\\custom_images" \
     --linkedin-high-threshold 30 \
     --enable-similar-search
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import queue
 import subprocess
 import threading
@@ -42,8 +43,9 @@ class Notifier(Protocol):
 
 class FleetNotifier:
     def __init__(self, env: Dict[str, str], ledger_path: Optional[Path] = None) -> None:
-        self._python = env.get("NOTIFY_PYTHON", "")
-        self._script = env.get("NOTIFY_SCRIPT", "")
+        # A `~/.fleet/...` value is the fleet-paths form; the subprocess call does not expand `~` itself.
+        self._python = os.path.expanduser(env.get("NOTIFY_PYTHON", ""))
+        self._script = os.path.expanduser(env.get("NOTIFY_SCRIPT", ""))
         self._category = env.get("NOTIFY_CATEGORY", "attention")
         self._chat = env.get("NOTIFY_CHAT", "")
         self._ledger_path = ledger_path

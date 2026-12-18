@@ -1,6 +1,6 @@
 # Git Email Identity Policy
 
-This repo (and all sibling repos under `E:\automation\`) use GitHub's privacy-preserving noreply address as the canonical git author email:
+This repo (and all sibling repos under the fleet root, `~/.fleet/root`) use GitHub's privacy-preserving noreply address as the canonical git author email:
 
 ```
 35553560+ferraroroberto@users.noreply.github.com
@@ -17,7 +17,7 @@ git config --global user.email "35553560+ferraroroberto@users.noreply.github.com
 git config --global user.name "Roberto Ferraro"
 ```
 
-**Layer 2 — pre-commit hook** at `C:\Users\rober\.githooks\pre-commit`, activated via:
+**Layer 2 — pre-commit hook** at `~\.githooks\pre-commit`, activated via:
 
 ```powershell
 git config --global core.hooksPath "$HOME/.githooks"
@@ -61,7 +61,7 @@ fi
 git config --global core.hooksPath "$HOME/.githooks"
 
 # 4. Scan for any repo-level overrides that would shadow the global config
-Get-ChildItem E:\automation -Directory | Where-Object { Test-Path "$($_.FullName)\.git" } | ForEach-Object {
+Get-ChildItem "$env:USERPROFILE/.fleet/root" -Directory | Where-Object { Test-Path "$($_.FullName)\.git" } | ForEach-Object {
   $email = git -C $_.FullName config --local user.email 2>$null
   if ($email) { Write-Output "LOCAL OVERRIDE in $($_.Name): $email — unset with: git -C '$($_.FullName)' config --local --unset user.email" }
 }

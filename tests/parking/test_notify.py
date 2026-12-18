@@ -1,6 +1,7 @@
 import json
 import subprocess
 import time
+from pathlib import Path
 
 import pytest
 
@@ -19,6 +20,14 @@ def test_explicit_chat_wins_over_category():
 def test_category_used_when_no_chat():
     cmd = FleetNotifier({**BASE, "NOTIFY_CATEGORY": "log"}).command("hi")
     assert cmd == ["py.exe", "notify_send.py", "--category", "log", "--text", "hi"]
+
+
+def test_tilde_paths_expand_to_the_home_folder(monkeypatch, tmp_path):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    env = {"NOTIFY_PYTHON": "~/.fleet/venv/py.exe", "NOTIFY_SCRIPT": "~/.fleet/config/notify_send.py"}
+    cmd = FleetNotifier(env).command("hi")
+    assert [Path(c) for c in cmd[:2]] == [tmp_path / ".fleet/venv/py.exe", tmp_path / ".fleet/config/notify_send.py"]
 
 
 def test_category_defaults_to_attention():
