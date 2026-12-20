@@ -63,6 +63,7 @@ class ImgurClient:
                 logger.info(f"🚀 Attempt {attempt}/{retries}: Uploading {image_path.name}")
                 
                 with open(image_path, "rb") as file:
+                    # security-exempt: self.api_url is the fixed Imgur API host set in __init__, never a caller's URL
                     response = pooled_request(
                         "POST",
                         self.api_url,

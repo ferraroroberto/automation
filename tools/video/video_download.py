@@ -154,6 +154,7 @@ def download_direct_url(url, output_path, filename, status_callback=None, progre
             existing_file_size = os.path.getsize(output_file)
             headers['Range'] = f'bytes={existing_file_size}-'
         try:
+            # security-exempt: the URL the person typed into this desktop tool's own box; the tool has no remote caller and streams to disk, which safe_outbound's capped body cannot
             with pooled_request("GET", url, stream=True, headers=headers, timeout=30) as response:
                 response.raise_for_status()
                 # Only a 206 continues the partial file; a server that ignores Range answers

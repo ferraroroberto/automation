@@ -65,7 +65,7 @@ The HTML page inlines all data and references photos via relative paths, so it w
 | `output_dir` | string | — | Where outputs are written. Required. |
 | `output_stem` | string | `genially_profiles` | Filename stem for `.json` / `.csv` / `.html`. |
 | `html_title` | string | `Alumnxs` | Heading shown at the top of the HTML page. |
-| `download_photos` | bool | `true` | Download portraits into `photos/`. Cached: existing files are reused. |
+| `download_photos` | bool | `true` | Download portraits into `photos/`. Cached: existing files are reused. A photo URL that names a private, loopback or link-local address, or redirects to one, is skipped with a warning. |
 | `write_html` | bool | `true` | Generate the searchable HTML page. |
 | `save_raw` | bool | `false` | Also persist the raw Genially API JSON. |
 | `verbose` | bool | `false` | Enable DEBUG-level logging. |

@@ -336,16 +336,11 @@ class NotionArticlesSync(PropertyMappingMixin, ChangeDetectionMixin):
             if data:
                 logger.debug(f"📦 Request data: {json.dumps(data, indent=2)}")
             
-            if method == "GET":
-                response = pooled_request("GET", url, headers=self.headers, timeout=30)
-            elif method == "POST":
-                response = pooled_request("POST", url, headers=self.headers, json=data, timeout=30)
-            elif method == "PATCH":
-                response = pooled_request("PATCH", url, headers=self.headers, json=data, timeout=30)
-            elif method == "DELETE":
-                response = pooled_request("DELETE", url, headers=self.headers, timeout=30)
-            else:
+            if method not in ("GET", "POST", "PATCH", "DELETE"):
                 raise ValueError(f"Unsupported method: {method}")
+            body = {"json": data} if method in ("POST", "PATCH") else {}
+            # security-exempt: url is the Notion API base from this tool's own config plus a Notion endpoint path
+            response = pooled_request(method, url, headers=self.headers, timeout=30, **body)
             
             response.raise_for_status()
             return response.json()

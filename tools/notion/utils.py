@@ -194,6 +194,7 @@ def paginated_database_query(
             payload['start_cursor'] = start_cursor
 
         try:
+            # security-exempt: url is the fixed Notion API host plus this database's id
             response = pooled_request("POST", url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S)
             response.raise_for_status()
 
@@ -317,6 +318,7 @@ def patch_page_properties(headers: Dict[str, str], page_id: str, properties: Dic
     """PATCH `properties` onto a Notion page; returns False (and logs why) on failure."""
     page_short = f"{page_id[:8]}...{page_id[-2:]}"
     try:
+        # security-exempt: the fixed Notion API host plus a page id the Notion API returned
         response = pooled_request(
             "PATCH",
             f"https://api.notion.com/v1/pages/{page_id}",

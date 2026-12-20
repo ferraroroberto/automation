@@ -12,18 +12,18 @@ Usage:
 """
 
 import argparse
+import http.client
 import logging
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse, urlunparse
 
-import requests
 import utils as notion_utils
 from dotenv import load_dotenv
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root, so the shared helper imports when run as a script
-from tools.system._lib.pooled_http import pooled_request  # noqa: E402
+from src.safe_outbound import OutboundRefused, fetch  # noqa: E402
 
 # Load environment variables
 load_dotenv()
@@ -91,6 +91,10 @@ class NotionURLNormalizer:
     def _check_url_validity(self, url: str) -> Tuple[bool, str]:
         """
         Check if a URL is accessible using a HEAD (or fallback GET) request.
+
+        The URL is a link saved in Notion, so it is fetched through the SSRF-safe door:
+        a link to a private, loopback or link-local address, or a redirect to one, is
+        reported as refused instead of fetched.
         
         Args:
             url: The URL to check.
@@ -105,18 +109,20 @@ class NotionURLNormalizer:
             }
             
             # Try HEAD request first (faster)
-            response = pooled_request("HEAD", url, headers=headers, allow_redirects=True, timeout=10)
+            response = fetch(url, method="HEAD", headers=headers, timeout=10)
             
-            # If Method Not Allowed (405), try GET (stream=True to download only headers/start)
-            if response.status_code == 405:
-                response = pooled_request("GET", url, headers=headers, stream=True, timeout=10)
+            # If Method Not Allowed (405), try GET, asking for one byte so the body stays small
+            if response.status == 405:
+                response = fetch(url, headers={**headers, "Range": "bytes=0-0"}, timeout=10)
             
-            if 200 <= response.status_code < 400:
-                return True, f"OK ({response.status_code})"
+            if 200 <= response.status < 400:
+                return True, f"OK ({response.status})"
             else:
-                return False, f"Error: {response.status_code}"
+                return False, f"Error: {response.status}"
                 
-        except requests.RequestException as e:
+        except OutboundRefused as e:
+            return False, f"Refused: {e.reason}"
+        except (OSError, http.client.HTTPException) as e:
             return False, f"Failed: {type(e).__name__}"
 
     def _query_notion_database(self, days: int) -> List[Dict]:
