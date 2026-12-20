@@ -32,9 +32,9 @@ from typing import Any, Optional
 import requests
 
 sys.path.append(str(Path(__file__).resolve().parents[3]))  # repo root, so the shared helper imports when run as a script
-from tools.system._lib import runtime_files  # noqa: E402
 from src.safe_outbound import OutboundRefused  # noqa: E402
 from src.safe_outbound import fetch as safe_fetch  # noqa: E402
+from tools.system._lib import runtime_files  # noqa: E402
 from tools.system._lib.pooled_http import pooled_request  # noqa: E402
 
 API_TEMPLATE = "https://view.genially.com/api/view/{genially_id}"
