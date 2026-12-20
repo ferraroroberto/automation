@@ -83,7 +83,7 @@ The normalizer follows these rules:
 ### Key Methods
 
 - `_clean_url()`: Main cleaning logic using `urllib.parse`
-- `_check_url_validity()`: Verification logic using `requests`
+- `_check_url_validity()`: Verification logic using the vendored `safe_outbound.fetch`
 - `process_database()`: Orchestrates the batch processing
 
 ## 📝 Examples
@@ -111,6 +111,7 @@ Output: "https://www.youtube.com/watch?v=abcdef"
 2. **Database Property**: Expects a "link" property of type "url" in the Notion database
 3. **Validation Speed**: Using `--testing` will slow down processing due to network requests
 4. **False Negatives**: Some sites block automated validation requests (403 Forbidden), though a browser User-Agent is used to minimize this.
+5. **Internal Links Are Refused**: A saved link to a private, loopback or link-local address, or one that redirects to such an address, is reported as `Refused: <reason>` and never fetched.
 
 ## 📚 Dependencies
 

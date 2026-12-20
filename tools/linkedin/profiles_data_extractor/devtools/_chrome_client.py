@@ -89,6 +89,7 @@ class ChromeDevToolsClient:
             List of tab dictionaries for LinkedIn search pages
         """
         try:
+            # security-exempt: Chrome's DevTools listing on this PC's loopback, at the debug port this tool launched Chrome with
             response = pooled_request("GET", f"http://localhost:{self.debug_port}/json", timeout=5)
             response.raise_for_status()
             tabs = response.json()
@@ -127,6 +128,7 @@ class ChromeDevToolsClient:
         """
         try:
             # Get list of available tabs
+            # security-exempt: Chrome's DevTools listing on this PC's loopback, at the debug port this tool launched Chrome with
             response = pooled_request("GET", f"http://localhost:{self.debug_port}/json", timeout=5)
             response.raise_for_status()
             tabs = response.json()

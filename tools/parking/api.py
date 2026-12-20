@@ -58,6 +58,7 @@ class ParkingApi:
     def _post(self, label: str, query: str, variables: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         started = time.monotonic()
         try:
+            # security-exempt: the endpoint is PARKING_API_URL from the owner's own .env, never a request's URL
             response = self._session.post(
                 self._endpoint, json={"query": query, "variables": variables or {}},
                 timeout=self._timeout,

@@ -68,6 +68,7 @@ class SearchClient:
         }
         
         try:
+            # security-exempt: the search endpoint is the SerpAPI URL in this tool's own config file; the image URL goes in the query for SerpAPI to fetch
             response = pooled_request("GET", self.search_endpoint, params=params, timeout=SEARCH_TIMEOUT_S)
             
             logger.info(f"🔍 Response Status for {search_type}: {response.status_code}")

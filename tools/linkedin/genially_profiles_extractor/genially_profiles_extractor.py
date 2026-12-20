@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import json
 import logging
 import math
@@ -31,10 +32,14 @@ from typing import Any, Optional
 import requests
 
 sys.path.append(str(Path(__file__).resolve().parents[3]))  # repo root, so the shared helper imports when run as a script
+from src.safe_outbound import OutboundRefused  # noqa: E402
+from src.safe_outbound import fetch as safe_fetch  # noqa: E402
 from tools.system._lib import runtime_files  # noqa: E402
 from tools.system._lib.pooled_http import pooled_request  # noqa: E402
 
 API_TEMPLATE = "https://view.genially.com/api/view/{genially_id}"
+# A photo URL comes from the fetched Genially page, so it is capped like any untrusted download.
+PHOTO_MAX_BYTES = 20 * 1024 * 1024
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -131,6 +136,7 @@ def parse_genially_id(value: str) -> str:
 def fetch_view_json(genially_id: str, timeout: int = 30) -> dict[str, Any]:
     url = API_TEMPLATE.format(genially_id=genially_id)
     logger.info("ℹ️ Fetching %s", url)
+    # security-exempt: API_TEMPLATE pins the Genially host and genially_id is parsed to 24 hex digits
     resp = pooled_request("GET", url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
     resp.raise_for_status()
     return resp.json()
@@ -447,13 +453,20 @@ def download_photos(profiles: list[Profile], photos_dir: Path) -> None:
             p.photo_local = rel
             continue
         try:
-            r = pooled_request("GET", p.photo, headers={"User-Agent": USER_AGENT}, timeout=30)
-            r.raise_for_status()
-            runtime_files.save_bytes(target, r.content)
-            p.photo_local = rel
-            logger.info("✅ photo %s -> %s", p.name, fname)
-        except requests.RequestException as e:
+            # The photo URL is page data, so it goes through the SSRF-safe door: public hosts only, every redirect re-checked.
+            r = safe_fetch(p.photo, headers={"User-Agent": USER_AGENT}, timeout=30, max_body=PHOTO_MAX_BYTES)
+        except OutboundRefused as e:
+            logger.warning("⚠️ refused photo for %s (%s): %s", p.name, p.photo, e)
+            continue
+        except (OSError, http.client.HTTPException) as e:
             logger.warning("⚠️ failed photo for %s (%s): %s", p.name, p.photo, e)
+            continue
+        if not 200 <= r.status < 300:
+            logger.warning("⚠️ failed photo for %s (%s): HTTP %s", p.name, p.photo, r.status)
+            continue
+        runtime_files.save_bytes(target, r.body)
+        p.photo_local = rel
+        logger.info("✅ photo %s -> %s", p.name, fname)
 
 
 # --------------------------------------------------------------------------- #
