@@ -60,6 +60,20 @@ Drafting never sends. `--send` is the only way mail leaves, and it goes through 
 
 A re-run with `--send` first looks in Sent Items and skips (neither drafts nor sends) every subject already there, so a run that failed part-way does not send the messages that already went out twice. The Sent Items check reads the newest rows, so a message sent long ago under the same subject is not seen.
 
+## Relaying a file to the owner's other computer
+
+The routine for "send me <file>" when the file cannot be copied across directly, end to end:
+
+1. Download into its own new folder and check the SHA-256 against the publisher's checksum (and the signature where there is one).
+2. Split into base64 parts named `<stem>.partNNofMM.txt` (9,000,000 characters each) and confirm the parts decode back to the same hash.
+3. Write the join script as `join-and-decode_000.txt` (part 0): it joins the parts, checks the SHA-256, extracts without an installer, and runs the tool's `--version`. Run it once locally on a copy before drafting.
+4. Draft with `--subject-prefix <name>_ --parts 0-N --headless`, after a `--dry-run`. Check the log for `not signed in` (exit 2) before saying anything is under way; the owner signs in again with `--login`.
+5. Read every draft back independently: subject, attachment name, exactly one row per subject, one recipient.
+6. Send: re-run the same command with `--send --yes`. The owner has asked for this as the routine's last step, so no second prompt is needed, but only for a relay to the owner's own address, only for the drafts verified in step 5, and never for another recipient. The owner's request names the files; if it is unclear which tool or release is meant, ask before downloading.
+7. Confirm in Sent Items that every subject is there and Drafts holds none of them, then delete the relay's temp folder and its screenshots under `<profile>/failures/` by exact name.
+
+A run that stops partway is safe to repeat: the identical command skips what is already drafted or in Sent Items and restores lost subjects.
+
 ## Library use
 
 ```python
@@ -93,6 +107,7 @@ Exit codes: `0` ok, `1` a draft or send failed or could not be verified, `2` usa
 - Outlook on the web is not under our control. If its page changes, a selector can stop matching; the run then fails with an error and a screenshot rather than skipping silently.
 - Outlook often saves a new draft without its subject on the first pass; the repair step exists for that.
 - The Drafts counter is read from the folder item's title (`Drafts - 3 items`): while Drafts is the open folder its visible text shows no number, so reading that would leave every count unconfirmed and block every redo.
+- `--send` can refuse the last remaining draft with "not addressed to exactly <to>": with one draft left in Drafts its row is already selected, the click does not open the editor, and the recipient check finds no To chip. Nothing is sent; open that draft in the editor and send it by hand, or send it from a script that opens the editor first and repeats the same checks.
 - Each 9 MB attachment uploads before the next draft starts, so a long run takes a while.
 - Outlook renders only about eight rows of the Drafts list at a time, so every read of it (verification, the already-drafted skip, the subject repair, finding the draft to send) scrolls the list from top to bottom. A long list therefore makes those steps slower, not blind.
 
