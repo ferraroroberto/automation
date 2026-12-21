@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(REPO_ROOT / "scripts"))
 sys.path.append(str(REPO_ROOT))
 
-import comment_ratchet  # noqa: E402
+from fleet_ratchets import comment_ratchet  # noqa: E402
 
 
 def constant_getters(source: str, filename: str = "<fixture>") -> list[tuple[int, str]]:
