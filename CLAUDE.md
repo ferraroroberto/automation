@@ -16,18 +16,18 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 
 ```powershell
 & .\.venv\Scripts\python.exe -m compileall -q -x '\.venv' .
-& .\.venv\Scripts\python.exe scripts\structure_ratchet.py
-& .\.venv\Scripts\python.exe scripts\instruction_ratchet.py
-& .\.venv\Scripts\python.exe scripts\doc_refs_ratchet.py
-& .\.venv\Scripts\python.exe scripts\dead_code_ratchet.py
-& .\.venv\Scripts\python.exe scripts\static_ratchet.py
-& .\.venv\Scripts\python.exe scripts\docs_ratchet.py
-& .\.venv\Scripts\python.exe scripts\start_here_ratchet.py
-& .\.venv\Scripts\python.exe scripts\comment_ratchet.py
-& .\.venv\Scripts\python.exe scripts\conventions_ratchet.py
-& .\.venv\Scripts\python.exe scripts\request_budget_ratchet.py
-& .\.venv\Scripts\python.exe scripts\glossary_ratchet.py
-& .\.venv\Scripts\python.exe scripts\personal_data_ratchet.py
+& .\.venv\Scripts\python.exe -m fleet_ratchets.structure_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.instruction_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.doc_refs_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.dead_code_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.static_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.docs_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.start_here_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.comment_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.conventions_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.request_budget_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.glossary_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.personal_data_ratchet
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/scripts -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/system/foldersearcher -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/system -p "test_*.py"
@@ -81,4 +81,4 @@ The verification run above is gated by vendored ratchet scripts, each configured
 
 ## Naming
 
-Before naming anything, read the fleet glossary (`docs/fleet-glossary.md`) and this repo's `GLOSSARY.md`. The glossary ratchet (`scripts/glossary_ratchet.py`) in the gate fails a new use of a word either lists under _Avoid_.
+Before naming anything, read the fleet glossary (`docs/fleet-glossary.md`) and this repo's `GLOSSARY.md`. The glossary ratchet (`fleet_ratchets.glossary_ratchet`) in the gate fails a new use of a word either lists under _Avoid_.

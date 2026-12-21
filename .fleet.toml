@@ -13,50 +13,22 @@ depends_on  = ["fleet-config"]
 # [vendored] -- components copied byte-for-byte from project-scaffolding, with the
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
 [vendored]
-security_ratchet = { src = "scripts/ratchets/security_ratchet.py", sha = "ed092e26e7588cd77ae80a376ab73d7d0eb663cf", dest = "scripts/security_ratchet.py" }
-security_rules = { src = "scripts/ratchets/security_rules.yaml", sha = "2283942d72dab46a26c91cca72d50b053d4e1c19", dest = "scripts/security_rules.yaml" }
 webhook_replay = { src = "src/webhook_replay.py", sha = "6eb88a26d3de361324c6af0d2e617a7de18a4b1c", dest = "src/webhook_replay.py" }
-security_contract_template = { src = "tests/security/test_security_contract.py.template", sha = "ed092e26e7588cd77ae80a376ab73d7d0eb663cf", dest = "tests/security/test_security_contract.py.template" }
-security_contract = { src = "tests/security/_security_contract.py", sha = "6eb88a26d3de361324c6af0d2e617a7de18a4b1c", dest = "tests/security/_security_contract.py" }
 safe_outbound = { src = "src/safe_outbound.py", sha = "6eb88a26d3de361324c6af0d2e617a7de18a4b1c", dest = "src/safe_outbound.py" }
 security_ratchet_doc = { src = "docs/security-ratchet.md", sha = "ed092e26e7588cd77ae80a376ab73d7d0eb663cf", dest = "docs/security-ratchet.md" }
-start_here_ratchet = { src = "scripts/ratchets/start_here_ratchet.py", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "scripts/start_here_ratchet.py" }
 start_here_ratchet_doc = { src = "docs/start-here-ratchet.md", sha = "adbee1bb5cb91ec62955d6aa37a9fce6c3636b32", dest = "docs/start-here-ratchet.md" }
-structure_ratchet = { src = "scripts/ratchets/structure_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/structure_ratchet.py" }
-structure_layout = { src = "scripts/ratchets/structure_layout.py", sha = "d62181f28cf36ca676f8a3b424271c5c3a728487", dest = "scripts/structure_layout.py" }
-structure_band = { src = "scripts/ratchets/structure_band.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/structure_band.py" }
 box_lock_gate = { src = "scripts/box_lock_gate.ps1", sha = "de5b351ecbc58f0908bc1cbdcdf76fd41f36005d", dest = "scripts/box_lock_gate.ps1" }
-instruction_ratchet = { src = "scripts/ratchets/instruction_ratchet.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/instruction_ratchet.py" }
-doc_refs_ratchet = { src = "scripts/ratchets/doc_refs_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/doc_refs_ratchet.py" }
-doc_refs_trees = { src = "scripts/doc_refs/doc_refs_trees.py", sha = "480893038d0adb33031aa7cb388617cce0f39ea7", dest = "scripts/doc_refs/doc_refs_trees.py" }
-dead_code_ratchet = { src = "scripts/ratchets/dead_code_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/dead_code_ratchet.py" }
-static_ratchet = { src = "scripts/ratchets/static_ratchet.py", sha = "6573b1b06ac219ba66ced2717c878cf1c342cbb3", dest = "scripts/static_ratchet.py" }
-docs_ratchet = { src = "scripts/ratchets/docs_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/docs_ratchet.py" }
-comment_ratchet = { src = "scripts/ratchets/comment_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/comment_ratchet.py" }
-conventions_ratchet = { src = "scripts/ratchets/conventions_ratchet.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/conventions_ratchet.py" }
-conventions_readers = { src = "scripts/conventions_readers.py", sha = "6484c6aeb78e44610636af1662d9ce78969ca8bd", dest = "scripts/conventions_readers.py" }
-conventions_state = { src = "scripts/conventions_state.py", sha = "4d0b0ff30e23eb95c73c4b0b1517ec6a43d3a836", dest = "scripts/conventions_state.py" }
-runtime_write_ratchet = { src = "scripts/ratchets/runtime_write_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/runtime_write_ratchet.py" }
-runtime_write_resolve = { src = "scripts/runtime_write_resolve.py", sha = "ce64203b017ba636c82737ee7f768c9ef6f422cd", dest = "scripts/runtime_write_resolve.py" }
-instruction_frontmatter = { src = "scripts/instruction_frontmatter.py", sha = "e55de9619b9625c5499e1b9077350f9860e6037b", dest = "scripts/instruction_frontmatter.py" }
-instruction_repeats = { src = "scripts/ratchets/instruction_repeats.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/instruction_repeats.py" }
-request_budget_ratchet = { src = "scripts/ratchets/request_budget_ratchet.py", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "scripts/request_budget_ratchet.py" }
-request_budget_scan = { src = "scripts/request_budget_scan.py", sha = "5ba99b0a04b1b5d7b3689f8f7a59bd3fe625a9bc", dest = "scripts/request_budget_scan.py" }
 pooled_http = { src = "src/pooled_http.py", sha = "2283942d72dab46a26c91cca72d50b053d4e1c19", dest = "tools/system/_lib/pooled_http.py" }
 
 # [structure_ratchet] -- the scaffold's baseline-and-ratchet layout stage. The gate
-# (scripts/verify-before-ship.ps1) runs scripts/structure_ratchet.py, which fails when
+# (scripts/verify-before-ship.ps1) runs fleet_ratchets.structure_ratchet, which fails when
 # a new file passes 1,000 lines, a new function 100 lines or a flat directory 40
 # modules, when a baselined offender grows past its size in
 # .structure-ratchet-baseline.json, and when the root folders do not match `shape`
 # plus `tools/` (the multi-tool home). Existing offenders are baselined at today's size, never
 # excluded. Exit 3 (git unusable, an unparseable file, an unknown shape) fails the
 # gate. Procedure: project-scaffolding docs/structure-ratchet.md.
-ratchet_baseline = { src = "scripts/ratchets/ratchet_baseline.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/ratchet_baseline.py" }
-personal_data_ratchet = { src = "scripts/ratchets/personal_data_ratchet.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/personal_data_ratchet.py" }
 fleet_glossary = { src = "docs/fleet-glossary.md", sha = "c1db5cbeafae0131e5fd1b8cc5288eaaf8f7af4a", dest = "docs/fleet-glossary.md" }
-glossary_ratchet = { src = "scripts/ratchets/glossary_ratchet.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/glossary_ratchet.py" }
-conventions_hub = { src = "scripts/ratchets/conventions_hub.py", sha = "ba5188e179daeb5032a0141cad6375731ed4fd5a", dest = "scripts/conventions_hub.py" }
 comment_ratchet_doc = { src = "docs/comment-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/comment-ratchet.md" }
 conventions_ratchet_doc = { src = "docs/conventions-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/conventions-ratchet.md" }
 dead_code_ratchet_doc = { src = "docs/dead-code-ratchet.md", sha = "9a69719c9234af0f8124d696fc8854c2f9cdcca3", dest = "docs/dead-code-ratchet.md" }
@@ -76,7 +48,7 @@ baseline = ".ratchets/structure.json"
 
 # [instruction_ratchet] -- the scaffold's baseline-and-ratchet stage over the
 # instruction files (CLAUDE.md, AGENTS.md; this repo keeps no skills or rules files).
-# The gate runs scripts/instruction_ratchet.py, which fails when a violation-cap hit
+# The gate runs fleet_ratchets.instruction_ratchet, which fails when a violation-cap hit
 # count rises above .instruction-ratchet-baseline.json or CLAUDE.md passes its size cap.
 # Existing hits are baselined, never excluded. Exit 3 (git unusable, unreadable file)
 # fails the gate as NOT CONFIRMED. Procedure: project-scaffolding docs/instruction-ratchet.md.
@@ -88,7 +60,7 @@ agents_pointer = true
 repeated_text_words = 12
 
 # [doc_refs_ratchet] -- the scaffold's baseline-and-ratchet stage over documentation
-# references. The gate runs scripts/doc_refs_ratchet.py, which fails when README.md,
+# references. The gate runs fleet_ratchets.doc_refs_ratchet, which fails when README.md,
 # CLAUDE.md or docs/**/*.md names a repo path, `python -m` module or relative link
 # that does not exist and is not recorded in .doc-refs-ratchet-baseline.json. No port
 # is declared here, so ports are not checked. Exit 3 (git unusable, a non-UTF-8 file, an
@@ -101,7 +73,7 @@ include  = ["README.md", "CLAUDE.md", "docs/", "tools/"]
 baseline = ".ratchets/doc-refs.json"
 
 # [dead_code_ratchet] -- the scaffold's baseline-and-ratchet stage over unreferenced
-# Python definitions. The gate runs scripts/dead_code_ratchet.py, which fails when a new
+# Python definitions. The gate runs fleet_ratchets.dead_code_ratchet, which fails when a new
 # function, class or method has no reference anywhere in the tracked tree and is not
 # recorded in .dead-code-ratchet-baseline.json. Exit 3 (git unusable, a file that does
 # not parse) fails the gate as NOT CONFIRMED. Procedure: project-scaffolding
@@ -112,7 +84,7 @@ baseline = ".ratchets/dead-code.json"
 
 # [static_ratchet] -- the scaffold's baseline-and-ratchet stage over duplicated blocks
 # (jscpd, via npx), unused imports and variables, and a curated set of ruff bug and
-# security codes. The gate runs scripts/static_ratchet.py, which fails when a finding is
+# security codes. The gate runs fleet_ratchets.static_ratchet, which fails when a finding is
 # not recorded in .static-ratchet-baseline.json. Existing findings are baselined, never
 # excluded; vendored scripts are left out automatically. Exit 3 (no npx, ruff missing,
 # a detector that did not run) fails the gate as NOT CONFIRMED. Procedure:
@@ -123,7 +95,7 @@ baseline = ".ratchets/static.json"
 
 # [docs_ratchet] -- the scaffold's baseline-and-ratchet stage over Markdown docs:
 # the root README's size in bytes and the history markers (issue references, dated and
-# changelog headings) per file. The gate runs scripts/docs_ratchet.py, which fails when either
+# changelog headings) per file. The gate runs fleet_ratchets.docs_ratchet, which fails when either
 # rises above .docs-ratchet-baseline.json. `include` widens the vendored default
 # (`README.md`, `docs/`) to `tools/`, since a per-tool
 # README carries the same present-tense rule the vendored default only checked at the
@@ -137,7 +109,7 @@ include  = ["README.md", "docs/", "tools/"]
 
 # [comment_ratchet] -- the scaffold's baseline-and-ratchet stage over issue references
 # (#NNN) in product-code comments (.py, .js, .css, .ps1), counted per file. The gate runs
-# scripts/comment_ratchet.py, which fails when a file's count rises above
+# fleet_ratchets.comment_ratchet, which fails when a file's count rises above
 # .comment-ratchet-baseline.json. Tests and vendored scripts are left out automatically.
 # Existing references are baselined, never excluded. Exit 3 (git unusable, a file that
 # could not be scanned) fails the gate as NOT CONFIRMED. Procedure: project-scaffolding
@@ -150,7 +122,7 @@ history_phrases = true
 
 # [conventions_ratchet] -- the scaffold's baseline-and-ratchet stage over fleet conventions
 # held as stdlib `ast` rules, counted per file and rule. The gate runs
-# scripts/conventions_ratchet.py, which fails when a file's count for an enabled rule rises
+# fleet_ratchets.conventions_ratchet, which fails when a file's count for an enabled rule rises
 # above .conventions-ratchet-baseline.json. Vendored scripts are left out automatically.
 # Rules enabled here: no-window (a Windows repo that spawns external tools; no_window.py is
 # the shared flag) and no-drive-path (no hardcoded drive paths). logging-not-print is off
@@ -176,7 +148,7 @@ why    = "outbound HTTP goes through the pooled session in tools/system/_lib/poo
 # [request_budget_ratchet] -- the scaffold's baseline-and-ratchet stage over polling and background-loop
 # waste: fixed-rate browser polls, sub-2-second poll intervals, unwatched server loops, per-request
 # directory scans, default-pool use and a web app without the timing middleware. The gate runs
-# scripts/request_budget_ratchet.py, which fails when a file's count for a rule rises above
+# fleet_ratchets.request_budget_ratchet, which fails when a file's count for a rule rises above
 # .request-budget-ratchet-baseline.json. This repo serves no HTTP and ships no browser code;
 # `server_paths` covers the Python tools and scripts, where an unwatched loop would show up.
 # `handler_dirs` is left out, so the per-request scan rule is off (no request handlers exist). Exit 3 (git
@@ -292,7 +264,7 @@ function   = "ScreenRecorderGUI._record"
 interval_s = 0.1
 why        = "grabs one frame per 1/fps seconds while the recording runs; the pace is the frame rate, and the loop ends when the user stops recording"
 
-# [runtime_write_ratchet] -- scripts/runtime_write_ratchet.py fails when a tracked
+# [runtime_write_ratchet] -- fleet_ratchets.runtime_write_ratchet fails when a tracked
 # Python file gains a write target (open for writing, Path.write_*, mkdir, a log
 # FileHandler, sqlite3.connect, a copy destination) whose path resolves under a code
 # folder, beyond .runtime-write-ratchet-baseline.json; a new target it cannot resolve
@@ -324,7 +296,7 @@ name   = "mouse-mover"
 module = "tools/system/mouse_mover.py"
 type   = "MoverState"
 
-# [glossary_ratchet] -- scripts/glossary_ratchet.py fails when a tracked file gains a word the
+# [glossary_ratchet] -- fleet_ratchets.glossary_ratchet fails when a tracked file gains a word the
 # fleet glossary (docs/fleet-glossary.md) or GLOSSARY.md lists under _Avoid_, beyond
 # .ratchets/glossary.json, and on a malformed or contradicting glossary entry. Existing uses
 # are baselined and may only shrink. Exit 3 (not confirmed) fails the gate.
@@ -332,7 +304,7 @@ type   = "MoverState"
 enabled  = true
 baseline = ".ratchets/glossary.json"
 
-# [personal_data_ratchet] -- scripts/personal_data_ratchet.py fails when a tracked file gains an
+# [personal_data_ratchet] -- fleet_ratchets.personal_data_ratchet fails when a tracked file gains an
 # absolute local path, a personal email address, the owner's handle used as a value, or a word from
 # the machine-local term list, beyond .ratchets/personal-data.json. Every rule is on, so a term rule
 # with no list to read is `unknown`, exit 3, never a pass. A finding is reported as file, line and
@@ -347,15 +319,15 @@ exclude  = ["LICENSE"]
 
 # [start_here_ratchet] -- the scaffold's baseline-and-ratchet stage over the two guide pages,
 # docs/start-here.md and docs/quick-reference.md, and the README's link to the first. The gate
-# runs scripts/start_here_ratchet.py with an empty baseline. Exit 3 (a page or the README
+# runs fleet_ratchets.start_here_ratchet with an empty baseline. Exit 3 (a page or the README
 # unreadable) fails the gate as NOT CONFIRMED. Procedure: docs/start-here-ratchet.md.
 [start_here_ratchet]
 enabled  = true
 baseline = ".ratchets/start-here.json"
 
 # ---------------------------------------------------------------------------
-# Security ratchet. scripts/security_ratchet.py runs maintained scanners (ruff's
-# bandit codes, Semgrep with the registry packs and scripts/security_rules.yaml,
+# Security ratchet. fleet_ratchets.security_ratchet runs maintained scanners (ruff's
+# bandit codes, Semgrep with the registry packs and the package's security_rules.yaml,
 # pip-audit), keys their findings into one list and fails on a new High finding
 # or a new finding in a file the change touches, beyond .ratchets/security.json.
 # A listed tool that is not installed is exit 3 (not run), never a pass. semgrep
@@ -366,3 +338,14 @@ enabled  = true
 baseline = ".ratchets/security.json"
 tools    = ["ruff", "semgrep", "pip-audit"]
 require_contract = true
+
+# fleet-ratchets update bot (project-scaffolding docs/ratchets-package.md, "Update bot"):
+# a daily local job opens a bump pull request when a newer ratchets-v release is tagged.
+# auto_merge is the owner's switch; a major never merges itself.
+[ratchets_update]
+enabled    = true
+auto_merge = false
+forge      = "github"
+remote     = "origin"
+base       = "main"
+gate       = ["{python}", "-m", "fleet_ratchets.run_ratchets"]

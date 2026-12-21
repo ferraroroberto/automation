@@ -65,7 +65,7 @@ try {
     # root folder outside the declared shape; exit 3 is "not confirmed" (git unusable,
     # unparseable file, unknown shape). Both fail: 3 is never a pass.
     Write-Host "==> structure ratchet..." -ForegroundColor Cyan
-    & $python "scripts/structure_ratchet.py"
+    & $python -m fleet_ratchets.structure_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "structure ratchet NOT CONFIRMED (exit 3) -- it could not measure the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "structure ratchet failed (see findings above)." }
 
@@ -73,7 +73,7 @@ try {
     # its baseline or an instruction file past its size cap; exit 3 is "not confirmed" (git
     # unusable, unreadable file). Both fail: 3 is never a pass.
     Write-Host "==> instruction ratchet..." -ForegroundColor Cyan
-    & $python "scripts/instruction_ratchet.py"
+    & $python -m fleet_ratchets.instruction_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "instruction ratchet NOT CONFIRMED (exit 3) -- it could not measure the instruction files." }
     if ($LASTEXITCODE -ne 0) { Fail "instruction ratchet failed (see findings above)." }
 
@@ -81,7 +81,7 @@ try {
     # or relative link that does not exist and is not baselined; exit 3 is "not confirmed" (git
     # unusable, a non-UTF-8 doc, an unclosed fence). Both fail: 3 is never a pass.
     Write-Host "==> doc refs ratchet..." -ForegroundColor Cyan
-    & $python "scripts/doc_refs_ratchet.py"
+    & $python -m fleet_ratchets.doc_refs_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "doc refs ratchet NOT CONFIRMED (exit 3) -- it could not read the docs or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "doc refs ratchet failed (see findings above)." }
 
@@ -89,7 +89,7 @@ try {
     # nothing references and the baseline does not record; exit 3 is "not confirmed" (git
     # unusable, a tracked .py file that does not parse). Both fail: 3 is never a pass.
     Write-Host "==> dead code ratchet..." -ForegroundColor Cyan
-    & $python "scripts/dead_code_ratchet.py"
+    & $python -m fleet_ratchets.dead_code_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "dead code ratchet NOT CONFIRMED (exit 3) -- it could not read or parse the tracked Python." }
     if ($LASTEXITCODE -ne 0) { Fail "dead code ratchet failed (see findings above)." }
 
@@ -97,7 +97,7 @@ try {
     # curated ruff finding the baseline does not record; exit 3 is "not confirmed" (no npx,
     # ruff missing, a detector that did not run). Both fail: 3 is never a pass.
     Write-Host "==> static ratchet..." -ForegroundColor Cyan
-    & $python "scripts/static_ratchet.py"
+    & $python -m fleet_ratchets.static_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "static ratchet NOT CONFIRMED (exit 3) -- a detector (npx/jscpd or ruff) could not run." }
     if ($LASTEXITCODE -ne 0) { Fail "static ratchet failed (see findings above)." }
 
@@ -105,7 +105,7 @@ try {
     # baseline, or a file whose history-marker count rose; exit 3 is "not confirmed" (git unusable,
     # a non-UTF-8 doc, an unclosed fence or comment). Both fail: 3 is never a pass.
     Write-Host "==> docs ratchet..." -ForegroundColor Cyan
-    & $python "scripts/docs_ratchet.py"
+    & $python -m fleet_ratchets.docs_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "docs ratchet NOT CONFIRMED (exit 3) -- it could not read the docs or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "docs ratchet failed (see findings above)." }
 
@@ -113,7 +113,7 @@ try {
     # quick-reference page, or a README that does not link the first, beyond the baseline; exit 3
     # is "not confirmed" (a page or the README unreadable). Both fail: 3 is never a pass.
     Write-Host "==> start here ratchet..." -ForegroundColor Cyan
-    & $python "scripts/start_here_ratchet.py"
+    & $python -m fleet_ratchets.start_here_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "start here ratchet NOT CONFIRMED (exit 3) -- it could not read a page or the README." }
     if ($LASTEXITCODE -ne 0) { Fail "start here ratchet failed (see findings above)." }
 
@@ -121,7 +121,7 @@ try {
     # comments rose above its baseline; exit 3 is "not confirmed" (git unusable, a file that could
     # not be scanned). Both fail: 3 is never a pass.
     Write-Host "==> comment ratchet..." -ForegroundColor Cyan
-    & $python "scripts/comment_ratchet.py"
+    & $python -m fleet_ratchets.comment_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "comment ratchet NOT CONFIRMED (exit 3) -- it could not scan a source file or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "comment ratchet failed (see findings above)." }
 
@@ -129,7 +129,7 @@ try {
     # (no-window, no-drive-path, subprocess-timeout) rose above its baseline; exit 3 is "not confirmed" (git unusable, a
     # tracked .py file that does not parse). Both fail: 3 is never a pass.
     Write-Host "==> conventions ratchet..." -ForegroundColor Cyan
-    & $python "scripts/conventions_ratchet.py"
+    & $python -m fleet_ratchets.conventions_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "conventions ratchet NOT CONFIRMED (exit 3) -- it could not read or parse the tracked Python." }
     if ($LASTEXITCODE -ne 0) { Fail "conventions ratchet failed (see findings above)." }
 
@@ -137,7 +137,7 @@ try {
     # rule (fixed-rate poll, poll floor, unwatched loop, default pool, ...) rose above its baseline; exit 3 is
     # "not confirmed" (git unusable, unreadable file, unparseable source). Both fail: 3 is never a pass.
     Write-Host "==> request budget ratchet..." -ForegroundColor Cyan
-    & $python "scripts/request_budget_ratchet.py"
+    & $python -m fleet_ratchets.request_budget_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "request budget ratchet NOT CONFIRMED (exit 3) -- it could not read the source files or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "request budget ratchet failed (see findings above)." }
 
@@ -145,12 +145,12 @@ try {
     # resolving under a code folder rose above its baseline; exit 3 is "not confirmed" (a new target
     # it cannot resolve, git unusable, a tracked .py file that does not parse). Both fail.
     Write-Host "==> runtime write ratchet..." -ForegroundColor Cyan
-    & $python "scripts/runtime_write_ratchet.py"
+    & $python -m fleet_ratchets.runtime_write_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "runtime write ratchet NOT CONFIRMED (exit 3) -- see the unresolved targets above." }
     if ($LASTEXITCODE -ne 0) { Fail "runtime write ratchet failed (see findings above)." }
 
     Write-Host "==> glossary ratchet (no new use of an avoided word)..." -ForegroundColor Cyan
-    & $python "scripts/glossary_ratchet.py"
+    & $python -m fleet_ratchets.glossary_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "glossary ratchet NOT CONFIRMED (exit 3) -- it could not read a glossary, a file or the tree." }
     if ($LASTEXITCODE -ne 0) { Fail "glossary ratchet failed (see findings above)." }
 
@@ -159,7 +159,7 @@ try {
     # confirmed" (no term list on this machine, git unusable, a file it cannot read). Findings name
     # file, line and rule, never the matched text. Every non-zero exit fails.
     Write-Host "==> personal data ratchet..." -ForegroundColor Cyan
-    & $python "scripts/personal_data_ratchet.py"
+    & $python -m fleet_ratchets.personal_data_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "personal data ratchet NOT CONFIRMED (exit 3) -- a rule is unknown (no term list) or the tree could not be read." }
     if ($LASTEXITCODE -ne 0) { Fail "personal data ratchet failed (see findings above)." }
 
@@ -167,7 +167,7 @@ try {
     # pip-audit) keyed into one baseline: exit 1 is a new High finding, or a new finding in a touched
     # file; exit 3 is "not confirmed" (a listed scanner missing or silent). Both fail.
     Write-Host "==> security ratchet..." -ForegroundColor Cyan
-    & $python "scripts/security_ratchet.py"
+    & $python -m fleet_ratchets.security_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "security ratchet NOT CONFIRMED (exit 3) -- a listed scanner is not installed or did not answer." }
     if ($LASTEXITCODE -ne 0) { Fail "security ratchet failed (see findings above)." }
 
@@ -175,7 +175,7 @@ try {
     # folders, so the probe after the suites names only what they wrote.
     $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
     Write-Host "==> runtime write probe (snapshot)..." -ForegroundColor Cyan
-    & $python "scripts/runtime_write_ratchet.py" --snapshot $runtimeSnapshot
+    & $python -m fleet_ratchets.runtime_write_ratchet --snapshot $runtimeSnapshot
     if ($LASTEXITCODE -ne 0) { Fail "runtime write probe could not take its snapshot (exit $LASTEXITCODE)." }
 
     Write-Host "==> unittest (tests/scripts)..." -ForegroundColor Cyan
@@ -263,7 +263,7 @@ try {
     if ($LASTEXITCODE -ne 0) { Fail "parking pytest suite failed." }
 
     Write-Host "==> runtime write probe..." -ForegroundColor Cyan
-    & $python "scripts/runtime_write_ratchet.py" --probe $runtimeSnapshot
+    & $python -m fleet_ratchets.runtime_write_ratchet --probe $runtimeSnapshot
     if ($LASTEXITCODE -eq 3) { Fail "runtime write probe NOT CONFIRMED (exit 3) -- the snapshot could not be read." }
     if ($LASTEXITCODE -ne 0) { Fail "runtime write probe failed: the suites left a file under a code folder (see above)." }
 }

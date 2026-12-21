@@ -22,7 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(REPO_ROOT / "scripts"))
 sys.path.append(str(REPO_ROOT))
 
-import comment_ratchet  # noqa: E402
+from fleet_ratchets import comment_ratchet  # noqa: E402
 
 
 def _docstring_nodes(tree: ast.Module) -> list[tuple[ast.AST, str]]:
