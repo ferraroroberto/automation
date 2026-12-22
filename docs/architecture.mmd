@@ -24,7 +24,7 @@ flowchart TB
     IMAGE["tools/image/\nillustrations_formatter(_gui) · image_resizer ·\ncarrousel_pdf_to_jpg · pdf_to_jpg/ · screenshot · imgur_check_rate ·\nphotos_archive (CLI) + photos_archive_config/_metadata/_duplicates\n(config+logging / date extraction+scan / duplicate analysis)"]
     VIDEO["tools/video/\nscreen_recorder · video_download · video_reencoder ·\nvideo_trim/concatenator · _ffmpeg_utils.py (shared ffmpeg/ffprobe helpers) ·\ngpu_recovery (reads powershell/nvidia-smi/pnputil via _lib/console_output)"]
     TEXT["tools/text/\nconvert_pdf_to_txt · clean_sensitive_data"]
-    TESTS["tests/\none folder per domain, mirroring the tool path it covers\n(tests/system/wifi/ tests tools/system/wifi/)"]
+    TESTS["tests/\none folder per domain, mirroring the tool path it covers\n(tests/unit/system/wifi/ tests tools/system/wifi/)"]
     EXCEL["tools/excel/\naccounting_stripe/"]
     HTML["tools/html/\ncountdown_timer.html"]
     SMARTLIFE["tools/smart_life/\ndevice automation (despacho_switch.bat, devices.sample.json)"]

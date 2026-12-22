@@ -29,26 +29,26 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m fleet_ratchets.glossary_ratchet
 & .\.venv\Scripts\python.exe -m fleet_ratchets.personal_data_ratchet
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/scripts -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/system/foldersearcher -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/system -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/google -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/notion/articles_sync -p "test*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/notion -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/system/wifi -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/audio -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system/foldersearcher -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/google -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/notion/articles_sync -p "test*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/notion -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system/wifi -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/audio -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/excel/accounting_stripe -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/linkedin/profiles_data_extractor/devtools -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/linkedin/profiles_data_extractor/common -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/linkedin/check_ip -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/linkedin/open_profiles -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/linkedin/genially_profiles_extractor -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/system/apple -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/system/quickdeck -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/image -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/video -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/profiles_data_extractor/devtools -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/profiles_data_extractor/common -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/check_ip -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/open_profiles -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/genially_profiles_extractor -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system/apple -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system/quickdeck -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/image -p "test_*.py"
+& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/video -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/text -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/smart_life -p "test_*.py"
-& .\.venv\Scripts\python.exe -m pytest -q tests/parking
+& .\.venv\Scripts\python.exe -m pytest -q tests/unit/parking
 ```
 
 All thirty-four must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.

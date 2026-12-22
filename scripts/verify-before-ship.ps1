@@ -182,72 +182,72 @@ try {
     & $python -m unittest discover -s tests/scripts -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "gate wiring unittest suite failed." }
 
-    Write-Host "==> unittest (tests/system/foldersearcher)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/system/foldersearcher -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/system/foldersearcher)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/system/foldersearcher -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "foldersearcher unittest suite failed." }
 
-    Write-Host "==> unittest (tests/system)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/system -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/system)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/system -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "system unittest suites (config hygiene, outlook web mail, word to markdown) failed." }
 
-    Write-Host "==> unittest (tests/google)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/google -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/google)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/google -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "photos weekly album unittest suite failed." }
 
-    Write-Host "==> unittest (tests/notion/articles_sync)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/notion/articles_sync -p "test*.py"
+    Write-Host "==> unittest (tests/unit/notion/articles_sync)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/notion/articles_sync -p "test*.py"
     if ($LASTEXITCODE -ne 0) { Fail "notion articles sync unittest suite failed." }
 
-    Write-Host "==> unittest (tests/notion)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/notion -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/notion)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/notion -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "notion request timeout unittest suite failed." }
 
-    Write-Host "==> unittest (tests/system/wifi)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/system/wifi -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/system/wifi)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/system/wifi -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "wifi netsh decoding unittest suite failed." }
 
-    Write-Host "==> unittest (tests/audio)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/audio -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/audio)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/audio -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "audio unittest suite failed." }
 
     Write-Host "==> unittest (tests/excel/accounting_stripe)..." -ForegroundColor Cyan
     & $python -m unittest discover -s tests/excel/accounting_stripe -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "accounting_stripe unittest suite failed." }
 
-    Write-Host "==> unittest (tests/linkedin devtools)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/linkedin/profiles_data_extractor/devtools -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/linkedin devtools)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/linkedin/profiles_data_extractor/devtools -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "linkedin devtools unittest suite failed." }
 
-    Write-Host "==> unittest (tests/linkedin common)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/linkedin/profiles_data_extractor/common -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/linkedin common)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/linkedin/profiles_data_extractor/common -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "linkedin common unittest suite failed." }
 
-    Write-Host "==> unittest (tests/linkedin check_ip)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/linkedin/check_ip -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/linkedin check_ip)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/linkedin/check_ip -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "linkedin check_ip unittest suite failed." }
 
-    Write-Host "==> unittest (tests/linkedin open_profiles)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/linkedin/open_profiles -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/linkedin open_profiles)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/linkedin/open_profiles -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "linkedin open_profiles unittest suite failed." }
 
-    Write-Host "==> unittest (tests/linkedin genially_profiles_extractor)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/linkedin/genially_profiles_extractor -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/linkedin genially_profiles_extractor)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/linkedin/genially_profiles_extractor -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "linkedin genially_profiles_extractor unittest suite failed." }
 
-    Write-Host "==> unittest (tests/system/apple)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/system/apple -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/system/apple)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/system/apple -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "apple vcard unittest suite failed." }
 
-    Write-Host "==> unittest (tests/system/quickdeck)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/system/quickdeck -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/system/quickdeck)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/system/quickdeck -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "quickdeck unittest suite failed." }
 
-    Write-Host "==> unittest (tests/image)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/image -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/image)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/image -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "image unittest suite failed." }
 
-    Write-Host "==> unittest (tests/video)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/video -p "test_*.py"
+    Write-Host "==> unittest (tests/unit/video)..." -ForegroundColor Cyan
+    & $python -m unittest discover -s tests/unit/video -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "gpu_recovery console decoding unittest suite failed." }
 
     Write-Host "==> unittest (tests/text)..." -ForegroundColor Cyan
@@ -258,8 +258,8 @@ try {
     & $python -m unittest discover -s tests/smart_life -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "smart_life unittest suite failed." }
 
-    Write-Host "==> pytest (tests/parking)..." -ForegroundColor Cyan
-    & $python -m pytest -q tests/parking
+    Write-Host "==> pytest (tests/unit/parking)..." -ForegroundColor Cyan
+    & $python -m pytest -q tests/unit/parking
     if ($LASTEXITCODE -ne 0) { Fail "parking pytest suite failed." }
 
     Write-Host "==> runtime write probe..." -ForegroundColor Cyan

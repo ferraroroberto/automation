@@ -66,4 +66,4 @@ A new reader calls `derive_run_status` or asks the state; it does not re-spell a
 
 ## Proof
 
-`tests/parking/test_outcome_state.py` holds the table test for `derive_run_status`, the wire-word round trip, and the tests marked `state-machine-proof: parking-day` and `state-machine-proof: parking-run`, which show a word outside either set is refused.
+`tests/unit/parking/test_outcome_state.py` holds the table test for `derive_run_status`, the wire-word round trip, and the tests marked `state-machine-proof: parking-day` and `state-machine-proof: parking-run`, which show a word outside either set is refused.
