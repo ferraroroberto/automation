@@ -54,7 +54,7 @@ Each of these sits under the preset's `tools/` root because the repo is a grab-b
 
 ## Tests
 
-Tests never sit beside the code. `tests/<domain>/` mirrors the tool path it covers: `tests/system/wifi/` tests `tools/system/wifi/`, `tests/parking/` tests `tools/parking/`. Each test file puts its tool folder on `sys.path` from its own location, so it runs from any working directory, and the gate runs each folder as its own suite (`scripts/verify-before-ship.ps1`).
+Tests never sit beside the code. `tests/<domain>/` mirrors the tool path it covers: `tests/unit/system/wifi/` tests `tools/system/wifi/`, `tests/unit/parking/` tests `tools/parking/`. Each test file puts its tool folder on `sys.path` from its own location, so it runs from any working directory, and the gate runs each folder as its own suite (`scripts/verify-before-ship.ps1`).
 
 A tests folder holds no `__init__.py`: `unittest discover -s tests/<domain>` and pytest put that folder on the path, and tools import each other as `tools.<domain>` packages (`from tools.system import outlook_web`), so a `tests` package would add a second import root for nothing.
 

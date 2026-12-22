@@ -357,4 +357,4 @@ auto_merge = false
 forge      = "github"
 remote     = "origin"
 base       = "main"
-gate       = ["{python}", "-m", "pytest", "-q", "tests/security", "tests/notion/test_normalize_url_safe_fetch.py"]
+gate       = ["{python}", "-m", "pytest", "-q", "tests/security", "tests/unit/notion/test_normalize_url_safe_fetch.py"]

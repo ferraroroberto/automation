@@ -88,7 +88,7 @@ Rehearsal for whoever follows along: `& .\.venv\Scripts\python.exe -m tools.park
 ## Tests
 
 ```powershell
-& .\.venv\Scripts\python.exe -m pytest -q tests/parking
+& .\.venv\Scripts\python.exe -m pytest -q tests/unit/parking
 ```
 
 Part of the repo's `scripts/verify-before-ship.ps1` gate.
