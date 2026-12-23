@@ -61,20 +61,20 @@ All thirty-four must exit 0 / report `OK`. The gate's last stdout line is `GATE-
 
 The verification run above is gated by vendored ratchet scripts, each configured in its `.fleet.toml` table; the rule, its exit codes and how to fix a hit are in `docs/<name>-ratchet.md`. Fix a finding instead of baselining it. `tests/scripts/` pins that every ratchet declared in `.fleet.toml` runs as a gate stage that fails on exit 3.
 
-- `[static_ratchet]`: `docs/static-ratchet.md`.
-- `[comment_ratchet]`: `docs/comment-ratchet.md`.
-- `[docs_ratchet]`: `docs/docs-ratchet.md`. `[docs_ratchet].include` widens it to every `extra_roots` folder.
-- `[start_here_ratchet]`: `docs/start-here-ratchet.md`. Keep the baseline empty; a change to install, run, ports, state or restarts updates `docs/start-here.md` or `docs/quick-reference.md` in the same PR.
-- `[structure_ratchet]`: `docs/structure-ratchet.md`. Shape `pipeline-cli` plus the `tools/` root; a file near 1,000 lines is split by stage into a module beside it, never recorded.
-- `[instruction_ratchet]`: `docs/instruction-ratchet.md`.
-- `[doc_refs_ratchet]`: `docs/doc-refs-ratchet.md`. Also reads the per-tool Markdown under `tools/`; `tests/scripts/test_tool_doc_venv_depth.py` pins the `..\..\.venv` chains in tool docs, which the ratchet cannot see inside a fenced block.
-- `[dead_code_ratchet]`: `docs/dead-code-ratchet.md`.
-- `[conventions_ratchet]`: `docs/conventions-ratchet.md`. Local: `no-window` means passing `no_window.NO_WINDOW`; `logging-not-print`, `secret-compare` and `git-wrapper` stay off (no `app/` or `src/` folder, no helper to route through).
-- `[runtime_write_ratchet]`: `docs/runtime-write-ratchet.md`.
-- `[request_budget_ratchet]`: `docs/request-budget-ratchet.md`. This repo serves no HTTP, so only `unwatched-loop` applies; every loop the tools run is declared under `[[request_budget.loops]]`, and `scan-per-request` is off.
-- `[personal_data_ratchet]`: `docs/personal-data-ratchet.md`. The baseline records existing hits and only shrinks.
-- `[glossary_ratchet]`: `docs/glossary-ratchet.md`.
-- `[security_ratchet]`: `docs/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
+- `[static_ratchet]`: `docs/ratchets/code/static-ratchet.md`.
+- `[comment_ratchet]`: `docs/ratchets/code/comment-ratchet.md`.
+- `[docs_ratchet]`: `docs/ratchets/writing/docs-ratchet.md`. `[docs_ratchet].include` widens it to every `extra_roots` folder.
+- `[start_here_ratchet]`: `docs/ratchets/writing/start-here-ratchet.md`. Keep the baseline empty; a change to install, run, ports, state or restarts updates `docs/start-here.md` or `docs/quick-reference.md` in the same PR.
+- `[structure_ratchet]`: `docs/ratchets/code/structure-ratchet.md`. Shape `pipeline-cli` plus the `tools/` root; a file near 1,000 lines is split by stage into a module beside it, never recorded.
+- `[instruction_ratchet]`: `docs/ratchets/writing/instruction-ratchet.md`.
+- `[doc_refs_ratchet]`: `docs/ratchets/writing/doc-refs-ratchet.md`. Also reads the per-tool Markdown under `tools/`; `tests/scripts/test_tool_doc_venv_depth.py` pins the `..\..\.venv` chains in tool docs, which the ratchet cannot see inside a fenced block.
+- `[dead_code_ratchet]`: `docs/ratchets/code/dead-code-ratchet.md`.
+- `[conventions_ratchet]`: `docs/ratchets/code/conventions-ratchet.md`. Local: `no-window` means passing `no_window.NO_WINDOW`; `logging-not-print`, `secret-compare` and `git-wrapper` stay off (no `app/` or `src/` folder, no helper to route through).
+- `[runtime_write_ratchet]`: `docs/ratchets/safety/runtime-write-ratchet.md`.
+- `[request_budget_ratchet]`: `docs/ratchets/web/request-budget-ratchet.md`. This repo serves no HTTP, so only `unwatched-loop` applies; every loop the tools run is declared under `[[request_budget.loops]]`, and `scan-per-request` is off.
+- `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`. The baseline records existing hits and only shrinks.
+- `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
+- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
 ## Internal architecture
 
 [`docs/architecture.mmd`](docs/architecture.mmd) is a hand-authored Mermaid diagram of this repo's internal structure — the domain folders, shared per-domain helpers (`tools/notion/utils.py`), and the external services each domain talks to. Update it in the same PR as any material structural change: a new domain folder, a shared helper added/moved, a script relocated. Not auto-generated, not covered by any test suite.

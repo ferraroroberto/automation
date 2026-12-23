@@ -3,7 +3,7 @@
 This repo is a set of scripts the owner runs on their own machine. It starts no HTTP server, no
 webhook intake and no WebSocket server, so none of the three controls has a surface to exercise;
 each is exempted below with the reason, which the security ratchet reads. Contract:
-docs/security-ratchet.md ("Safe remote control"); the checks: fleet_ratchets.security_contract.
+docs/ratchets/safety/security-ratchet.md ("Safe remote control"); the checks: fleet_ratchets.security_contract.
 
 The reasons stay true only while no listener exists. A change that adds one (a FastAPI or Flask
 app, an `http.server` handler, a WebSocket server) replaces the matching exemption with a call to
