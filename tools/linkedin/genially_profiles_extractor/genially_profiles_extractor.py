@@ -17,7 +17,6 @@ gitignored. CLI usage::
 from __future__ import annotations
 
 import argparse
-import csv
 import http.client
 import json
 import logging
