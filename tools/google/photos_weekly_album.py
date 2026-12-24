@@ -258,6 +258,7 @@ class PhotosWeb:
     # -- navigation & waits -------------------------------------------------------------------
 
     def _open(self, url: str) -> None:
+        # security-exempt: every caller passes a Google Photos constant or a link read on that signed-in page
         self.page.goto(url, wait_until="domcontentloaded")
         self.page.bring_to_front()
         self.page.wait_for_timeout(NAV_SETTLE_MS)

@@ -33,6 +33,7 @@ from dotenv import load_dotenv
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root, so the shared helper imports when run as a script
 from tools.system._lib import runtime_files  # noqa: E402
+from src.safe_files.safe_export import safe_frame
 
 load_dotenv()
 
@@ -257,7 +258,7 @@ def main() -> int:
 
     runtime_files.make_dirs(xls_output.parent)
     df = pd.DataFrame(rows)
-    df.to_excel(xls_output, index=False, engine="openpyxl")
+    safe_frame(df).to_excel(xls_output, index=False, engine="openpyxl")
     logging.info(f"Wrote XLS: {xls_output} ({len(df)} rows)")
 
     return 0

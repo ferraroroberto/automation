@@ -32,6 +32,7 @@ from typing import Any, Optional
 import requests
 
 sys.path.append(str(Path(__file__).resolve().parents[3]))  # repo root, so the shared helper imports when run as a script
+from src.safe_files.safe_export import safe_dict_writer
 from src.safe_outbound import OutboundRefused  # noqa: E402
 from src.safe_outbound import fetch as safe_fetch  # noqa: E402
 from tools.system._lib import runtime_files  # noqa: E402
@@ -556,7 +557,7 @@ function card(p) {
     ? `<a class="btn" href="mailto:${encodeURIComponent(p.email)}">${ICON_MAIL} Email</a>`
     : `<span class="btn disabled">${ICON_MAIL} Email</span>`;
   const liBtn = p.linkedin
-    ? `<a class="btn" href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener">${ICON_LINKEDIN} LinkedIn</a>`
+    ? `<a class="btn" href="${escapeHtml(/^https?:/i.test(p.linkedin) ? p.linkedin : '#')}" target="_blank" rel="noopener">${ICON_LINKEDIN} LinkedIn</a>`
     : `<span class="btn disabled">${ICON_LINKEDIN} LinkedIn</span>`;
   return `<article class="card">
     <div class="photo-wrap">${photoHtml}</div>
@@ -623,7 +624,7 @@ def write_outputs(profiles: list[Profile], out_dir: Path, stem: str) -> tuple[Pa
         "photo", "photo_local", "slide", "slide_name",
     ]
     with runtime_files.open_for_write(csv_path, "w", encoding="utf-8-sig", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fieldnames)
+        w = safe_dict_writer(fh, fieldnames=fieldnames)
         w.writeheader()
         for p in profiles:
             row = {k: getattr(p, k) for k in fieldnames}

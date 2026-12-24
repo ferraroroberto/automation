@@ -51,6 +51,7 @@ def editorial_databases(databases_to_editorial):
             # Copy the data from source sheet to destination sheet
             for row in src_sheet.iter_rows():
                 for cell in row:
+                    # security-exempt: copies cells of the owner's own workbook, formulas included, into its editorial copy
                     dest_sheet[cell.coordinate].value = cell.value
                 rows_copied += 1
 

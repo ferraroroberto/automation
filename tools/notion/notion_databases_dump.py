@@ -37,6 +37,7 @@ def update_last_download_in_excel(database, excel_path, n_rows, output_path):
 
     # Save the updated DataFrame to the Excel file, overwriting it
     log.info("💾 Updating metadata for database '%s'", database['name'])
+    # security-exempt: the next pipeline step reads this workbook back, so a cell keeps its exact text
     df.to_excel(excel_path, index=False, engine='openpyxl')
 
 def download_database_data(database, output_folder, api_token, excel_path):
@@ -96,6 +97,7 @@ def download_database_data(database, output_folder, api_token, excel_path):
         column_widths = []
 
     log.info("📝 Writing Excel file: %s", output_path)
+    # security-exempt: the next pipeline step reads this workbook back, so a cell keeps its exact text
     df.to_excel(output_path, index=False, engine='openpyxl')
 
     # Check if column_widths is valid (in this case, non-empty) before applying.

@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
+from src.safe_files.safe_export import safe_frame
 
 # Configure logging
 logging.basicConfig(
@@ -285,7 +286,7 @@ def save_to_excel(df: pd.DataFrame, output_path: Path, sheet_name: str = "Filter
     """
     try:
         with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
-            df.to_excel(writer, sheet_name=sheet_name, index=False)
+            safe_frame(df).to_excel(writer, sheet_name=sheet_name, index=False)
 
         logger.info(f"💾 Saved {len(df)} rows to {output_path}")
         return True

@@ -174,6 +174,7 @@ def process_databases(databases_to_process, metadata, dump_path: str, verbose: b
             log.info("📏 Applying column widths: %s", database['name'])
             column_widths = get_column_widths(output_path)
             log.info("📝 Writing Excel file: %s", output_path)
+            # security-exempt: the next pipeline step reads this workbook back, so a cell keeps its exact text
             df.to_excel(output_path, index=False, engine='openpyxl')
             if column_widths:
                 apply_column_widths(output_path, column_widths)
@@ -181,6 +182,7 @@ def process_databases(databases_to_process, metadata, dump_path: str, verbose: b
                 log.warning("⚠️ No reusable column widths found for %s.", database['name'])
         else:
             log.info("📝 Writing Excel file: %s", output_path)
+            # security-exempt: the next pipeline step reads this workbook back, so a cell keeps its exact text
             df.to_excel(output_path, index=False, engine='openpyxl')
 
         log.info("✅ Processed database '%s' saved to %s with %d rows", database['name'], output_path, len(df))

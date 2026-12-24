@@ -63,6 +63,7 @@ class SearchClient:
             "engine": "google_lens",
             "url": image_url,
             "type": search_type,
+            # security-exempt: the search service takes its key only as this query parameter; the call is HTTPS to its fixed host
             "api_key": self.api_key,
             "no_cache": True  # Forces fresh results
         }
@@ -174,6 +175,7 @@ class SearchClient:
             test_params = {
                 "engine": "google",
                 "q": "test",
+                # security-exempt: the search service takes its key only as this query parameter; the call is HTTPS to its fixed host
                 "api_key": self.api_key
             }
             

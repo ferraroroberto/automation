@@ -237,6 +237,7 @@ class StorageManager:
             try:
                 # Save the DataFrame to Excel
                 with pd.ExcelWriter(file_path, engine='openpyxl') as writer:
+                    # security-exempt: this program reads the file back as its own store, so a cell keeps its exact text
                     df.to_excel(writer, index=False)
                     
                     # Apply column widths if we have them and openpyxl is available
@@ -272,6 +273,7 @@ class StorageManager:
     def _create_backup(self, file_path: Path, df: pd.DataFrame) -> None:
         """Create a backup of an existing file."""
         backup_path = file_path.with_suffix(f".bak.{int(time.time())}.xlsx")
+        # security-exempt: a backup of the program's own store, restored as it was written
         df.to_excel(backup_path, index=False)
         logger.info(f"📋 Created backup: {backup_path}")
     

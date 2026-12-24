@@ -50,6 +50,7 @@ class GmailWeb:
         self.page = page
 
     def _go(self, fragment: str = "#inbox") -> None:
+        # security-exempt: the host is the constant GMAIL_URL; only the fragment after it varies
         self.page.goto(GMAIL_URL + fragment, wait_until="domcontentloaded")
         self.page.bring_to_front()
         self.page.wait_for_timeout(NAV_SETTLE_MS)

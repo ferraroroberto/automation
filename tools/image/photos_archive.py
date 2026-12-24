@@ -266,6 +266,7 @@ def _confirm_copy_and_cleanup(df: pd.DataFrame, metadata_path: str) -> None:
         delete_discarded_files(df)
 
     # Save updated metadata
+    # security-exempt: this program reads the file back as its own metadata, so a changed cell would break a file name
     df.to_excel(metadata_path, index=False)
     logging.info("Updated metadata saved to %s", metadata_path)
     logging.info("Process completed")
@@ -319,6 +320,7 @@ def _run_from_existing_metadata(dest_folder: str) -> None:
 
         current_time_str = datetime.now().strftime('%Y%m%d-%H%M')
         metadata_file = os.path.join(dest_folder, f'metadata_{current_time_str}.xlsx')
+        # security-exempt: this program reads the file back as its own metadata, so a changed cell would break a file name
         df.to_excel(metadata_file, index=False)
         logging.info("Recalculated metadata and saved to %s", metadata_file)
 
@@ -371,6 +373,7 @@ def _run_fresh_scan(source_folder: str, dest_folder: str, current_time_str: str)
     # Save inventory to Excel before copying
     logging.info("Saving inventory to Excel")
     excel_path = os.path.join(dest_folder, f'metadata_{current_time_str}.xlsx')
+    # security-exempt: this program reads the file back as its own metadata, so a changed cell would break a file name
     df.to_excel(excel_path, index=False)
     logging.info("Inventory saved to %s", excel_path)
 

@@ -127,6 +127,7 @@ class OutlookWeb:
         self._pw = sync_playwright().start()
         self._context = launch_persistent(self._pw, str(profile_dir()), self.headless)
         self.page = self._context.pages[0] if self._context.pages else self._context.new_page()
+        # security-exempt: the address is the mailbox URL from the owner's own config
         self.page.goto(self.url)
         return self
 
@@ -309,6 +310,7 @@ class OutlookWeb:
         """Load the mailbox afresh (list rows keep their old text, e.g. "(No subject)", after a save until
         then). Goes to the mail URL rather than reloading: a reload lands on whichever message was open,
         where the Home ribbon with "New mail" is not guaranteed."""
+        # security-exempt: the address is the mailbox URL from the owner's own config
         self.page.goto(self.url)
         self._new_mail_button().wait_for(state="visible", timeout=60_000)
 
