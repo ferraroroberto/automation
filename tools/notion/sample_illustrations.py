@@ -32,8 +32,8 @@ import utils as notion_utils
 from dotenv import load_dotenv
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root, so the shared helper imports when run as a script
-from tools.system._lib import runtime_files  # noqa: E402
 from src.safe_files.safe_export import safe_frame
+from tools.system._lib import runtime_files  # noqa: E402
 
 load_dotenv()
 

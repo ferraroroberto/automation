@@ -24,6 +24,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox
 from typing import List, Optional, Tuple
+
 from src.safe_files.safe_export import safe_cell
 
 try:
