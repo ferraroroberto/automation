@@ -56,6 +56,7 @@ class Observers:
                 pages[day] = opened.value
             for index, (day, page) in enumerate(pages.items()):
                 _place(context, page, index)
+                # security-exempt: the address is the PARKING_URL the owner sets in .env
                 page.goto(url, wait_until="domcontentloaded")
                 _title(page, day)
             logger.info("ℹ️ observer windows open for %s", ", ".join(days))

@@ -92,6 +92,7 @@ def _powershell(script: str, label: str) -> ConsoleRun:
     an empty string used to mean both, silently.
     """
     run = _run_console(
+        # security-exempt: every script is a constant of this module; the device id put in one is quoted for PowerShell
         [POWERSHELL, "-NoProfile", "-NonInteractive", "-Command", script],
         timeout=60,
         label=f"PowerShell ({label})",

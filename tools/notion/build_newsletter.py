@@ -26,6 +26,7 @@ from dotenv import load_dotenv
 # Repo-root shared helper.
 sys.path.append(str(Path(__file__).resolve().parents[2]))
 from no_window import NO_WINDOW  # noqa: E402
+from src.safe_files.safe_markup import safe_url
 
 # clip.exe copies one short line instantly; 30 s means it is wedged.
 _CLIP_TIMEOUT_S = 30
@@ -210,7 +211,7 @@ class NotionNewsletterBuilder:
             if articles:
                 output.append('<ul>')
                 for name, url in articles:
-                    output.append(f'  <li><a href="{url}">{name}</a></li>')
+                    output.append(f'  <li><a href="{safe_url(url)}">{name}</a></li>')
                 output.append('</ul>')
             else:
                 output.append('<ul></ul>')

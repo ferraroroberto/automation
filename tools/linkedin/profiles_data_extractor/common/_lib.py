@@ -186,6 +186,7 @@ def save_to_excel(df, file_path):
     """Save DataFrame to Excel file."""
     try:
         with pd.ExcelWriter(file_path, engine='openpyxl') as writer:
+            # security-exempt: the extractor reads this workbook back as its own store, so a cell keeps its exact text
             df.to_excel(writer, sheet_name='Sheet1', index=False)
         return True
     except Exception as e:

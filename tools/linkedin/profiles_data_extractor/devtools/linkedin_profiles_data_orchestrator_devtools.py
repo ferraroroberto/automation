@@ -195,6 +195,7 @@ class LinkedInProfilesDataOrchestratorDevTools:
             logger.info(f"📄 Destination file doesn't exist, creating new file: {destination_file}")
             # Create new file with all profiles
             df_new = pd.DataFrame(filtered_profiles)
+            # security-exempt: the extractor reads this workbook back as its own store, so a cell keeps its exact text
             df_new.to_excel(destination_file, index=False, engine='openpyxl')
             logger.info(f"✅ Created new Excel file with {len(filtered_profiles)} profiles")
             return len(filtered_profiles), 0, len(filtered_profiles)
@@ -237,6 +238,7 @@ class LinkedInProfilesDataOrchestratorDevTools:
             self._require_file_access(destination_file, len(new_profiles_filtered))
 
             # Save back to Excel
+            # security-exempt: the extractor reads this workbook back as its own store, so a cell keeps its exact text
             df_combined.to_excel(destination_file, index=False, engine='openpyxl')
 
             inserted_count = len(new_profiles_filtered)

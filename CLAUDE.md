@@ -74,7 +74,7 @@ The verification run above is gated by vendored ratchet scripts, each configured
 - `[request_budget_ratchet]`: `docs/ratchets/web/request-budget-ratchet.md`. This repo serves no HTTP, so only `unwatched-loop` applies; every loop the tools run is declared under `[[request_budget.loops]]`, and `scan-per-request` is off.
 - `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`. The baseline records existing hits and only shrinks.
 - `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
-- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
+- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep, pip-audit and gitleaks are isolated tools on `PATH`.
 ## Internal architecture
 
 [`docs/architecture.mmd`](docs/architecture.mmd) is a hand-authored Mermaid diagram of this repo's internal structure — the domain folders, shared per-domain helpers (`tools/notion/utils.py`), and the external services each domain talks to. Update it in the same PR as any material structural change: a new domain folder, a shared helper added/moved, a script relocated. Not auto-generated, not covered by any test suite.

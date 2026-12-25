@@ -29,6 +29,7 @@ def get_database_list():
 
 def save_to_excel(databases, db_excel_path):
     df = pd.DataFrame(databases, columns=["name", "id", "url"])
+    # security-exempt: the next pipeline step reads this workbook back, so a cell keeps its exact text
     df.to_excel(db_excel_path, index=False, engine='openpyxl')
 
 if __name__ == "__main__":

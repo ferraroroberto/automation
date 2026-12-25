@@ -63,6 +63,7 @@ def delete_history_records(indices_to_delete):
         
         # Save back to Excel
         with pd.ExcelWriter(history_path, engine='openpyxl') as writer:
+            # security-exempt: the extractor reads this history back as its own store, so a cell keeps its exact text
             df.to_excel(writer, sheet_name='History', index=False)
         
         return True, f"Successfully deleted {len(valid_indices)} record(s)"

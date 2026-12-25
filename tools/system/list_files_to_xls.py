@@ -25,6 +25,8 @@ from pathlib import Path
 from tkinter import filedialog, messagebox
 from typing import List, Optional, Tuple
 
+from src.safe_files.safe_export import safe_cell
+
 try:
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
@@ -180,7 +182,7 @@ class FileListExporter:
             # Set up headers with formatting
             headers = ["Filename", "Extension", "Size", "Modified Date"]
             for col, header in enumerate(headers, 1):
-                cell = self.worksheet.cell(row=1, column=col, value=header)
+                cell = self.worksheet.cell(row=1, column=col, value=safe_cell(header))
                 cell.font = Font(bold=True)
                 cell.fill = PatternFill(start_color="CCCCCC", end_color="CCCCCC", fill_type="solid")
                 
@@ -199,10 +201,10 @@ class FileListExporter:
         """
         try:
             for row, (filename, extension, size, date) in enumerate(files_info, 2):
-                self.worksheet.cell(row=row, column=1, value=filename)
-                self.worksheet.cell(row=row, column=2, value=extension)
-                self.worksheet.cell(row=row, column=3, value=size)
-                self.worksheet.cell(row=row, column=4, value=date)
+                self.worksheet.cell(row=row, column=1, value=safe_cell(filename))
+                self.worksheet.cell(row=row, column=2, value=safe_cell(extension))
+                self.worksheet.cell(row=row, column=3, value=safe_cell(size))
+                self.worksheet.cell(row=row, column=4, value=safe_cell(date))
                 
             # Auto-adjust column widths
             for column in self.worksheet.columns:

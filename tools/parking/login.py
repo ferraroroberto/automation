@@ -46,6 +46,7 @@ def grab_token(site_url: str, headless: bool, wait_seconds: int) -> Optional[str
         context = launch_persistent(pw, str(PROFILE_DIR), headless)
         try:
             page = context.pages[0] if context.pages else context.new_page()
+            # security-exempt: the address is the PARKING_URL the owner sets in .env
             page.goto(site_url)
             deadline = time.monotonic() + wait_seconds
             while time.monotonic() < deadline:

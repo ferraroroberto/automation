@@ -182,9 +182,11 @@ def extract_archive(archive_path, password=None):
             try:
                 # Extract all files
                 if hasattr(archive_ref, 'extractall'):
+                    # security-exempt: the owner's own archive; zipfile and rarfile drop ../ and drive parts, py7zr refuses them
                     archive_ref.extractall(archive_dir)
                 else:
                     # For py7zr, we need to extract differently
+                    # security-exempt: the owner's own archive; zipfile and rarfile drop ../ and drive parts, py7zr refuses them
                     archive_ref.extractall(archive_dir)
                 
                 # Log extracted files

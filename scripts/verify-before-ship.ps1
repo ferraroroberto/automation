@@ -164,7 +164,7 @@ try {
     if ($LASTEXITCODE -ne 0) { Fail "personal data ratchet failed (see findings above)." }
 
     # Opt-in via .fleet.toml [security_ratchet]. Maintained scanners (ruff bandit codes, Semgrep,
-    # pip-audit) keyed into one baseline: exit 1 is a new High finding, or a new finding in a touched
+    # pip-audit, gitleaks) keyed into one baseline: exit 1 is a new High finding, or a new finding in a touched
     # file; exit 3 is "not confirmed" (a listed scanner missing or silent). Both fail.
     Write-Host "==> security ratchet..." -ForegroundColor Cyan
     & $python -m fleet_ratchets.security_ratchet

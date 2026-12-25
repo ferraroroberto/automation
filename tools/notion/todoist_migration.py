@@ -5,6 +5,8 @@ from datetime import datetime
 import pandas as pd
 from dotenv import load_dotenv
 
+from src.safe_files.safe_export import safe_frame
+
 load_dotenv()
 
 log = logging.getLogger(__name__)
@@ -167,7 +169,7 @@ def save_output(final_df, output_filepath):
     while True:
         try:
             # Attempt to save the final DataFrame to an Excel file
-            final_df.to_excel(output_filepath, index=False)
+            safe_frame(final_df).to_excel(output_filepath, index=False)
             log.info("Migration complete. Data saved to %s", output_filepath)
             break
         except PermissionError:

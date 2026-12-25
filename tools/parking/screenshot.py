@@ -53,6 +53,7 @@ def capture_all(centers: List[str], site_url: str, out_dir: Path, profile_dir: P
             context = launch_persistent(pw, str(profile_dir), headless=True)
             try:
                 page = context.pages[0] if context.pages else context.new_page()
+                # security-exempt: the address is the PARKING_URL the owner sets in .env
                 page.goto(site_url, wait_until="networkidle")
                 page.wait_for_timeout(WAIT_AFTER_LOAD_MS)
                 for center in centers:
