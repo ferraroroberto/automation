@@ -20,6 +20,8 @@ NO_MATCH = "No messages matched your search"
 NAV_SETTLE_MS = 3_000  # guess: the inbox shell paints its list after domcontentloaded
 SEARCH_RETRY_MS = 3_000  # guess: a just-sent message needs this long to reach the search index before a retry
 ROW_POLL_MS = 500  # pause between checks for the first result row or the empty-search notice
+SEARCH_LOAD_MS = 30_000  # guess: a slow Gmail paints neither state for well over 10 s
+SEARCH_LOADS = 2  # the navigation, then one reload
 BODY_SETTLE_MS = 1_500  # guess: typed text must register before Save & close, or the draft saves truncated
 DRAFT_SAVED_SETTLE_MS = 2_000  # guess: the saved draft needs this long to appear in the Drafts list
 SENT_SETTLE_MS = 3_000  # guess: the sent copy needs this long to appear in Sent
@@ -74,19 +76,35 @@ class GmailWeb:
             if attempt:
                 self.page.wait_for_timeout(SEARCH_RETRY_MS)
             self._go("#search/" + quote(query, safe=""))
-            rows = self.page.locator("[role=main] tr.zA:visible")
-            empty = self.page.locator("[role=main]:visible", has_text=NO_MATCH)
-            for _ in range(20):
-                if rows.count() or empty.count():
-                    break
-                self.page.wait_for_timeout(ROW_POLL_MS)
-            else:
-                raise GmailError(f"the {folder} search neither listed messages nor said none matched")
+            self._await_search(folder)
             found = [norm(t) for t in self.page.locator("[role=main] tr.zA:visible span.bog").all_inner_texts()]
             matches = [s for s in found if s == norm(subject)]
             if matches:
                 return matches
         return []
+
+    def _await_search(self, folder: str) -> None:
+        """Wait for the open search to list rows or say none matched, reloading once if it does neither."""
+        rows = self.page.locator("[role=main] tr.zA:visible")
+        empty = self.page.locator("[role=main]:visible", has_text=NO_MATCH)
+        for load in range(1, SEARCH_LOADS + 1):
+            if load > 1:
+                self.page.reload(wait_until="domcontentloaded")
+                self.page.wait_for_timeout(NAV_SETTLE_MS)
+            state = "neither"
+            for poll in range(SEARCH_LOAD_MS // ROW_POLL_MS + 1):
+                if poll:
+                    self.page.wait_for_timeout(ROW_POLL_MS)
+                if rows.count():
+                    state = "rows"
+                elif empty.count():
+                    state = "no-match notice"
+                if state != "neither":
+                    break
+            logger.info("ℹ️ %s search, attempt %d/%d: %s", folder, load, SEARCH_LOADS, state)
+            if state != "neither":
+                return
+        raise GmailError(f"the {folder} search neither listed messages nor said none matched")
 
     def _row(self, subject: str):
         exact = re.compile(rf"^\s*{re.escape(norm(subject))}\s*$")
