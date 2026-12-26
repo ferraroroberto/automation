@@ -9,13 +9,19 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Iterable
+from datetime import datetime
+from pathlib import Path
+from typing import Iterable, Optional
 from urllib.parse import quote
+
+from tools.system._lib import runtime_files
 
 logger = logging.getLogger("gmail_web")
 
 GMAIL_URL = "https://mail.google.com/mail/u/0/"
-NO_MATCH = "No messages matched your search"
+# Gmail's empty search: the first wording under its "most recent" result order, the second otherwise.
+# A positive notice is required, because an empty list read as "none" would draft or send twice.
+NO_MATCH = re.compile(r"No exact matches|No messages matched your search")
 # Settle waits are stated guesses (not measurements): Gmail exposes no "finished rendering" signal to wait on.
 NAV_SETTLE_MS = 3_000  # guess: the inbox shell paints its list after domcontentloaded
 SEARCH_RETRY_MS = 3_000  # guess: a just-sent message needs this long to reach the search index before a retry
@@ -48,8 +54,9 @@ def norm(text: str) -> str:
 class GmailWeb:
     """Drafts and sends on one Playwright page that is signed in to Google."""
 
-    def __init__(self, page) -> None:
+    def __init__(self, page, shot_dir: Optional[Path] = None) -> None:
         self.page = page
+        self.shot_dir = shot_dir
 
     def _go(self, fragment: str = "#inbox") -> None:
         # security-exempt: the host is the constant GMAIL_URL; only the fragment after it varies
@@ -104,7 +111,19 @@ class GmailWeb:
             logger.info("ℹ️ %s search, attempt %d/%d: %s", folder, load, SEARCH_LOADS, state)
             if state != "neither":
                 return
+        self._save_unreadable(folder)
         raise GmailError(f"the {folder} search neither listed messages nor said none matched")
+
+    def _save_unreadable(self, folder: str) -> None:
+        """Keep a local picture of a page read as neither state; it shows mail, so it never leaves the machine."""
+        try:
+            folder_path = runtime_files.make_dirs(self.shot_dir or runtime_files.runtime_data_dir())
+            path = folder_path / f"gmail_{folder}_search_neither_{datetime.now():%Y%m%d_%H%M%S}.png"
+            self.page.screenshot(path=str(path))
+        except Exception as exc:  # the search failure is the error to report
+            logger.warning("⚠️ could not save a screenshot of the %s search: %s", folder, exc)
+            return
+        logger.error("❌ %s search unreadable; local screenshot: %s", folder, path)
 
     def _row(self, subject: str):
         exact = re.compile(rf"^\s*{re.escape(norm(subject))}\s*$")

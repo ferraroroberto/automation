@@ -109,7 +109,7 @@ Leave `alert_on_failure` off: the job already sends its own, more specific messa
 | Album list | `/albums`, card link `a[href*="/album/"]`, or `a[href*="/share/"]` once the album is shared by link, first line the title, then `N items` |
 | Album share | button `Share` → dialog heading `Invite to album` → button `Create link` (no link yet) or `Copy link` (link exists); `Create link` → dialog heading `Create link to share` → button `Create link` → the link in an input next to button `Copy` |
 | Gmail compose | button `Compose` → dialog with combobox `To recipients`, `input[name=subjectbox]`, textbox `Message Body`, buttons `Save & close`, `Send ...`, `Discard draft ...` |
-| Gmail search rows | `#search/<query>`; rows `[role=main] tr.zA`, subject `span.bog`; empty state `No messages matched your search` |
+| Gmail search rows | `#search/<query>`; rows `[role=main] tr.zA`, subject `span.bog`; empty state `No exact matches` (under the "Showing most recent" result order) or `No messages matched your search` |
 
 Day-header labels are relative ("Today", "Wednesday", "Sat, Oct 3"), so each header is dated by the first tile after it, never by its own text. The tile sweep dates every tile under a header the same way.
 
@@ -132,7 +132,7 @@ Day-header labels are relative ("Today", "Wednesday", "Sat, Oct 3"), so each hea
 | `compose shows N recipients, not the M configured; draft discarded` | The typed addresses didn't all turn into chips, or autocomplete changed one. Nothing is saved. Check `email.to` and re-run. |
 | `N drafts carry this week's subject` | More than one draft has the week's subject. Delete the extras by hand. The run never sends when that happens. |
 | `the draft's body doesn't carry this run's share link` / `recipients differ` | The week's draft was edited, or comes from somewhere else. Nothing is sent. Fix or delete the draft and re-run. |
-| `the sent search neither listed messages nor said none matched` (or `draft`) | Gmail showed neither state on either attempt. The album and its link already exist: re-run, which reuses them and mails once. If it repeats, check the Gmail search rows selectors above. |
+| `the sent search neither listed messages nor said none matched` (or `draft`) | Gmail showed neither state on either attempt. The log names a local screenshot (`gmail_<folder>_search_neither_<time>.png` in the runtime folder; it shows mail, so keep it on the machine). The album and its link already exist: re-run, which reuses them and mails once. If it repeats, check the Gmail search rows selectors above. |
 | `not signed in to Gmail` (exit 3) | The profile's Google session doesn't reach Gmail. Run `--login` again. |
 | Late items | Anything taken late on Friday or synced late from another device after the run is missed. Run on Saturday morning. |
 | Google changes the UI | The selectors above stop matching, so the scans find nothing or the clicks time out. Update the selectors in the module. |
