@@ -1,7 +1,7 @@
 # Pre-ship verification gate.
 #
 # Runs the pipeline documented in CLAUDE.md's "Verification" section as one
-# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, start here, comment, conventions, request budget, runtime write and personal data ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
+# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, start here, comment, conventions, request budget, runtime write, personal data, port host and clean tree ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
 #
 # Usage:
 #   C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -File scripts/verify-before-ship.ps1
@@ -170,6 +170,18 @@ try {
     & $python -m fleet_ratchets.security_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "security ratchet NOT CONFIRMED (exit 3) -- a listed scanner is not installed or did not answer." }
     if ($LASTEXITCODE -ne 0) { Fail "security ratchet failed (see findings above)." }
+
+    # Opt-in via .fleet.toml [port_host_ratchet]: a new port or host literal in a script or code file.
+    Write-Host "==> port host ratchet..." -ForegroundColor Cyan
+    & $python -m fleet_ratchets.port_host_ratchet
+    if ($LASTEXITCODE -eq 3) { Fail "port host ratchet NOT CONFIRMED (exit 3) -- it could not read the tree." }
+    if ($LASTEXITCODE -ne 0) { Fail "port host ratchet failed (see findings above)." }
+
+    # Opt-in via .fleet.toml [clean_tree_ratchet]: the start smoke must leave git status unchanged.
+    Write-Host "==> clean tree ratchet..." -ForegroundColor Cyan
+    & $python -m fleet_ratchets.clean_tree_ratchet
+    if ($LASTEXITCODE -eq 3) { Fail "clean tree ratchet NOT CONFIRMED (exit 3) -- the smoke did not run through." }
+    if ($LASTEXITCODE -ne 0) { Fail "clean tree ratchet failed (see findings above)." }
 
     # Runtime write probe, first half: what already sits untracked or ignored under the code
     # folders, so the probe after the suites names only what they wrote.
