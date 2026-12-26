@@ -21,6 +21,7 @@ from tools.system._lib import runtime_files  # noqa: E402
 
 def main(data_dir: Path) -> int:
     contacts = runtime_files.outside_repo(data_dir / "contacts.xlsx")
+    # security-exempt: a fixed made-up row written to a scratch workbook; no outside text reaches a cell
     pd.DataFrame(
         [{"name": "Sample Person", "company": "Sample Co", "search_type": "sample",
           "date_contacted": pd.Timestamp("2026-01-02"), "date_connected": pd.NaT}]
