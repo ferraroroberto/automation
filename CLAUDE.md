@@ -28,6 +28,8 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m fleet_ratchets.request_budget_ratchet
 & .\.venv\Scripts\python.exe -m fleet_ratchets.glossary_ratchet
 & .\.venv\Scripts\python.exe -m fleet_ratchets.personal_data_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.port_host_ratchet
+& .\.venv\Scripts\python.exe -m fleet_ratchets.clean_tree_ratchet
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/scripts -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system/foldersearcher -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system -p "test_*.py"
@@ -51,7 +53,7 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m pytest -q tests/unit/parking
 ```
 
-All thirty-four must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
+All thirty-six must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
 
 ## Where code goes
 
@@ -74,6 +76,8 @@ The verification run above is gated by vendored ratchet scripts, each configured
 - `[request_budget_ratchet]`: `docs/ratchets/web/request-budget-ratchet.md`. This repo serves no HTTP, so only `unwatched-loop` applies; every loop the tools run is declared under `[[request_budget.loops]]`, and `scan-per-request` is off.
 - `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`. The baseline records existing hits and only shrinks.
 - `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
+- `[port_host_ratchet]`: `docs/ratchets/machine/port-host-ratchet.md`.
+- `[clean_tree_ratchet]`: `docs/ratchets/machine/clean-tree-ratchet.md`. The smoke is `scripts/start_smoke.py`, which renders the Streamlit hub on made-up data.
 - `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep, pip-audit and gitleaks are isolated tools on `PATH`.
 ## Internal architecture
 

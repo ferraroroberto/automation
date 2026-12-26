@@ -27,6 +27,8 @@ pooled_http = { src = "src/pooled_http.py", sha = "2283942d72dab46a26c91cca72d50
 # excluded. Exit 3 (git unusable, an unparseable file, an unknown shape) fails the
 # gate. Procedure: project-scaffolding docs/ratchets/code/structure-ratchet.md.
 fleet_glossary = { src = "docs/fleet-glossary.md", sha = "c1db5cbeafae0131e5fd1b8cc5288eaaf8f7af4a", dest = "docs/fleet-glossary.md" }
+clean_tree_ratchet_doc = { src = "docs/ratchets/machine/clean-tree-ratchet.md", sha = "b26d8e6", dest = "docs/ratchets/machine/clean-tree-ratchet.md" }
+port_host_ratchet_doc = { src = "docs/ratchets/machine/port-host-ratchet.md", sha = "b26d8e6", dest = "docs/ratchets/machine/port-host-ratchet.md" }
 comment_ratchet_doc = { src = "docs/ratchets/code/comment-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/comment-ratchet.md" }
 conventions_ratchet_doc = { src = "docs/ratchets/code/conventions-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/conventions-ratchet.md" }
 dead_code_ratchet_doc = { src = "docs/ratchets/code/dead-code-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/dead-code-ratchet.md" }
@@ -356,3 +358,23 @@ forge      = "github"
 remote     = "origin"
 base       = "main"
 gate       = ["{python}", "-m", "pytest", "-q", "tests/api/security", "tests/unit/notion/test_normalize_url_safe_fetch.py"]
+
+# [port_host_ratchet] -- fleet_ratchets.port_host_ratchet fails when a tracked script or code file
+# gains a port or host literal beyond .ratchets/port-host.json. No `resolvers`: no file here owns a
+# port default (the hits are the Chrome debug port, written where it is used). Existing hits are
+# baselined. Exit 3 (git unusable, an unreadable file) fails the gate.
+# Mechanism: docs/ratchets/machine/port-host-ratchet.md.
+[port_host_ratchet]
+enabled  = true
+baseline = ".ratchets/port-host.json"
+
+# [clean_tree_ratchet] -- fleet_ratchets.clean_tree_ratchet runs the smoke below and fails when it
+# leaves `git status` different. The smoke renders the Streamlit hub once on made-up data in a
+# scratch folder: no port, no browser, no account. Exit 3 (the smoke fails or times out) fails the
+# gate. Mechanism: docs/ratchets/machine/clean-tree-ratchet.md.
+[clean_tree_ratchet]
+enabled      = true
+baseline     = ".ratchets/clean-tree.json"
+smoke        = ["{python}", "scripts/start_smoke.py", "{data_dir}"]
+data_dir_env = "AUTOMATION_RUNTIME_DIR"
+timeout_s    = 120
