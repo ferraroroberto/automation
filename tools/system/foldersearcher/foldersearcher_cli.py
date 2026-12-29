@@ -61,6 +61,7 @@ def write_index_atomically(index: FolderIndex, structure_file: str) -> None:
     os.close(fd)
     try:
         index.save(temp_path)
+        # security-exempt: the index file the owner configured, replaced by the copy just written beside it
         os.replace(temp_path, structure_file)
     except BaseException:
         try:

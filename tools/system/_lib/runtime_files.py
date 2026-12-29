@@ -54,6 +54,7 @@ def make_dirs(path: PathLike, *, exist_ok: bool = True) -> Path:
     """Create ``path`` and its parents; refuses a path inside the checkout."""
     target = outside_repo(path)
     # runtime-write-exempt: caller-named folder; outside_repo() above raises when it is inside the checkout
+    # security-exempt: the owner's configured folder; outside_repo() above refuses the checkout
     os.makedirs(target, exist_ok=exist_ok)
     return target
 
@@ -80,6 +81,7 @@ def copy_file(src: PathLike, dst: PathLike) -> Path:
     """Copy ``src`` to ``dst`` keeping metadata; refuses a destination inside the checkout."""
     target = outside_repo(dst)
     # runtime-write-exempt: caller-named destination; outside_repo() above raises when it is inside the checkout
+    # security-exempt: the owner's configured folder; outside_repo() above refuses the checkout
     shutil.copy2(src, target)
     return target
 
