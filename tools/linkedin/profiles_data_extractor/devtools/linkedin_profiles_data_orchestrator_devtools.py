@@ -47,6 +47,7 @@ common_dir = os.path.abspath(common_dir)  # Normalize path
 sys.path.insert(0, common_dir)
 
 excel_format_path = os.path.join(common_dir, "excel_format_manager.py")
+# security-exempt: a fixed file of this repo, in the folder beside this script
 excel_format_spec = importlib.util.spec_from_file_location("excel_format_manager", excel_format_path)
 excel_format_manager = importlib.util.module_from_spec(excel_format_spec)
 excel_format_spec.loader.exec_module(excel_format_manager)
@@ -97,6 +98,7 @@ class LinkedInProfilesDataOrchestratorDevTools:
         """
         try:
             # runtime-write-exempt: r+b open is a lock probe on a user-named workbook; it writes nothing, so the ratchet's write detection is a false positive
+            # security-exempt: a lock probe on the owner's configured workbook; it writes nothing
             with open(file_path, 'r+b'):
                 pass
             return True

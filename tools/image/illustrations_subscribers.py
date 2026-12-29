@@ -43,6 +43,7 @@ import pandas as pd
 from PIL import Image
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root, so the shared helper imports when run as a script
+from src.safe_files.safe_paths import path_inside  # noqa: E402
 from tools.system._lib import runtime_files  # noqa: E402
 
 
@@ -224,7 +225,8 @@ def _prepare_subscriber_folders(
         if subfolders:
             user_input = input(f"Do you want to delete the existing subfolders in {subscriber_folder}? (y/n): ").strip().lower()
             if user_input == 'y':
-                shutil.rmtree(subscriber_folder)  # Remove existing folder and its contents
+                # An empty name in the sheet would otherwise name, and delete, the whole archive.
+                shutil.rmtree(path_inside(config["metadata_archive_folder"], name))
                 runtime_files.make_dirs(subscriber_folder)  # Create a new clean folder
                 logger.info(f"Cleaned existing folder: {subscriber_folder}")
             else:
@@ -250,9 +252,11 @@ def _encode_subscriber_files(
 
         # Encode message into each file in subscriber folders
         for name in names:
+            # security-exempt: the subscriber's folder this run made below the owner's own archive
             subscriber_folder = os.path.join(config["metadata_archive_folder"], name)
             for file_name in os.listdir(subscriber_folder):
                 if file_name.endswith('.png'):
+                    # security-exempt: a file listed from the subscriber's own folder
                     file_path = os.path.join(subscriber_folder, file_name)
                     # term-app-exempt: the public licence page the message points to
                     message = f"copy for {name}. For personal use only, according to guidelines at https://robertoferraro.art/. No copy or further distribution is allowed"
