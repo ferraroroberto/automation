@@ -19,7 +19,7 @@ class CleanSensitiveDataTests(unittest.TestCase):
         self.assertEqual(cleaned, "see [REDACTED_URL] now")
 
     def test_windows_path_is_still_redacted(self):
-        cleaned = self.cleaner.clean_sensitive_data(r"opened C:\Users\alice\notes.txt today")
+        cleaned = self.cleaner.clean_sensitive_data(r"opened C:\Users\sample\notes.txt today")
         self.assertEqual(cleaned, "opened [REDACTED_PATH] today")
 
     def test_email_is_redacted(self):

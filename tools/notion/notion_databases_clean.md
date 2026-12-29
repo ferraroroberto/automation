@@ -21,9 +21,9 @@ There are no command-line arguments — everything comes from the params file de
 The script has no JSON config file. It loads a legacy `key = value` text file via `utils.read_params_from_txt_file`, pointed to by the `NOTION_PARAMS_FILE` environment variable:
 
 ```
-excel_path = E:\automation\notion-automation-files\databases.xlsx
-dump_path = E:\automation\notion-automation-files\dumps
-metadata_path = E:\automation\notion-automation-files\clean-metadata.xlsx
+excel_path = <root>\notion-automation-files\databases.xlsx
+dump_path = <root>\notion-automation-files\dumps
+metadata_path = <root>\notion-automation-files\clean-metadata.xlsx
 verbose = False
 ```
 

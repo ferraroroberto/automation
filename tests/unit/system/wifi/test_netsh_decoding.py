@@ -32,7 +32,7 @@ TOOL_MODULES = ("wifi_connect.py", "wifi_passwords.py", "wifi_bat_generator.py")
 
 # A real SSID captured from this machine: a right single quote (U+2019) that
 # netsh emits as UTF-8 even when the console code page is OEM 850.
-UTF8_SSID_BYTES = "Roberto’s iPhone".encode("utf-8")
+UTF8_SSID_BYTES = "Sample’s iPhone".encode("utf-8")
 
 # The same character as cp850 would encode it - deliberately *not* valid UTF-8,
 # which is what netsh's own localized labels look like on a Spanish console.
@@ -44,7 +44,7 @@ class DecodeConsoleBytesTests(unittest.TestCase):
 
     def test_utf8_bytes_decode_as_utf8(self) -> None:
         text, encoding = _netsh.decode_console_bytes(UTF8_SSID_BYTES)
-        self.assertEqual(text, "Roberto’s iPhone")
+        self.assertEqual(text, "Sample’s iPhone")
         self.assertEqual(encoding, "utf-8")
 
     def test_non_utf8_bytes_fall_back_without_raising(self) -> None:
@@ -133,8 +133,8 @@ class ResultStateTests(unittest.TestCase):
         self.assertIsNone(state.ssid)
 
     def test_parse_ssid_ignores_bssid_lines(self) -> None:
-        output = "    BSSID                  : aa:bb:cc:dd:ee:ff\n    SSID                   : Roberto’s iPhone\n"
-        self.assertEqual(_netsh.parse_ssid(output), "Roberto’s iPhone")
+        output = "    BSSID                  : aa:bb:cc:dd:ee:ff\n    SSID                   : Sample’s iPhone\n"
+        self.assertEqual(_netsh.parse_ssid(output), "Sample’s iPhone")
 
 
 def _run_netsh_in_child(utf8_mode: str) -> str:

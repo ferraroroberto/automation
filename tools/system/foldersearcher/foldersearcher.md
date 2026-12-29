@@ -1,6 +1,6 @@
 # Folder Searcher
 
-> **Retired.** [folder-explorer](https://github.com/ferraroroberto/folder-explorer)'s Search tab (Folders) replaces this tray: it searches every folder path in its own disk index with the same AND-of-words match, email-branch pruning and skip-N-levels display, and `python -m app.cli folders search --query ... --json` there gives another app the same results. Its nightly scan replaces this one's. The tray is no longer started, and the code stays: task-os vendors `foldersearcher_core.py`, and life-os reads `folder_structure.txt` for one release when folder-explorer is not found.
+> **Retired.** [folder-explorer](https://github.com/ferraroroberto/folder-explorer)'s Search tab (Folders) replaces this tray: it searches every folder path in its own disk index with the same AND-of-words match, email-branch pruning and skip-N-levels display, and `python -m app.cli folders search --query ... --json` there gives another app the same results. Its nightly scan replaces this one's. The tray is no longer started, and the code stays: task-os vendors `foldersearcher_core.py`, and another sister app reads `folder_structure.txt` for one release when folder-explorer is not found.
 
 A Tkinter tray app that indexes folder *names* across one or more root folders and searches them instantly. Faster and more focused than Windows search, because it never looks at files — only folders — and it searches a pre-built index rather than the disk.
 
@@ -104,7 +104,7 @@ Display only. With `skip_depth: 4`, a result at `E:/onedrive/Documentos/clientes
 
 In trees where each item folder holds a contact subfolder named after an email address, plus sibling branches such as `muestras`, `temporal`, or `inventario`, one conceptual hit would otherwise fill the list with a row per branch.
 
-With pruning on, a folder that has a **direct email-named child** becomes a leaf result: any match at or below it collapses onto that folder, and results are de-duplicated. Nested items collapse upward to the shallowest owning item. Matches with no owning ancestor are returned unchanged. A folder counts as email-named when it matches `^[^@\s\\/]+@[^@\s\\/]+\.[A-Za-z]{2,}$` — so `info@acme.com` qualifies, while names like `@vscode` or `cl@ve` do not.
+With pruning on, a folder that has a **direct email-named child** becomes a leaf result: any match at or below it collapses onto that folder, and results are de-duplicated. Nested items collapse upward to the shallowest owning item. Matches with no owning ancestor are returned unchanged. A folder counts as email-named when it matches `^[^@\s\\/]+@[^@\s\\/]+\.[A-Za-z]{2,}$` — so `info@acme.example` qualifies, while names like `@vscode` or `cl@ve` do not.
 
 Set it to `false` (or untick the Folders-tab checkbox) to get every matching branch individually.
 
@@ -133,7 +133,7 @@ Root: E:/onedrive/Documentos
 E:/onedrive/Documentos/Ana
   E:/onedrive/Documentos/Ana/archive
 
-Root: D:/work
+Root: D:/sample-folder
 ...
 ```
 

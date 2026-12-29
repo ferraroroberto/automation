@@ -53,7 +53,7 @@ Edit `csv_compare_config.json` to customize behavior:
 
 ```json
 {
-  "default_directory": "E:\\onedrive\\Documentos\\Roberto\\areas\\finance\\stripe",
+  "default_directory": "E:\\onedrive\\Documentos\\<you>\\areas\\finance\\stripe",
   "file_new": "unified_payments_all.csv",
   "file_old": "unified_payments_all_old.csv",
   "columns_to_keep": [

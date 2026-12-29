@@ -50,13 +50,13 @@ class SplitCommandTests(unittest.TestCase):
 
 class ApplyButtonValuesTests(unittest.TestCase):
     def test_saving_a_shell_button_keeps_its_cwd(self):
-        existing = {"label": "Old", "type": "shell", "cmd": "make", "cwd": "E:/work"}
+        existing = {"label": "Old", "type": "shell", "cmd": "make", "cwd": "E:/sample-folder"}
         saved = apply_button_values(existing, _values(action="make test"), 1)
-        self.assertEqual(saved["cwd"], "E:/work")
+        self.assertEqual(saved["cwd"], "E:/sample-folder")
         self.assertEqual((saved["cmd"], saved["args"]), ("make", ["test"]))
 
     def test_changing_type_drops_the_old_types_keys(self):
-        existing = {"label": "Old", "type": "shell", "cmd": "make", "args": ["x"], "cwd": "E:/work"}
+        existing = {"label": "Old", "type": "shell", "cmd": "make", "args": ["x"], "cwd": "E:/sample-folder"}
         saved = apply_button_values(existing, _values(type="copy", action="hello"), 1)
         self.assertEqual(saved["text"], "hello")
         for key in ("cmd", "args", "cwd"):

@@ -27,7 +27,7 @@ Everything else — the workbook to sync and the verbosity flag — comes from t
 The script has no JSON config file. It loads a legacy `key = value` text file via `utils.read_params_from_txt_file`, pointed to by the `NOTION_PARAMS_FILE` environment variable:
 
 ```
-sync_path = E:\automation\notion-automation-files\excel-sync.xlsx
+sync_path = <root>\notion-automation-files\excel-sync.xlsx
 verbose = True
 ```
 

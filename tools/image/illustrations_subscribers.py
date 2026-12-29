@@ -254,6 +254,7 @@ def _encode_subscriber_files(
             for file_name in os.listdir(subscriber_folder):
                 if file_name.endswith('.png'):
                     file_path = os.path.join(subscriber_folder, file_name)
+                    # term-app-exempt: the public licence page the message points to
                     message = f"copy for {name}. For personal use only, according to guidelines at https://robertoferraro.art/. No copy or further distribution is allowed"
                     encode_message(file_path, message, file_path)
                     encoding_counter += 1

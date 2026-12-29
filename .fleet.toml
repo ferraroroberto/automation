@@ -315,7 +315,8 @@ baseline = ".ratchets/glossary.json"
 [personal_data_ratchet]
 enabled  = true
 baseline = ".ratchets/personal-data.json"
-exclude  = ["LICENSE"]
+# tools/notion/normalize_names.json: the public names the normaliser matches; JSON takes no marker.
+exclude  = ["LICENSE", "tools/notion/normalize_names.json"]
 
 # [start_here_ratchet] -- the scaffold's baseline-and-ratchet stage over the two guide pages,
 # docs/start-here.md and docs/quick-reference.md, and the README's link to the first. The gate

@@ -63,7 +63,7 @@ Type: "/sig" + space
 Becomes: "Best regards,\nJohn Doe\nSoftware Developer"
 
 Type: "/email" + enter
-Becomes: "john.doe@company.com"
+Becomes: "john.doe@example.com"
 ```
 
 ## 🔧 Configuration
@@ -76,7 +76,7 @@ The application uses JSON configuration stored in `text_expander_config.json`. C
 {
   "abbreviations": {
     "/sig": "Best regards,\nYour Name\nYour Position",
-    "/email": "your.email@company.com",
+    "/email": "your.email@example.com",
     "/addr": "123 Main Street, City, State 12345",
     "/phone": "+1-555-0123"
   },
