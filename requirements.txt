@@ -110,7 +110,7 @@ en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_
 # Windows COM interfaces (Outlook automation)
 # Source: tools/system/open_file_latency_diag.py,
 #         tools/linkedin/profiles_data_extractor/devtools/ (win32gui)
-pywin32>=306
+pywin32>=306; sys_platform == "win32"
 
 # Windows GUI automation (included in pywin32)
 # Source: tools/linkedin/profiles_data_extractor/devtools/ (win32gui/win32con)
