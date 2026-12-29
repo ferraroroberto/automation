@@ -9,8 +9,8 @@ sys.path.append(str(Path(__file__).resolve().parents[3]))
 
 from tools.system import hwinfo_restart as hr  # noqa: E402 -- needs the repo root on sys.path first
 
-PLUGIN_EXE = r"C:\Users\x\AppData\Roaming\Elgato\StreamDeck\Plugins\com.exension.hwinfo.sdPlugin\hwinfo-plugin.exe"
-PLUGIN_PARENT = r"C:\Users\x\AppData\Roaming\Elgato\StreamDeck\Plugins\com.exension.hwinfo.sdPlugin\hwinfo.exe"
+PLUGIN_EXE = r"C:\Users\sample\AppData\Roaming\Elgato\StreamDeck\Plugins\com.exension.hwinfo.sdPlugin\hwinfo-plugin.exe"
+PLUGIN_PARENT = r"C:\Users\sample\AppData\Roaming\Elgato\StreamDeck\Plugins\com.exension.hwinfo.sdPlugin\hwinfo.exe"
 
 
 class _Proc:

@@ -116,7 +116,7 @@ class TestConfigMigration(unittest.TestCase):
 
 class TestEmailFolderDetection(unittest.TestCase):
     def test_real_email_names_match(self):
-        for name in ("info@acme.com", "jose.perez@empresa.es", "a@b.co"):
+        for name in ("info@acme.example", "jose.perez@empresa.example", "a@b.example"):
             self.assertTrue(core.is_email_folder_name(name), name)
 
     def test_names_seen_in_the_committed_index_do_not_match(self):
@@ -130,8 +130,8 @@ class TestMultiRootScanAndPersistence(unittest.TestCase):
         """Two roots, one of which contains an email-owning item."""
         root_a = os.path.join(base, "rootA")
         root_b = os.path.join(base, "rootB")
-        os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "info@acme.com"))
-        os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "ventas@acme.com"))
+        os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "info@acme.example"))
+        os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "ventas@acme.example"))
         os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "muestras", "2024"))
         os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "temporal"))
         os.makedirs(os.path.join(root_a, "clientes", "acme guia genai", "inventario"))
@@ -250,8 +250,8 @@ class TestSearchAndPruning(unittest.TestCase):
             "E:/docs": ["E:/docs/clientes"],
             "E:/docs/clientes": [self.item],
             self.item: [
-                f"{self.item}/info@acme.com",
-                f"{self.item}/ventas@acme.com",
+                f"{self.item}/info@acme.example",
+                f"{self.item}/ventas@acme.example",
                 f"{self.item}/muestras",
                 f"{self.item}/temporal",
                 f"{self.item}/inventario",
@@ -259,8 +259,8 @@ class TestSearchAndPruning(unittest.TestCase):
             f"{self.item}/muestras": [f"{self.item}/muestras/2024"],
             f"{self.item}/temporal": [],
             f"{self.item}/inventario": [],
-            f"{self.item}/info@acme.com": [],
-            f"{self.item}/ventas@acme.com": [],
+            f"{self.item}/info@acme.example": [],
+            f"{self.item}/ventas@acme.example": [],
         }
 
     def test_owning_items_detected(self):
@@ -276,8 +276,8 @@ class TestSearchAndPruning(unittest.TestCase):
         self.assertIn(f"{self.item}/muestras", paths)
         self.assertIn(f"{self.item}/temporal", paths)
         self.assertIn(f"{self.item}/inventario", paths)
-        self.assertIn(f"{self.item}/info@acme.com", paths)
-        self.assertIn(f"{self.item}/ventas@acme.com", paths)
+        self.assertIn(f"{self.item}/info@acme.example", paths)
+        self.assertIn(f"{self.item}/ventas@acme.example", paths)
         self.assertGreater(len(paths), 1)
 
     def test_deep_match_below_an_item_still_collapses(self):
@@ -296,8 +296,8 @@ class TestSearchAndPruning(unittest.TestCase):
     def test_nested_items_collapse_to_the_shallowest_owner(self):
         inner = f"{self.item}/muestras/sub guia genai"
         self.index.entries[f"{self.item}/muestras"].append(inner)
-        self.index.entries[inner] = [f"{inner}/contacto@sub.com"]
-        self.index.entries[f"{inner}/contacto@sub.com"] = []
+        self.index.entries[inner] = [f"{inner}/contacto@sub.example"]
+        self.index.entries[f"{inner}/contacto@sub.example"] = []
 
         self.assertEqual(self.index.owning_items(), {self.item, inner})
         results = core.search(self.index, "genai guia", skip_depth=0, prune_email_branches=True)

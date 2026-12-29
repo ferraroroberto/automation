@@ -287,7 +287,7 @@ This project is provided as-is for educational and personal use.
 
 ## 👤 Authors
 
-- Roberto (Original implementation)
+- Repository owner (Original implementation)
 - Claude (Refactoring and modularization)
 
 ---

@@ -6,7 +6,7 @@ Data Processor Module
 This module handles data processing utilities including date extraction, source identification,
 and duplicate detection for the LinkedIn image search application.
 
-Author: Roberto
+Author: repository owner
 Date: March 2025
 """
 

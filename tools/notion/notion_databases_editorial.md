@@ -23,8 +23,8 @@ There are no command-line arguments — everything comes from the params file de
 The script has no JSON config file. It loads a legacy `key = value` text file via `utils.read_params_from_txt_file`, pointed to by the `NOTION_PARAMS_FILE` environment variable:
 
 ```
-excel_path = E:\automation\notion-automation-files\databases.xlsx
-editorial_excel_path = E:\automation\notion-automation-files\editorial-calendar.xlsx
+excel_path = <root>\notion-automation-files\databases.xlsx
+editorial_excel_path = <root>\notion-automation-files\editorial-calendar.xlsx
 ```
 
 ### Configuration Fields

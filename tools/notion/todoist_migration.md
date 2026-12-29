@@ -31,7 +31,7 @@ Would you like to retry saving? (Y/N):
 There is no config file (JSON or params `.txt`) for this script. The only external input is an environment variable:
 
 ```
-TODOIST_SOURCE_FOLDER=E:\automation\notion-automation-files\todoist-export
+TODOIST_SOURCE_FOLDER=<root>\notion-automation-files\todoist-export
 ```
 
 ### Configuration Fields

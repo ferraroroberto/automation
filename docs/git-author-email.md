@@ -3,7 +3,7 @@
 This repo (and all sibling repos under the fleet root, `~/.fleet/root`) use GitHub's privacy-preserving noreply address as the canonical git author email:
 
 ```
-35553560+ferraroroberto@users.noreply.github.com
+<id>+<handle>@users.noreply.github.com
 ```
 
 GitHub counts contributions from commits whose author email matches a verified account email. The noreply format satisfies that requirement without exposing the real address in public commit history.
@@ -13,8 +13,8 @@ GitHub counts contributions from commits whose author email matches a verified a
 **Layer 1 — correct global config** (apply once per machine):
 
 ```powershell
-git config --global user.email "35553560+ferraroroberto@users.noreply.github.com"
-git config --global user.name "Roberto Ferraro"
+git config --global user.email "<id>+<handle>@users.noreply.github.com"
+git config --global user.name "<Your Name>"
 ```
 
 **Layer 2 — pre-commit hook** at `~\.githooks\pre-commit`, activated via:
@@ -33,14 +33,14 @@ Run this on every machine you commit from:
 
 ```powershell
 # 1. Fix the global email
-git config --global user.email "35553560+ferraroroberto@users.noreply.github.com"
-git config --global user.name "Roberto Ferraro"
+git config --global user.email "<id>+<handle>@users.noreply.github.com"
+git config --global user.name "<Your Name>"
 
 # 2. Create the hooks directory and pre-commit hook
 New-Item -ItemType Directory -Force -Path "$HOME\.githooks" | Out-Null
 @'
 #!/bin/sh
-ALLOWED="35553560+ferraroroberto@users.noreply.github.com"
+ALLOWED="<id>+<handle>@users.noreply.github.com"
 AUTHOR_EMAIL=$(git var GIT_AUTHOR_IDENT | sed 's/.*<\(.*\)>.*/\1/')
 if [ "$AUTHOR_EMAIL" != "$ALLOWED" ]; then
   echo ""
@@ -87,7 +87,7 @@ Then paste the ones to remap into the callback (leave the exclusions below as-is
 
 $remote = git remote get-url origin
 git filter-repo --force --email-callback "bad = [b'OLD_PERSONAL_ADDRESS', b'OLD_EMPLOYER_ADDRESS']
-return b'35553560+ferraroroberto@users.noreply.github.com' if email in bad else email"
+return b'<id>+<handle>@users.noreply.github.com' if email in bad else email"
 git remote add origin $remote
 git push --force origin --all
 git push --force origin --tags
@@ -100,7 +100,7 @@ Remove-Item .git\filter-repo\already_ran -Force -ErrorAction SilentlyContinue
 ```
 
 Emails to exclude from remapping (leave as-is):
-- `noreply@anthropic.com` — Claude Code agent commits
-- `cursoragent@cursor.com` — Cursor agent commits
+- Claude Code agent commits
+- Cursor agent commits
 - `*+Copilot@users.noreply.github.com` — GitHub Copilot commits
-- `35553560+ferraroroberto@users.noreply.github.com` — already correct
+- `<id>+<handle>@users.noreply.github.com` — already correct

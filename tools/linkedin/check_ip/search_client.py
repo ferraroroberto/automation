@@ -6,7 +6,7 @@ Search Client Module
 This module handles Google Lens searches via SerpAPI with API history tracking
 for the LinkedIn image search application.
 
-Author: Roberto
+Author: repository owner
 Date: March 2025
 """
 

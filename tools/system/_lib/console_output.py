@@ -39,7 +39,7 @@ Why a candidate list rather than one pinned codec
 The usual fleet remedy is to pin `encoding="oem", errors="replace"`, on the
 grounds that these tools emit the OEM code page. Measured for `netsh`,
 that is only half true: profile names come back as **UTF-8**
-regardless of the console page - the SSID `Roberto’s iPhone` arrives as the
+regardless of the console page - the SSID `Sample’s iPhone` arrives as the
 bytes `e2 80 99` - so a pinned `oem` decode turns it into
 `RobertoÔÇÖs iPhone`. netsh's own localized labels *do* follow the console
 page, so one stream can legitimately mix both encodings.

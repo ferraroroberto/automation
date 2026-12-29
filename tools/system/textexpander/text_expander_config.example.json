@@ -1,7 +1,7 @@
 {
   "abbreviations": {
     "/sig": "Best regards,\nJohn Doe\nSoftware Developer",
-    "/email": "john.doe@company.com",
+    "/email": "john.doe@example.com",
     "/addr": "123 Main Street, City, State 12345",
     "/phone": "+1-555-0123",
     "/date": "2024-01-15",

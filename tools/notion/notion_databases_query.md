@@ -21,7 +21,7 @@ There are no command-line arguments — the script takes its inputs entirely fro
 The script has no JSON config file. It loads a legacy `key = value` text file via `utils.read_params_from_txt_file`, pointed to by the `NOTION_PARAMS_FILE` environment variable:
 
 ```
-db_excel_path = E:\automation\notion-automation-files\databases.xlsx
+db_excel_path = <root>\notion-automation-files\databases.xlsx
 workspace_url = https://www.notion.so/yourworkspace/
 ```
 

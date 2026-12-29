@@ -56,11 +56,11 @@ When prompted, enter a number to adjust the date:
 ...
 🔄 Processing checkboxes
 📝 Writing consolidated output: 2026-01-13 to 2026-01-19-journal-consolidated.txt
-✅ Saved: E://automation//notion-automation-files//journal-output//2026-01-13 to 2026-01-19-journal-consolidated.txt
+✅ Saved: <root>//notion-automation-files//journal-output//2026-01-13 to 2026-01-19-journal-consolidated.txt
 📄 Total characters: 3500
 
 ✅ Journal processing completed!
-📁 Output file: E://automation//notion-automation-files//journal-output//...
+📁 Output file: <root>//notion-automation-files//journal-output//...
 ```
 
 When the script finishes successfully, **the output folder opens in Windows Explorer** so you can see the new file right away.
@@ -146,7 +146,7 @@ The configuration file defines:
     "date_property": "Date"
   },
   "output": {
-    "directory": "E://automation//notion-automation-files//journal-output//",
+    "directory": "<root>//notion-automation-files//journal-output//",
     "filename_pattern": "{start_date} to {end_date}-journal-consolidated.txt"
   },
   "fields": [

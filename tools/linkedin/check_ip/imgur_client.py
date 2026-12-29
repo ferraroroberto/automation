@@ -6,7 +6,7 @@ Imgur Client Module
 This module handles image upload operations to Imgur with retry logic and exponential backoff
 for the LinkedIn image search application.
 
-Author: Roberto
+Author: repository owner
 Date: March 2025
 """
 

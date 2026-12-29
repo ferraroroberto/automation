@@ -292,8 +292,8 @@ class MergeSnapshotsTests(unittest.TestCase):
 
 class CleanRowTests(unittest.TestCase):
     def test_hover_icons_and_blank_lines_do_not_change_a_row(self):
-        plain = "[Draft] ROBERTO FERRARO\nobs_05\n16:07\nGracias! Roberto"
-        hovered = "\n[Draft] ROBERTO FERRARO\n\n\nobs_05\n\n16:07\nGracias! Roberto"
+        plain = "[Draft] JANE SAMPLE\nobs_05\n16:07\nGracias! Jane"
+        hovered = "\n[Draft] JANE SAMPLE\n\n\nobs_05\n\n16:07\nGracias! Jane"
         self.assertEqual(ow.clean_row(hovered), plain)
         self.assertEqual(ow.clean_row(plain), plain)
 
@@ -351,7 +351,7 @@ class VirtualListWeb(ow.OutlookWeb):
 class ScanLongListTests(unittest.TestCase):
     @staticmethod
     def _rows(count):
-        return [f"[Draft] ROBERTO FERRARO\nobs_{n:02d}\n15:{n:02d}" for n in range(count)]
+        return [f"[Draft] JANE SAMPLE\nobs_{n:02d}\n15:{n:02d}" for n in range(count)]
 
     def test_every_row_of_a_long_list_is_read(self):
         rows = self._rows(29)
@@ -373,7 +373,7 @@ class ScanLongListTests(unittest.TestCase):
         self.assertEqual(web.drafted_subjects(wanted + ["obs_99"]), set(wanted))
 
     def test_count_drafts_finds_a_duplicate_outside_the_window(self):
-        rows = self._rows(29) + ["[Draft] ROBERTO FERRARO\nobs_03\n16:40"]
+        rows = self._rows(29) + ["[Draft] JANE SAMPLE\nobs_03\n16:40"]
         web = VirtualListWeb(rows)
         self.assertEqual(web._count_drafts("obs_03"), 2)
         self.assertEqual(web._count_drafts("obs_04"), 1)

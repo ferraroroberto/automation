@@ -32,7 +32,7 @@ Regex patterns are loaded from `cleaning_patterns.json` in the same directory as
 | Key | Matches |
 |---|---|
 | `paths` | Windows/Unix-style file paths (optional drive letter + separator + non-whitespace run) |
-| `emails` | `user@domain.tld`-shaped strings |
+| `emails` | `user@example.com`-shaped strings |
 | `ips` | dotted-quad IPv4 addresses |
 | `urls` | `http://` / `https://` URLs |
 | `secrets` | `api_key`/`token`/`secret`/`password`/`pw`/`pwd`/`auth` (case-insensitive) followed by a `=`/`:`/quote-delimited value, redacted up to the next whitespace |

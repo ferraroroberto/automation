@@ -70,7 +70,7 @@ Any of the four path keys and `log_level` can be overridden by the matching CLI 
 4. Filters illustrations to rows where `FK_TAGS == 'archived'` and the sum of `N_TIMES_IG + N_TIMES_LI + N_TIMES_TW + N_TIMES_CMT + N_TIMES_PST` is greater than 0.
 5. Copies `<DE_ILLUSTRATION>.png` from the source folder into every matched subscriber's folder; for illustrations whose exact filename isn't found, retries with a `<DE_ILLUSTRATION>*.png` glob and copies any matches found.
 6. Logs a final report of files processed/copied/skipped.
-7. Optionally (via `--encode` or an interactive Y/N prompt) LSB-encodes a fixed ownership message into every `.png` in each subscriber's folder: `"copy for {name}. For personal use only, according to guidelines at https://robertoferraro.art/. No copy or further distribution is allowed"`. A second prompt (or `log_each_file` input) controls whether each encoded file is logged individually.
+7. Optionally (via `--encode` or an interactive Y/N prompt) LSB-encodes a fixed ownership message into every `.png` in each subscriber's folder: `"copy for {name}. For personal use only, according to guidelines at https://robertoferraro.art/. No copy or further distribution is allowed"`. A second prompt (or `log_each_file` input) controls whether each encoded file is logged individually. <!-- term-app-exempt: the public licence page the message points to -->
 
 ### Requirements
 
