@@ -59,12 +59,12 @@ main.bat
 
 ## ⚙️ Configuration
 
-Edit `common/linkedin_profiles_data.json` to configure:
+Edit `tools/linkedin/profiles_data_extractor/common/linkedin_profiles_data.json` to configure:
 - **`destination_file`**: the Excel workbook profiles are merged into
 - **`history_file`**: the workbook that records processed profiles
 - **`max_tabs`**: how many open browser tabs one run processes
 
-Edit `common/excel_format_spec.json` to customize:
+Edit `tools/linkedin/profiles_data_extractor/common/excel_format_spec.json` to customize:
 - **Cell Formatting**: Colors, fonts, borders, and styling
 - **Column Layout**: Widths, alignments, and number formats
 - **Hyperlink Detection**: URL column identification and formatting
@@ -100,7 +100,7 @@ The system expects and produces Excel files with these standard columns:
 
 ## 🔍 Workflow Overview
 
-1. **Setup**: Configure extraction parameters in `common/linkedin_profiles_data.json`
+1. **Setup**: Configure extraction parameters in `tools/linkedin/profiles_data_extractor/common/linkedin_profiles_data.json`
 2. **Launch Chrome**: Start Chrome in debug mode with `start_chrome_debug.bat`
 3. **Open LinkedIn Tabs**: Open multiple LinkedIn search result pages in Chrome tabs
 4. **Extract**: Run DevTools orchestrator - automatically processes all tabs
