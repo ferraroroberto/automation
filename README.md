@@ -19,7 +19,7 @@ automation/
     ├── 📁 google/      # Weekly Google Photos album and its Gmail draft
     ├── 📁 html/        # HTML utilities (e.g. countdown timer)
     ├── 📁 image/       # Image processing, formatting, and Instagram tools
-    ├── 📁 linkedin/    # LinkedIn reverse-image search, profile opening, and profile data extraction
+    ├── 📁 linkedin/    # LinkedIn profile opening and profile data extraction
     ├── 📁 notion/      # Notion API integration and database management
     ├── 📁 parking/     # Parking reservation poller (15-min heartbeat, books a free slot)
     ├── 📁 smart_life/  # Smart Life / IoT device automation
@@ -155,10 +155,11 @@ Full per-script reference: [`tools/text/README.md`](tools/text/README.md).
 
 ### 🔗 LinkedIn Tools (`tools/linkedin/`)
 
-**Reverse Image Search & Profile Automation**
-- **`check_ip/`** - Reverse-image search (Google Lens via SerpAPI) that uploads images to Imgur and counts where they appear across LinkedIn and other social platforms — see [`tools/linkedin/check_ip/README.md`](tools/linkedin/check_ip/README.md)
+**Profile Automation**
 - **`open_profiles/`** - Opens a filtered set of LinkedIn profile/company activity pages from an Excel export — see [`tools/linkedin/open_profiles/README.md`](tools/linkedin/open_profiles/README.md)
 - **`profiles_data_extractor/`** - DevTools-based profile data extraction, Streamlit dashboard, Excel formatting, and data entry tools
+
+The reverse-image check for reused illustrations lives in the sibling `content-management` repo (`tools/check_ip/`, `/check-ip` skill).
 
 ### ☁️ Google Integration (`tools/google/`)
 
@@ -212,7 +213,7 @@ Details: [`tools/notion/build_newsletter.md`](tools/notion/build_newsletter.md).
 ## ⚙️ Configuration
 
 ### **Environment Variables**
-[`.env.sample`](.env.sample) is the single authoritative list of keys — copy it to `.env` and fill in the values. Covers the Notion, Imgur, SerpAPI and Tuya API credentials and the machine-local folder paths (no hardcoded defaults, must be set per machine).
+[`.env.sample`](.env.sample) is the single authoritative list of keys — copy it to `.env` and fill in the values. Covers the Notion, Imgur and Tuya API credentials and the machine-local folder paths (no hardcoded defaults, must be set per machine).
 
 ### **JSON Configuration Files**
 Most modules use JSON configuration files for flexible settings. A config that holds machine-local paths is gitignored and tracked only as a `<name>.json.sample` template — copy the `.sample` next to it (dropping the `.sample` suffix) and edit the paths for your machine:

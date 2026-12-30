@@ -29,7 +29,6 @@ Each of these sits under the preset's `tools/` root because the repo is a grab-b
 | `tools/image/` | Image formatting, resizing, collage, PDF/HEIC conversion, photo archive, illustration distribution |
 | `tools/image/pdf_to_jpg/` | Standalone PDF→JPG converter with its own requirements |
 | `tools/linkedin/` | LinkedIn tooling |
-| `tools/linkedin/check_ip/` | Reverse-image profile search (SerpAPI + Imgur) |
 | `tools/linkedin/genially_profiles_extractor/` | Profile extraction from Genially pages |
 | `tools/linkedin/open_profiles/` | Opens a list of profiles in the browser |
 | `tools/linkedin/profiles_data_extractor/` | Profile data extraction; its Streamlit surface is `common/` |

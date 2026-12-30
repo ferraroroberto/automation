@@ -86,7 +86,7 @@ openpyxl>=3.1.0
 pandas>=2.0.0
 
 # Numerical operations
-# Source: tools/linkedin/check_ip/storage.py
+# Source: tools/image/illustrations_subscribers.py, tools/video/screen_recorder.py
 numpy>=1.20.0
 
 # =============================================================================

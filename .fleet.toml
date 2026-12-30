@@ -404,7 +404,7 @@ commands     = [
     ["bash", "-c", "python -m fleet_ratchets.runtime_write_ratchet --snapshot $TMPDIR/runtime-write.json"],
     [
         "bash", "-c",
-        "for suite in scripts unit/system unit/google unit/notion/articles_sync unit/notion unit/system/wifi unit/audio excel/accounting_stripe unit/linkedin/profiles_data_extractor/common unit/linkedin/check_ip unit/linkedin/open_profiles unit/linkedin/genially_profiles_extractor unit/system/apple unit/system/quickdeck unit/image unit/video text smart_life; do python -m unittest discover -s tests/$suite -p 'test*.py' || exit 1; done; python -m pytest -q tests/unit/parking",
+        "for suite in scripts unit/system unit/google unit/notion/articles_sync unit/notion unit/system/wifi unit/audio excel/accounting_stripe unit/linkedin/profiles_data_extractor/common unit/linkedin/open_profiles unit/linkedin/genially_profiles_extractor unit/system/apple unit/system/quickdeck unit/image unit/video text smart_life; do python -m unittest discover -s tests/$suite -p 'test*.py' || exit 1; done; python -m pytest -q tests/unit/parking",
     ],
     ["bash", "-c", "python -m fleet_ratchets.runtime_write_ratchet --probe $TMPDIR/runtime-write.json"],
 ]

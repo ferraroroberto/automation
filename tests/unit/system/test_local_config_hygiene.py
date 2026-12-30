@@ -47,7 +47,6 @@ MUST_NOT_BE_TRACKED: List[str] = [
     "tools/image/illustrations_subscribers.json",
     "tools/image/photos_archive.json",
     "tools/excel/accounting_stripe/csv_compare_config.json",
-    "tools/linkedin/check_ip/linkedin_search_image.json",
     "tools/linkedin/profiles_data_extractor/common/linkedin_profiles_data.json",
     "tools/notion/journal_automation.json",
     "tools/notion/sample_illustrations.json",
