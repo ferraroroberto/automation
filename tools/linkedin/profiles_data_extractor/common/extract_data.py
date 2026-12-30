@@ -1,3 +1,4 @@
+import logging
 import os
 import subprocess
 import sys
@@ -13,6 +14,8 @@ from tools.system._lib import runtime_files  # noqa: E402
 sys.path.append(str(Path(__file__).resolve().parents[4]))
 from common.no_window import NO_WINDOW  # noqa: E402
 from tools.system._lib.pooled_http import pooled_request  # noqa: E402
+
+log = logging.getLogger(__name__)
 
 
 def _start_chrome_debug() -> None:
@@ -59,8 +62,9 @@ def _start_chrome_debug() -> None:
             except requests.exceptions.RequestException:
                 st.warning("⚠️ Chrome startup initiated. Please check if Chrome opened successfully.")
 
-        except Exception as e:
-            st.error(f"❌ Error starting Chrome debug: {e}")
+        except Exception:
+            log.exception("❌ Error starting Chrome debug")
+            st.error("❌ Error starting Chrome debug; the console has the details.")
 
 
 def _check_chrome_status() -> None:
@@ -105,8 +109,9 @@ def _run_orchestrator() -> bool:
             st.success("✅ DevTools Orchestrator launched!")
             st.info("🔍 A new command prompt window has opened. Follow the prompts in that window to run the extraction.")
 
-        except Exception as e:
-            st.error(f"❌ Error launching orchestrator: {e}")
+        except Exception:
+            log.exception("❌ Error launching orchestrator")
+            st.error("❌ Error launching orchestrator; the console has the details.")
     return True
 
 
@@ -130,8 +135,9 @@ def _open_excel_file() -> None:
         else:
             st.error("❌ Configuration file not found")
 
-    except Exception as e:
-        st.error(f"❌ Error opening Excel file: {e}")
+    except Exception:
+        log.exception("❌ Error opening Excel file")
+        st.error("❌ Error opening Excel file; the console has the details.")
 
 
 def _save_format_and_run() -> None:
@@ -167,8 +173,9 @@ def _save_format_and_run() -> None:
                 st.success("✅ Orchestrator launched with format save!")
                 st.info("🔍 A new command prompt window has opened. Format will be saved before extraction.")
 
-        except Exception as e:
-            st.error(f"❌ Error launching orchestrator: {e}")
+        except Exception:
+            log.exception("❌ Error launching orchestrator")
+            st.error("❌ Error launching orchestrator; the console has the details.")
 
 
 def main():
@@ -211,6 +218,7 @@ def main():
     col_orch1, col_orch2 = st.columns(2)
 
     with col_orch1:
+        # security-exempt: the hub listens on this computer only (.streamlit/config.toml), so no one else can press it
         if st.button("🚀 Run extractor and merger (max 50 tabs)", type="primary", width="stretch"):
             if not _run_orchestrator():
                 return
@@ -223,5 +231,6 @@ def main():
     col_orch3, col_orch4 = st.columns(2)
 
     with col_orch3:
+        # security-exempt: the hub listens on this computer only (.streamlit/config.toml), so no one else can press it
         if st.button("💾 Save JSON format and run", width="stretch"):
             _save_format_and_run()

@@ -20,7 +20,7 @@ Everything else runs once and exits, or lives only as long as its window. The [R
 
 | Port | Serves | Notes |
 |---|---|---|
-| 8501 | the profile dashboard | Streamlit's default; it takes the next free port when 8501 is busy |
+| 8501 | the profile dashboard | Streamlit's default; it takes the next free port when 8501 is busy; listens on this computer only, set in the dashboard's `.streamlit/config.toml` |
 | 9222 | Chrome remote debugging | opened by `tools\linkedin\profiles_data_extractor\devtools\start_chrome_debug.bat` for the profile data tools; anything on this PC can drive that Chrome while it is open |
 
 No other tool listens on a port.

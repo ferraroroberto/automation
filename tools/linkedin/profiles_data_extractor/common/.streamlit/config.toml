@@ -4,3 +4,7 @@ backgroundColor = "#0E1117"
 secondaryBackgroundColor = "#262730"
 textColor = "#FAFAFA"
 font = "sans serif"
+
+[server]
+# The pages have no sign-in and their buttons start programs, so only this computer may reach them.
+address = "localhost"
