@@ -5,13 +5,14 @@ Run from the repo root:
     & .\\.venv\\Scripts\\python.exe -m unittest discover -s tools/system/foldersearcher -p "test_*.py"
 """
 
-import pytest
 import json
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools/system/foldersearcher"))
 

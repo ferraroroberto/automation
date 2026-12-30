@@ -1,12 +1,13 @@
 """Regression tests for the DevTools orchestrator's Excel merge (temp dirs only)."""
 
-import pytest
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+
+import pytest
 
 os.environ.setdefault("LINKEDIN_EXTRACTOR_LOG_FILE", os.path.join(tempfile.gettempdir(), "linkedin_extractor_tests.log"))
 pytest.importorskip("win32con")  # the module under test drives Chrome through pywin32

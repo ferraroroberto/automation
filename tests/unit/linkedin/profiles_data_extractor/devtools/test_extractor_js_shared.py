@@ -1,11 +1,12 @@
 """The single-profile and search-results scripts must share one card parser."""
 
-import pytest
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import pytest
 
 _ROOT = Path(__file__).resolve().parents[5]
 os.environ.setdefault("LINKEDIN_EXTRACTOR_LOG_FILE", os.path.join(tempfile.gettempdir(), "linkedin_extractor_tests.log"))
