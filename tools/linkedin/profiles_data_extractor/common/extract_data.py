@@ -218,7 +218,7 @@ def main():
     col_orch1, col_orch2 = st.columns(2)
 
     with col_orch1:
-        # security-exempt: the hub listens on this computer only (.streamlit/config.toml), so no one else can press it
+        # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
         if st.button("🚀 Run extractor and merger (max 50 tabs)", type="primary", width="stretch"):
             if not _run_orchestrator():
                 return
@@ -231,6 +231,6 @@ def main():
     col_orch3, col_orch4 = st.columns(2)
 
     with col_orch3:
-        # security-exempt: the hub listens on this computer only (.streamlit/config.toml), so no one else can press it
+        # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
         if st.button("💾 Save JSON format and run", width="stretch"):
             _save_format_and_run()
