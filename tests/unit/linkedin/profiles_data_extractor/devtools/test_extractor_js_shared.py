@@ -1,5 +1,6 @@
 """The single-profile and search-results scripts must share one card parser."""
 
+import pytest
 import os
 import sys
 import tempfile
@@ -8,6 +9,7 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[5]
 os.environ.setdefault("LINKEDIN_EXTRACTOR_LOG_FILE", os.path.join(tempfile.gettempdir(), "linkedin_extractor_tests.log"))
+pytest.importorskip("win32con")  # the module under test drives Chrome through pywin32
 sys.path.insert(0, str(_ROOT / "tools/linkedin/profiles_data_extractor/devtools"))
 
 import linkedin_profiles_data_extractor_devtools as extractor  # noqa: E402
