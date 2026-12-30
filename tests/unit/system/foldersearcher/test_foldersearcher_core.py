@@ -5,6 +5,7 @@ Run from the repo root:
     & .\\.venv\\Scripts\\python.exe -m unittest discover -s tools/system/foldersearcher -p "test_*.py"
 """
 
+import pytest
 import json
 import os
 import sys
@@ -18,9 +19,11 @@ import foldersearcher_core as core  # noqa: E402
 
 
 class TestRootNormalization(unittest.TestCase):
+    @pytest.mark.windows_only
     def test_backslashes_become_forward_slashes(self):
         self.assertEqual(core.normalize_root(r"E:\onedrive\Documentos"), "E:/onedrive/Documentos")
 
+    @pytest.mark.windows_only
     def test_trailing_separator_stripped(self):
         self.assertEqual(core.normalize_root("E:/onedrive/Documentos/"), "E:/onedrive/Documentos")
 
@@ -28,6 +31,7 @@ class TestRootNormalization(unittest.TestCase):
         self.assertEqual(core.normalize_root("   "), "")
         self.assertEqual(core.normalize_root(""), "")
 
+    @pytest.mark.windows_only
     def test_duplicates_removed_order_preserved(self):
         roots = core.normalize_roots([
             r"E:\b",
@@ -56,6 +60,7 @@ class TestJoinPath(unittest.TestCase):
 
 
 class TestConfigMigration(unittest.TestCase):
+    @pytest.mark.windows_only
     def test_legacy_root_folder_migrates(self):
         config = core.FolderSearcherConfig.from_dict(
             {"root_folder": "E:/onedrive/Documentos"}, "index.txt"
@@ -73,6 +78,7 @@ class TestConfigMigration(unittest.TestCase):
         )
         self.assertFalse(config.prune_email_branches)
 
+    @pytest.mark.windows_only
     def test_root_paths_and_legacy_key_both_survive(self):
         config = core.FolderSearcherConfig.from_dict(
             {"root_paths": ["E:/new"], "root_folder": "E:/old"}, "index.txt"
@@ -91,6 +97,7 @@ class TestConfigMigration(unittest.TestCase):
         )
         self.assertEqual(config.skip_depth, 0)
 
+    @pytest.mark.windows_only
     def test_round_trip_through_disk_drops_legacy_key(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "foldersearcher.json")
@@ -176,6 +183,7 @@ class TestMultiRootScanAndPersistence(unittest.TestCase):
             self.assertEqual(reloaded.all_paths(), original.all_paths())
             self.assertEqual(reloaded.owning_items(), original.owning_items())
 
+    @pytest.mark.windows_only
     def test_legacy_headerless_index_loads_against_legacy_root(self):
         with tempfile.TemporaryDirectory() as tmp:
             structure_file = os.path.join(tmp, "legacy.txt")
