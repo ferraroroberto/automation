@@ -69,7 +69,6 @@ flowchart TB
   NSYNC --> NOTIONAPI
 
   subgraph linkedinbox["tools/linkedin/"]
-    CHECKIP["check_ip/\nreverse-image search (config.py holds Imgur + SerpAPI keys)"]
     OPENPROF["open_profiles/\nExcel-driven profile/company page opener"]
     PROFEXTRACT["profiles_data_extractor/\nDevTools extraction + common/dashboard.py\n(Streamlit + Plotly dashboard) + Excel formatting"]
     PELIB["common/_lib.py\nshared fuzzy search + Excel save/format + color gradient,\nused by dataentry/reachout/history/dashboard"]
@@ -79,9 +78,6 @@ flowchart TB
   PROFEXTRACT --> PELIB
   PROFEXTRACT --> PELOG
   PROFEXTRACT --> PECHROME
-  ENV --> CHECKIP
-  CHECKIP --> IMGUR["Imgur API"]
-  CHECKIP --> SERPAPI["SerpAPI (Google Lens)"]
 
   EXTBIN["External binaries\nFFmpeg (audio/video) · Poppler (pdf_to_jpg) ·\nWhisper model (transcription)"]
   AUDIO --> EXTBIN

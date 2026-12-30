@@ -65,6 +65,7 @@ tools/image/Illustrations_check.json
 tools/image/illustrations_subscribers.json
 tools/image/photos_archive.json
 tools/excel/accounting_stripe/csv_compare_config.json
+# keeps a retired tool's leftover local config out of `git status` on existing checkouts
 tools/linkedin/check_ip/linkedin_search_image.json
 tools/linkedin/profiles_data_extractor/common/linkedin_profiles_data.json
 tools/notion/journal_automation.json

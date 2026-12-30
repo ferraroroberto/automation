@@ -41,7 +41,6 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/excel/accounting_stripe -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/profiles_data_extractor/devtools -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/profiles_data_extractor/common -p "test_*.py"
-& .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/check_ip -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/open_profiles -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/linkedin/genially_profiles_extractor -p "test_*.py"
 & .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/system/apple -p "test_*.py"
@@ -53,7 +52,7 @@ One canonical entry point runs the whole sequence: `powershell -File scripts\ver
 & .\.venv\Scripts\python.exe -m pytest -q tests/unit/parking
 ```
 
-All thirty-six must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
+All thirty-five must exit 0 / report `OK`. The gate's last stdout line is `GATE-RESULT: PASS` or `GATE-RESULT: FAIL`, also after an early terminating error, so a caller that must pipe it asserts on that line; a run without one is not a pass.
 
 ## Where code goes
 

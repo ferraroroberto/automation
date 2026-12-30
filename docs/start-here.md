@@ -45,7 +45,7 @@ Open `.env` and fill in only the keys of the tools you use. The comments in [`.e
 | Keys | Unlocks | Where to get them |
 |---|---|---|
 | `NOTION_API_TOKEN` | the Notion tools | an integration at `notion.so/my-integrations`, shared with the databases it reads |
-| `IMGUR_CLIENT_ID`, `IMGUR_ACCESS_TOKEN`, `SERPAPI_KEY` | the reverse-image search | the Imgur and SerpAPI account pages |
+| `IMGUR_ACCESS_TOKEN` | the Imgur rate-limit checker | the Imgur account page |
 | `TUYA_API_KEY`, `TUYA_API_SECRET`, `TUYA_API_REGION` | the Smart Life tools | a Tuya IoT cloud project |
 | the keys in `tools\parking\.env` | the parking poller | the booking site |
 
