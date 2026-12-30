@@ -9,15 +9,15 @@
 %% `.fleet.toml`" section for the general convention.
 
 flowchart TB
-  ENV[".env / .env.sample\nroot secrets + shared config (API keys, folder paths)"]
+  ENV[".env / .env.example\nroot secrets + shared config (API keys, folder paths)"]
   REQ["requirements.txt\nshared Python deps, source-commented per script"]
   VENVMGR["tools/system/venv_manager.py\ncreates/monitors the shared .venv"]
   REQ --> VENVMGR
-  NOWIN["no_window.py\nrepo-root shared NO_WINDOW creationflags constant —\nevery subprocess spawn in the domain folders imports it"]
+  NOWIN["common/no_window.py\nshared NO_WINDOW creationflags constant —\nevery subprocess spawn in the domain folders imports it"]
   POOLED["tools/system/_lib/pooled_http.py\nvendored keep-alive session: every outbound requests call in the\ndomain folders goes through pooled_request (the must_use ratchet holds it)"]
   RTFILES["tools/system/_lib/runtime_files.py\nshared writers: refuse paths inside the checkout,\nplus runtime_data_dir() for logs and scratch output"]
   NOTIFIER["tools/system/_lib/notifier.py\nFleetNotifier: Telegram through the fleet notify_send.py,\nshared by parking and the Photos weekly job"]
-  STEALTH["browser_stealth.py\nrepo-root shared human-looking Chrome launch for Playwright\n(stealth kwargs + init script + busy-profile backoff)"]
+  STEALTH["common/browser_stealth.py\nshared human-looking Chrome launch for Playwright\n(stealth kwargs + init script + busy-profile backoff)"]
 
   subgraph domains["Domain folders — mostly independent scripts, each usually paired\nwith a .bat launcher, a per-script .md doc, and/or a JSON config"]
     AUDIO["tools/audio/\naudio_extractor_core/gui · audio_normalize · audio_trim ·\nconvert_ogg_mp3 · transcript_collate"]

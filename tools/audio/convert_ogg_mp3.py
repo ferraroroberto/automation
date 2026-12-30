@@ -11,7 +11,7 @@ import imageio_ffmpeg
 
 # Repo-root shared helper (scripts run from their own folder, so add the root).
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 
 log = logging.getLogger(__name__)
 

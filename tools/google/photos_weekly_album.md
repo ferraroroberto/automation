@@ -46,7 +46,7 @@ Run from the repo root:
 
 ## Flow
 
-1. Launch real Chrome (`channel="chrome"`) on the dedicated profile through the repo-root `browser_stealth.py` helper. It applies the fleet's human-like settings (1280×900, `navigator.webdriver` hidden, no automation infobar, sandbox on). If the profile is in use by another Chrome window, the helper waits 60/120/240/480 s and never kills it. The window is visible, because Google Photos doesn't render the grid in a hidden window.
+1. Launch real Chrome (`channel="chrome"`) on the dedicated profile through the shared `common/browser_stealth.py` helper. It applies the fleet's human-like settings (1280×900, `navigator.webdriver` hidden, no automation infobar, sandbox on). If the profile is in use by another Chrome window, the helper waits 60/120/240/480 s and never kills it. The window is visible, because Google Photos doesn't render the grid in a hidden window.
 2. On `/albums`, look for a card whose title equals the computed title. If one exists, stop (or, in a dry run, note it).
 3. Open the **Screenshots & recordings** collection (its link is on `/albums`) and collect the labels of the week's items.
 4. On the library timeline, scroll to each day of the week and click its day-header select-all checkbox. The checkbox only appears while the pointer is over the header row, so the script hovers the row first. Each click is a real pointer click, and the script checks `aria-checked="true"` afterwards, retrying once. The `N selected` counter is read before the click and again once it stops changing (a big day counts up over a few seconds), to get that day's count. A day header's select-all ticks only the tiles Photos has rendered around the header, so a day of a few hundred items comes out short by a varying number of tiles (scrolling the day in first does not change that); the next step ticks them. A day whose header checkbox still cannot be revealed after the rescan is not fatal: the run logs `header checkbox unavailable` for that day and the next step ticks all of that day's tiles one by one.
@@ -79,7 +79,7 @@ Run from the repo root:
 
 The "already there" case also covers a re-run after a successful run, which is safe. A failed run can be run again from the Jobs tab once the cause is fixed; nothing is duplicated. Every run, including the locked-desktop one, appends its line to the run log (`failure` names the kind when it failed).
 
-**Notifier setup.** Success goes to the notifier's `log` chat, failures to `attention`. Put `NOTIFY_PYTHON` and `NOTIFY_SCRIPT` in the repo-root `.env` (see `.env.sample`; optional `NOTIFY_CHAT` sends everything to one chat). Without them the message is only logged and the job still exits with the right code.
+**Notifier setup.** Success goes to the notifier's `log` chat, failures to `attention`. Put `NOTIFY_PYTHON` and `NOTIFY_SCRIPT` in the repo-root `.env` (see `.env.example`; optional `NOTIFY_CHAT` sends everything to one chat). Without them the message is only logged and the job still exits with the right code.
 
 **Register the job** in app-launcher's Jobs tab (**Add job**), or add this entry to the machine-local `config/jobs.json` (the live file is gitignored, so nothing here registers it). Replace `<repo>` with this checkout's absolute path:
 

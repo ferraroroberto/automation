@@ -3,7 +3,7 @@
   "band": {"files": 1, "functions": 11},
   "root_extras": [],
   "shape_contract": {
-    "root_files": [".env.sample", "browser_stealth.py", "no_window.py"],
+    "root_files": [],
     "redundant": [],
     "folder_types": {}
   },

@@ -7,7 +7,7 @@ busy profile is waited for with backoff (60/120/240/480 s), never killed.
 
 Scripts here are run as ``python -m <folder>.<module>`` from the repo root, so this module
 imports directly; a script run as ``python <folder>/<script>.py`` appends the repo root to
-``sys.path`` first (see ``no_window.py``).
+``sys.path`` first (see ``common/no_window.py``).
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import re
 import time
 from typing import Callable, Iterable, Sequence
 
-logger = logging.getLogger("browser_stealth")
+logger = logging.getLogger(__name__)
 
 STEALTH_INIT_SCRIPT = "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
 PROFILE_BUSY_DELAYS: tuple[int, ...] = (60, 120, 240, 480)

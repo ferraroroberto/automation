@@ -11,7 +11,7 @@ from tools.system._lib import runtime_files  # noqa: E402
 
 # Repo-root shared helper (scripts run from their own folder, so add the root).
 sys.path.append(str(Path(__file__).resolve().parents[4]))
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 from tools.system._lib.pooled_http import pooled_request  # noqa: E402
 
 

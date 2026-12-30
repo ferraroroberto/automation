@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Protocol
 
-from no_window import NO_WINDOW
+from common.no_window import NO_WINDOW
 
 logger = logging.getLogger("notifier")
 

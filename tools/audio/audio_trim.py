@@ -9,7 +9,7 @@ from tkinter import filedialog, messagebox, simpledialog
 
 # Repo-root shared helper (scripts run from their own folder, so add the root).
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 
 # Trimming plus loudnorm re-encodes one clip; 30 min bounds a stuck ffmpeg, not a long clip.
 _FFMPEG_TIMEOUT_S = 1800

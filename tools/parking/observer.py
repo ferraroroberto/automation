@@ -19,7 +19,7 @@ from typing import Dict, List, Optional
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
-from browser_stealth import ProfileBusy, launch_persistent
+from common.browser_stealth import ProfileBusy, launch_persistent
 
 logger = logging.getLogger("tools.parking.observer")
 

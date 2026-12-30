@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import urljoin
 
-from browser_stealth import launch_persistent
+from common.browser_stealth import launch_persistent
 from tools.google.gmail_web import EMAIL_RE, GmailNotSignedIn, GmailWeb
 from tools.google.photos_weekly_counts import (
     Selection,

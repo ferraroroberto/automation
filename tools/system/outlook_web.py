@@ -27,7 +27,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Iterator, Optional
 
-from browser_stealth import launch_persistent
+from common.browser_stealth import launch_persistent
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root, so the shared helper imports when run as a script
 from tools.system._lib import runtime_files  # noqa: E402

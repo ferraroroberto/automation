@@ -6,8 +6,7 @@ A multi-tool `pipeline-cli` repo: each folder under `tools/` is a tool domain ho
 
 | Path | Holds |
 |---|---|
-| `browser_stealth.py` | Shared Playwright launch kwargs and init script every browser-driving tool imports |
-| `no_window.py` | Shared `NO_WINDOW` subprocess flag for Windows spawns |
+| `common/` | Code shared by two or more tool domains: `browser_stealth.py` (the Playwright launch kwargs and init script every browser-driving tool imports) and `no_window.py` (the `NO_WINDOW` subprocess flag for Windows spawns) |
 | `requirements.txt` | The one dependency list for every tool |
 | `scripts/` | `verify-before-ship.ps1` (the gate), `start_smoke.py` (the clean-tree ratchet's start smoke); the ratchets come from the pinned `fleet-ratchets` package |
 | `docs/` | Durable reference: `start-here.md` (install and run) and `quick-reference.md` (processes, ports, state, restarts), this file, `architecture.mmd`, `parking-outcome-state.md` and `git-author-email.md` (the git author-email policy and history-rewrite recipes) |

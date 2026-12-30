@@ -25,7 +25,7 @@ from dotenv import load_dotenv
 
 # Repo-root shared helper.
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 from src.safe_files.safe_markup import safe_url
 
 # clip.exe copies one short line instantly; 30 s means it is wedged.

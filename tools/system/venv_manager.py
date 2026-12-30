@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 # Suppress the console window each pip spawn would otherwise flash.
 # Repo-root shared helper (scripts run from their own folder, so add the root).
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from no_window import NO_WINDOW as _NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW as _NO_WINDOW  # noqa: E402
 
 # `pip list` reads local metadata and answers in seconds; 2 min means a wedged pip.
 _PIP_LIST_TIMEOUT_S = 120

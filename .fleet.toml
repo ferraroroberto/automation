@@ -124,7 +124,7 @@ history_phrases = true
 # held as stdlib `ast` rules, counted per file and rule. The gate runs
 # fleet_ratchets.conventions_ratchet, which fails when a file's count for an enabled rule rises
 # above .conventions-ratchet-baseline.json. Vendored scripts are left out automatically.
-# Rules enabled here: no-window (a Windows repo that spawns external tools; no_window.py is
+# Rules enabled here: no-window (a Windows repo that spawns external tools; common/no_window.py is
 # the shared flag) and no-drive-path (no hardcoded drive paths). logging-not-print is off
 # (no app/ or src/ folder; these are CLI-style scripts that print by design), secret-compare
 # and git-wrapper are off (the repo has no such helper). A call that must break a rule keeps

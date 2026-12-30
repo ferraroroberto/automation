@@ -30,7 +30,7 @@ py -3 -m venv .venv
 ## 3. Configure
 
 ```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.sample .env }
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Some tools also read a JSON file of their own. Where a tool has a `.json.sample` next to it, copy it without the `.sample` suffix and edit the paths. The parking poller keeps its own env file: copy `tools\parking\.env.example` to `tools\parking\.env`.
@@ -40,7 +40,7 @@ Some tools also read a JSON file of their own. Where a tool has a `.json.sample`
 
 ## 4. Secrets and machine paths (human)
 
-Open `.env` and fill in only the keys of the tools you use. The comments in [`.env.sample`](../.env.sample) describe each folder path.
+Open `.env` and fill in only the keys of the tools you use. The comments in [`.env.example`](../.env.example) describe each folder path.
 
 | Keys | Unlocks | Where to get them |
 |---|---|---|

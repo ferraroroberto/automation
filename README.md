@@ -10,6 +10,7 @@ This repository contains a diverse set of automation tools designed to streamlin
 
 ```
 automation/
+├── 📁 common/          # Code shared by two or more tool domains
 ├── 📁 docs/            # Durable reference docs (see architecture.mmd below)
 ├── 📁 scripts/         # Repo-level scripts (verification gate)
 ├── 📁 tests/           # Every test, under tests/<domain>/
@@ -32,7 +33,7 @@ automation/
 
 [`docs/architecture.mmd`](docs/architecture.mmd) is the hand-authored Mermaid diagram of how those folders relate — the domain folders, the shared per-domain helpers (`tools/notion/utils.py`), and the external services each domain talks to. `CLAUDE.md` requires it be updated in the same PR as any structural change.
 
-Configuration uses a root `.env` file (see [Configuration](#️-configuration)); copy from `.env.sample` if present.
+Configuration uses a root `.env` file (see [Configuration](#️-configuration)); copy from `.env.example` if present.
 
 ### 📚 Agent Instructions
 
@@ -213,7 +214,7 @@ Details: [`tools/notion/build_newsletter.md`](tools/notion/build_newsletter.md).
 ## ⚙️ Configuration
 
 ### **Environment Variables**
-[`.env.sample`](.env.sample) is the single authoritative list of keys — copy it to `.env` and fill in the values. Covers the Notion, Imgur and Tuya API credentials and the machine-local folder paths (no hardcoded defaults, must be set per machine).
+[`.env.example`](.env.example) is the single authoritative list of keys — copy it to `.env` and fill in the values. Covers the Notion, Imgur and Tuya API credentials and the machine-local folder paths (no hardcoded defaults, must be set per machine).
 
 ### **JSON Configuration Files**
 Most modules use JSON configuration files for flexible settings. A config that holds machine-local paths is gitignored and tracked only as a `<name>.json.sample` template — copy the `.sample` next to it (dropping the `.sample` suffix) and edit the paths for your machine:
@@ -273,7 +274,7 @@ python -m venv .venv
 
 ## 🔒 Secrets
 
-- API keys, tokens, and machine-local paths live in the root `.env` (git-ignored); `.env.sample` documents the keys.
+- API keys, tokens, and machine-local paths live in the root `.env` (git-ignored); `.env.example` documents the keys.
 - No tool here holds a Google OAuth client or token ([`tools/google/README.md`](tools/google/README.md)); the ignore rules for such files under `tools/google/` keep any copy left in a checkout out of git.
 - Git author email is pinned to the GitHub noreply address; see [`docs/git-author-email.md`](docs/git-author-email.md).
 

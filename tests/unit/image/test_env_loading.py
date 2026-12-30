@@ -1,4 +1,4 @@
-"""Entry points that read variables documented in `.env.sample` must load `.env`.
+"""Entry points that read variables documented in `.env.example` must load `.env`.
 
 Each case imports a script by path with `dotenv.load_dotenv` replaced by a fake
 that "loads" the variable, then checks the script picked it up. The real `.env`
