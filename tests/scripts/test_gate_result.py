@@ -20,7 +20,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(REPO_ROOT))
 
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 
 GATE = REPO_ROOT / "scripts" / "verify-before-ship.ps1"
 BOX_LOCK = REPO_ROOT / "scripts" / "box_lock_gate.ps1"

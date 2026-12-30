@@ -11,7 +11,7 @@ the script's folder, not the repo root. A consumer therefore appends the repo
 root before importing::
 
     sys.path.append(str(Path(__file__).resolve().parents[1]))
-    from no_window import NO_WINDOW  # noqa: E402
+    from common.no_window import NO_WINDOW  # noqa: E402
 
 (``parents[1]`` for a script one folder below the root; adjust per depth.)
 Never re-derive the ternary at a call site - import this constant.

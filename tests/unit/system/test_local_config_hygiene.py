@@ -30,7 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 # Repo-root shared helper.
 sys.path.append(str(REPO_ROOT))
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 
 # Paths that must never appear in `git ls-files`. Each is a machine-local file
 # whose tracked counterpart is a .sample/.example template.

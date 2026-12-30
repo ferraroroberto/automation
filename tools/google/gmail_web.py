@@ -1,7 +1,7 @@
 """Gmail on the web through an already-open Playwright page: find, draft and send by exact subject.
 
 The caller owns the browser (real Chrome on a signed-in persistent profile, via the repo-root
-``browser_stealth.py``). Selectors are matched on the English UI; see
+``common/browser_stealth.py``). Selectors are matched on the English UI; see
 ``tools/google/photos_weekly_album.md`` for the flow and its failure modes.
 """
 

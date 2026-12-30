@@ -20,7 +20,7 @@ from typing import Optional
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
-from browser_stealth import launch_persistent
+from common.browser_stealth import launch_persistent
 from tools.parking import auth
 from tools.parking.config import PROFILE_DIR, load_env, set_env_value
 

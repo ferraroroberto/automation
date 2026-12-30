@@ -44,7 +44,7 @@ from foldersearcher_core import (
     search,
 )
 
-from no_window import NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW  # noqa: E402
 
 # explorer.exe hands the folder to the shell and returns at once; 30 s means it is wedged.
 _EXPLORER_TIMEOUT_S = 30

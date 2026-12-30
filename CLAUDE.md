@@ -70,7 +70,7 @@ The verification run above is gated by vendored ratchet scripts, each configured
 - `[instruction_ratchet]`: `docs/ratchets/writing/instruction-ratchet.md`.
 - `[doc_refs_ratchet]`: `docs/ratchets/writing/doc-refs-ratchet.md`. Also reads the per-tool Markdown under `tools/`; `tests/scripts/test_tool_doc_venv_depth.py` pins the `..\..\.venv` chains in tool docs, which the ratchet cannot see inside a fenced block.
 - `[dead_code_ratchet]`: `docs/ratchets/code/dead-code-ratchet.md`.
-- `[conventions_ratchet]`: `docs/ratchets/code/conventions-ratchet.md`. Local: `no-window` means passing `no_window.NO_WINDOW`; `logging-not-print`, `secret-compare` and `git-wrapper` stay off (no `app/` or `src/` folder, no helper to route through).
+- `[conventions_ratchet]`: `docs/ratchets/code/conventions-ratchet.md`. Local: `no-window` means passing `common.no_window.NO_WINDOW`; `logging-not-print`, `secret-compare` and `git-wrapper` stay off (no `app/` or `src/` folder, no helper to route through).
 - `[runtime_write_ratchet]`: `docs/ratchets/safety/runtime-write-ratchet.md`.
 - `[request_budget_ratchet]`: `docs/ratchets/web/request-budget-ratchet.md`. This repo serves no HTTP, so only `unwatched-loop` applies; every loop the tools run is declared under `[[request_budget.loops]]`, and `scan-per-request` is off.
 - `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`. The baseline records existing hits and only shrinks.

@@ -29,6 +29,8 @@ The common components provide the core infrastructure and user interface for the
 ```bash
 main.bat
 ```
+The hub listens on this computer only, because its pages have no sign-in and their buttons start programs.
+
 Launches the LinkedIn Reachout Hub with five tabs:
 - **📊 Dashboard** — data visualization and analytics (`dashboard.py`)
 - **✏️ Data Entry** — intelligent search and record editing (`dataentry.py`)

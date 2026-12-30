@@ -53,7 +53,7 @@ logger = logging.getLogger(__name__)
 # when this module runs under a console-less parent (pythonw, a GUI).
 # Repo-root shared helper (scripts run from their own folder, so add the root).
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from no_window import NO_WINDOW as _NO_WINDOW  # noqa: E402
+from common.no_window import NO_WINDOW as _NO_WINDOW  # noqa: E402
 
 # Each ffmpeg pass decodes the whole file in real time or faster; an hour-long
 # recording takes minutes, so 30 min bounds a stuck child without cutting off a long file.
