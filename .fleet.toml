@@ -414,3 +414,9 @@ not_run      = [
     "tests/unit/linkedin/profiles_data_extractor/devtools: it imports the Windows GUI modules",
     "tests/unit/system/foldersearcher: it checks Windows drive paths",
 ]
+
+# Nightly CI on the Mac (project-scaffolding docs/testing/mac-runner.md).
+[ci.nightly]
+python       = "3.14"
+requirements = ["requirements.txt"]
+unit         = ["tests"]

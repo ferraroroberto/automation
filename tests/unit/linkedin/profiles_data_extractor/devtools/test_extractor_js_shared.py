@@ -6,8 +6,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import pytest
+
 _ROOT = Path(__file__).resolve().parents[5]
 os.environ.setdefault("LINKEDIN_EXTRACTOR_LOG_FILE", os.path.join(tempfile.gettempdir(), "linkedin_extractor_tests.log"))
+pytest.importorskip("win32con")  # the module under test drives Chrome through pywin32
 sys.path.insert(0, str(_ROOT / "tools/linkedin/profiles_data_extractor/devtools"))
 
 import linkedin_profiles_data_extractor_devtools as extractor  # noqa: E402

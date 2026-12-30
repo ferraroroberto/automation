@@ -15,6 +15,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools/system/foldersearcher"))
 
 import foldersearcher  # noqa: E402
@@ -50,6 +52,7 @@ class TestTrayReloadsNewerIndex(unittest.TestCase):
         stat = os.stat(self.structure_file)
         os.utime(self.structure_file, (stat.st_atime, stat.st_mtime + seconds))
 
+    @pytest.mark.windows_only
     def test_rewritten_index_is_reloaded_once(self):
         write_index(self.structure_file, "X:/docs", "old")
         self.app.load_structure()
@@ -64,6 +67,7 @@ class TestTrayReloadsNewerIndex(unittest.TestCase):
         self.assertNotIn("X:/docs/old", self.app.index.all_paths())
         self.assertFalse(self.app.reload_structure_if_changed())
 
+    @pytest.mark.windows_only
     def test_index_appearing_after_startup_is_loaded(self):
         self.app.load_structure()
         self.assertEqual(len(self.app.index), 0)
