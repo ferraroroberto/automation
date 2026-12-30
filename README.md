@@ -159,7 +159,7 @@ Full per-script reference: [`tools/text/README.md`](tools/text/README.md).
 - **`open_profiles/`** - Opens a filtered set of LinkedIn profile/company activity pages from an Excel export — see [`tools/linkedin/open_profiles/README.md`](tools/linkedin/open_profiles/README.md)
 - **`profiles_data_extractor/`** - DevTools-based profile data extraction, Streamlit dashboard, Excel formatting, and data entry tools
 
-The reverse-image check for reused illustrations lives in the sibling `content-management` repo (`tools/check_ip/`, `/check-ip` skill).
+The reverse-image check for reused illustrations lives in the sibling `content-management` repo (its `check_ip` tool and `/check-ip` skill).
 
 ### ☁️ Google Integration (`tools/google/`)
 
