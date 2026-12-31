@@ -189,8 +189,9 @@ def save_to_excel(df, file_path):
             # security-exempt: the extractor reads this workbook back as its own store, so a cell keeps its exact text
             df.to_excel(writer, sheet_name='Sheet1', index=False)
         return True
-    except Exception as e:
-        st.error(f"Error saving to Excel: {e}")
+    except Exception:
+        log.exception("Saving to Excel failed")
+        st.error("Error saving to Excel. Details are in the console window.")
         return False
 
 
@@ -288,8 +289,9 @@ def render_excel_formatting_section(data_path, button_key):
                             st.success("✅ Excel formatting applied successfully!")
                         else:
                             st.error("❌ Failed to apply Excel formatting. Check the logs for details.")
-                    except Exception as e:
-                        st.error(f"❌ Error applying Excel formatting: {e}")
+                    except Exception:
+                        log.exception("Applying Excel formatting failed")
+                        st.error("❌ Error applying Excel formatting. Details are in the console window.")
 
 
 def generate_color_gradient(start_hex, end_hex, n):

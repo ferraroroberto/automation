@@ -1,4 +1,6 @@
 
+import logging
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -13,6 +15,8 @@ from _lib import (
 )
 from history_manager import log_history
 from loaders import load_config
+
+log = logging.getLogger(__name__)
 
 
 def _select_view_df(df_filtered, view_mode):
@@ -365,6 +369,7 @@ def _render_reachout_form(df_all, data_path):
     with st.form("reachout_edit_form"):
         fields = _render_reachout_fields(record, record_key, df_all)
 
+        # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
         submitted = st.form_submit_button("💾 Save Changes", key="reachout_submit")
 
         if submitted:
@@ -396,8 +401,9 @@ def _delete_reachout_profile(df_all, data_path, name_to_delete, pending_key):
         st.session_state.reachout_editing = False
         st.session_state.pop(pending_key, None)
         st.rerun()
-    except Exception as e:
-        st.error(f"❌ Error deleting profile: {str(e)}")
+    except Exception:
+        log.exception("Deleting a profile failed")
+        st.error("❌ Error deleting profile. Details are in the console window.")
 
 
 def _render_delete_section(df_all, data_path):
@@ -413,12 +419,14 @@ def _render_delete_section(df_all, data_path):
     st.markdown("---")
     col_delete, col_spacer = st.columns([1, 3])
     with col_delete:
+        # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
         if st.button("🗑️ Delete Profile", key="delete_profile", type="secondary",
                    help="Permanently delete this profile from the database"):
             st.session_state[pending_key] = True
 
         if st.session_state.get(pending_key):
             st.warning(f"⚠️ Are you sure you want to delete '{name}'? This action cannot be undone!")
+            # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
             if st.button("✅ Yes, Delete", key=f"confirm_yes_{name}"):
                 _delete_reachout_profile(df_all, data_path, name, pending_key)
             if st.button("❌ Cancel", key=f"confirm_no_{name}"):

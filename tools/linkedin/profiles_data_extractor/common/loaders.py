@@ -5,12 +5,15 @@ All Streamlit pages inside this package import ``load_config`` and
 ``load_excel_data`` from here so the loading logic lives in exactly one place.
 """
 
+import logging
 import os
 from typing import Optional
 
 import pandas as pd
 import streamlit as st
 from profiles_config import CONFIG_PATH, load_profiles_config
+
+log = logging.getLogger(__name__)
 
 
 def load_config() -> Optional[dict]:
@@ -23,8 +26,9 @@ def load_config() -> Optional[dict]:
         return load_profiles_config()
     except FileNotFoundError:
         st.error(f"Config file not found at {CONFIG_PATH}")
-    except (OSError, ValueError) as e:
-        st.error(f"Error loading config: {e}")
+    except (OSError, ValueError):
+        log.exception("Loading the config failed")
+        st.error("Error loading config. Details are in the console window.")
     return None
 
 
@@ -48,6 +52,7 @@ def load_excel_data(file_path: str) -> Optional[pd.DataFrame]:
             df[col] = pd.to_datetime(df[col], errors="coerce")
 
         return df
-    except Exception as e:
-        st.error(f"Error loading Excel file: {e}")
+    except Exception:
+        log.exception("Loading the Excel file failed")
+        st.error("Error loading Excel file. Details are in the console window.")
         return None
