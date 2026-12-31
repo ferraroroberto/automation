@@ -250,6 +250,7 @@ Examples:
         # the export lands in a predictable place outside the checkout. An absolute
         # default is kept as is, and a user-supplied --output stays relative to the
         # CWD, as is normal for an explicit CLI argument.
+        # security-exempt: the default name comes from the operator's own config file, on a command-line tool with no other caller
         default_output_path = str(runtime_files.runtime_data_dir() / config["default_output"])
         parser.add_argument(
             "--output", "-o",

@@ -1,3 +1,4 @@
+import logging
 import os
 
 import pandas as pd
@@ -7,6 +8,8 @@ from _lib import fuzzy_search_names
 # Import history manager functions
 from history_manager import get_history_file_path
 from loaders import load_config
+
+log = logging.getLogger(__name__)
 
 
 def load_history_data():
@@ -26,8 +29,9 @@ def load_history_data():
         df = df.sort_values('timestamp', ascending=False)
 
         return df
-    except Exception as e:
-        st.error(f"Error loading history file: {e}")
+    except Exception:
+        log.exception("Loading the history file failed")
+        st.error("Error loading history file. Details are in the console window.")
         return None
 
 
@@ -166,6 +170,7 @@ def _render_history_overview(history_df):
     # Delete button section
     col1, col2 = st.columns([1, 4])
     with col1:
+        # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
         delete_button = st.button(
             f"🗑️ Delete Selected ({selected_count})",
             disabled=selected_count == 0,

@@ -321,6 +321,7 @@ def _render_edit_form(df, data_path):
         fields = _render_identity_and_dates(record_key)
         fields.update(_render_contact_details(df, record_key))
 
+        # security-exempt: the hub listens on this computer only (its server address is localhost), so no one else can press it
         submitted = st.form_submit_button("💾 Update Record", key="dataentry_submit")
 
         if submitted:

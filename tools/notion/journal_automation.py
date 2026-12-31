@@ -276,6 +276,7 @@ def process_journal_consolidated(config: dict[str, Any]) -> Optional[str]:
     # Ensure output directory exists
     runtime_files.make_dirs(output_dir)
     
+    # security-exempt: the folder and file name pattern come from the operator's own config file, not from a caller
     output_path = os.path.join(output_dir, output_filename)
     logger.info("📝 Writing consolidated output: %s", output_filename)
 

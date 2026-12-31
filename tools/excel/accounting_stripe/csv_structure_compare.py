@@ -366,6 +366,7 @@ def _process_and_save(
 
     if processed_df is not None and not processed_df.empty:
         # Save to Excel
+        # security-exempt: the output name comes from the operator's own config file, not from a page field or another caller
         output_file = target_dir / config.get("output_file", "filtered_payments.xlsx")
         logger.info(f"💾 Saving filtered data to {output_file}...")
 

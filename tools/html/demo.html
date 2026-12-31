@@ -504,6 +504,7 @@
                 // Load Twitter widgets if not already loaded
                 if (typeof twttr === 'undefined') {
                     const script = document.createElement('script');
+                    // security-exempt: the publisher changes this widget script in place, so no integrity hash stays valid; loaded only on click in a local demo page
                     script.src = 'https://platform.twitter.com/widgets.js';
                     script.async = true;
                     document.head.appendChild(script);

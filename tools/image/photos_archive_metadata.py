@@ -161,6 +161,7 @@ def get_file_info(file_path: str) -> Optional[Dict[str, Any]]:
         dest_path = os.path.join(config['destination_folder'], unified_name)
 
         # Check if the file is in the destination directory (but not in its subfolders)
+        # security-exempt: the folder comes from the operator's own config file and is only compared here, never opened or written
         if os.path.abspath(os.path.dirname(file_path)) == os.path.abspath(config['destination_folder']):
             exclude = 1  # Exclude if the file is directly in the destination directory
         else:
