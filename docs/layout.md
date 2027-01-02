@@ -34,7 +34,6 @@ Each of these sits under the preset's `tools/` root because the repo is a grab-b
 | `tools/linkedin/profiles_data_extractor/common/` | The dashboard, data-entry and reach-out pages and their shared helpers |
 | `tools/linkedin/profiles_data_extractor/devtools/` | Browser-devtools orchestrator and profile search checker |
 | `tools/notion/` | Notion API integrations with the shared `utils.py`, and the readers of the local data service with `local_tables.py` |
-| `tools/notion/articles_sync/` | Incremental articles database sync |
 | `tools/parking/` | Parking reservation poller: a deterministic poller that books free slots (a package; its `config.json` and `.env` live inside it) |
 | `tools/smart_life/` | Smart Life / IoT device automation |
 | `tools/system/` | Windows utilities: Outlook web mail, Word→Markdown, venv manager, mouse mover |
@@ -58,4 +57,4 @@ A tests folder holds no `__init__.py`: `unittest discover -s tests/<domain>` and
 
 ## Baselined offenders
 
-None: the structure baseline is empty. `tools/notion/articles_sync/notion_articles_sync.py` stays under the file limit by keeping the property mapping (`property_mapping.py`) and change detection (`change_detection.py`) in mixin modules beside it; its tests still build `NotionArticlesSync` directly with `__new__` and set the state by hand. New code goes in a module of its own, not back into a file near the limit.
+None: the structure baseline is empty. New code goes in a module of its own, not back into a file near the limit.

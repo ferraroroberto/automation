@@ -213,10 +213,6 @@ try {
     & $python -m unittest discover -s tests/unit/google -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "photos weekly album unittest suite failed." }
 
-    Write-Host "==> unittest (tests/unit/notion/articles_sync)..." -ForegroundColor Cyan
-    & $python -m unittest discover -s tests/unit/notion/articles_sync -p "test*.py"
-    if ($LASTEXITCODE -ne 0) { Fail "notion articles sync unittest suite failed." }
-
     Write-Host "==> unittest (tests/unit/notion)..." -ForegroundColor Cyan
     & $python -m unittest discover -s tests/unit/notion -p "test_*.py"
     if ($LASTEXITCODE -ne 0) { Fail "notion request timeout unittest suite failed." }

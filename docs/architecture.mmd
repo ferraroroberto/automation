@@ -53,22 +53,14 @@ flowchart TB
   GMWEB --> GMAILWEB["Gmail web UI"]
 
   subgraph notionbox["tools/notion/"]
-    NUTILS["utils.py\nshared Notion helpers + .env token reader + request-header builder + legacy notion-params (paths) helper"]
-    NBUILD["build_newsletter.py"]
-    NDB["notion_databases_dump/query/clean/\nadd_editorial/editorial.py"]
-    NSYNC["notion_excel_sync.py · articles_sync/"]
-    NCLEAN["normalize_names.py · normalize_url.py ·\ntodoist_migration.py · journal_automation.py"]
+    NUTILS["utils.py\nshared Notion helpers + .env token reader + request-header builder"]
+    NCLEAN["todoist_migration.py · journal_automation.py"]
   end
-  NUTILS --> NBUILD
-  NUTILS --> NDB
-  NUTILS --> NSYNC
   NUTILS --> NCLEAN
   NSAMPLE["sample_illustrations.py"] -->|local_tables.py| JTABLE[("local data service\n(loopback API)")]
   NCLEAN -->|journal_table.py: the weekly export, or its check| JTABLE
   ENV --> NUTILS
-  NBUILD --> NOTIONAPI["Notion API"]
-  NDB --> NOTIONAPI
-  NSYNC --> NOTIONAPI
+  NCLEAN --> NOTIONAPI["Notion API"]
 
   subgraph linkedinbox["tools/linkedin/"]
     OPENPROF["open_profiles/\nExcel-driven profile/company page opener"]

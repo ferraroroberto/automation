@@ -74,7 +74,7 @@ yt-dlp>=2024.1.0
 pypdf>=3.0.0
 
 # Excel file handling
-# Source: tools/notion/notion_databases_dump.py
+# Source: tools/linkedin/profiles_data_extractor/common/_lib.py, tools/notion/sample_illustrations.py
 openpyxl>=3.1.0
 
 # =============================================================================
@@ -82,26 +82,12 @@ openpyxl>=3.1.0
 # =============================================================================
 
 # Data manipulation and analysis
-# Source: tools/notion/notion_databases_dump.py, tools/image/photos_archive.py
+# Source: tools/notion/sample_illustrations.py, tools/image/photos_archive.py
 pandas>=2.0.0
 
 # Numerical operations
 # Source: tools/image/illustrations_subscribers.py, tools/video/screen_recorder.py
 numpy>=1.20.0
-
-# =============================================================================
-# NOTION API INTEGRATION
-# =============================================================================
-
-# Official Notion API client
-# Source: tools/notion/notion_databases_dump.py, tools/notion/notion_databases_clean.py
-notion-client>=2.0.0
-
-# Natural language processing for entity detection
-# Source: tools/notion/normalize_names.py
-spacy>=3.7.0
-# spaCy English model — install via direct wheel URL since it's not on PyPI
-en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 
 # =============================================================================
 # WINDOWS API AND SYSTEM INTEGRATION

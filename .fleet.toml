@@ -176,18 +176,6 @@ interval_s = 1
 why        = "retries a local file lock (a spreadsheet open in Excel) a bounded number of times; no network is involved"
 
 [[request_budget.loops]]
-path       = "tools/notion/articles_sync/notion_articles_sync.py"
-function   = "RateLimiter.acquire"
-interval_s = 0.01
-why        = "token bucket that paces Notion calls to the API rate limit; it sleeps at most 10 ms and returns when a token frees or the timeout passes"
-
-[[request_budget.loops]]
-path       = "tools/notion/articles_sync/notion_articles_sync.py"
-function   = "NotionArticlesSync.run_continuous"
-interval_s = 300
-why        = "the sync's continuous mode exists to poll Notion on the configured polling_interval_seconds (default 300 s) until the user stops it"
-
-[[request_budget.loops]]
 path       = "tools/parking/burst.py"
 function   = "sleep_until_precise"
 interval_s = 0.02
@@ -316,8 +304,7 @@ baseline = ".ratchets/glossary.json"
 [personal_data_ratchet]
 enabled  = true
 baseline = ".ratchets/personal-data.json"
-# tools/notion/normalize_names.json: the public names the normaliser matches; JSON takes no marker.
-exclude  = ["LICENSE", "tools/notion/normalize_names.json"]
+exclude  = ["LICENSE"]
 
 # [start_here_ratchet] -- the scaffold's baseline-and-ratchet stage over the two guide pages,
 # docs/start-here.md and docs/quick-reference.md, and the README's link to the first. The gate
@@ -359,7 +346,7 @@ enabled    = true
 forge      = "github"
 remote     = "origin"
 base       = "main"
-gate       = ["{python}", "-m", "pytest", "-q", "tests/api/security", "tests/unit/notion/test_normalize_url_safe_fetch.py"]
+gate       = ["{python}", "-m", "pytest", "-q", "tests/api/security", "tests/unit/linkedin/genially_profiles_extractor/test_download_photos.py"]
 
 # [port_host_ratchet] -- fleet_ratchets.port_host_ratchet fails when a tracked script or code file
 # gains a port or host literal beyond .ratchets/port-host.json. No `resolvers`: no file here owns a
@@ -405,7 +392,7 @@ commands     = [
     ["bash", "-c", "python -m fleet_ratchets.runtime_write_ratchet --snapshot $TMPDIR/runtime-write.json"],
     [
         "bash", "-c",
-        "for suite in scripts unit/system unit/google unit/notion/articles_sync unit/notion unit/system/wifi unit/audio excel/accounting_stripe unit/linkedin/profiles_data_extractor/common unit/linkedin/open_profiles unit/linkedin/genially_profiles_extractor unit/system/apple unit/system/quickdeck unit/image unit/video text smart_life; do python -m unittest discover -s tests/$suite -p 'test*.py' || exit 1; done; python -m pytest -q tests/unit/parking",
+        "for suite in scripts unit/system unit/google unit/notion unit/system/wifi unit/audio excel/accounting_stripe unit/linkedin/profiles_data_extractor/common unit/linkedin/open_profiles unit/linkedin/genially_profiles_extractor unit/system/apple unit/system/quickdeck unit/image unit/video text smart_life; do python -m unittest discover -s tests/$suite -p 'test*.py' || exit 1; done; python -m pytest -q tests/unit/parking",
     ],
     ["bash", "-c", "python -m fleet_ratchets.runtime_write_ratchet --probe $TMPDIR/runtime-write.json"],
 ]

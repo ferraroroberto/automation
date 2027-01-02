@@ -1,4 +1,4 @@
-"""Notion helpers bound every request and route a timeout through their existing error handling."""
+"""Notion helpers bound every request, let a timeout propagate and log an error body."""
 
 import sys
 import unittest
@@ -9,8 +9,6 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "notion"))
 
-import normalize_names  # noqa: E402
-import normalize_url  # noqa: E402
 import utils as notion_utils  # noqa: E402
 
 TIMEOUT = requests.exceptions.Timeout("stalled")
@@ -28,24 +26,18 @@ class PaginatedQueryTimeout(unittest.TestCase):
         self.assertGreater(_timeout_of(post.call_args), 0)
 
 
-class NormalizerPatchTimeouts(unittest.TestCase):
-    def _normalizer(self, cls):
-        # Skip __init__: it loads config, credentials and spaCy, none of which the PATCH needs.
-        instance = cls.__new__(cls)
-        instance.headers = {}
-        return instance
-
-    def test_name_update_passes_a_timeout_and_reports_failure(self):
-        normalizer = self._normalizer(normalize_names.NotionNameNormalizer)
-        with mock.patch.object(notion_utils, "pooled_request", side_effect=TIMEOUT) as patch:
-            self.assertFalse(normalizer._update_page_property("p" * 32, "Name", "value"))
-        self.assertGreater(_timeout_of(patch.call_args), 0)
-
-    def test_url_update_passes_a_timeout_and_reports_failure(self):
-        normalizer = self._normalizer(normalize_url.NotionURLNormalizer)
-        with mock.patch.object(notion_utils, "pooled_request", side_effect=TIMEOUT) as patch:
-            self.assertFalse(normalizer._update_page_url("p" * 32, "https://example.test"))
-        self.assertGreater(_timeout_of(patch.call_args), 0)
+class PaginatedQueryErrorLoggingTests(unittest.TestCase):
+    def test_error_body_is_logged_for_a_4xx_response(self):
+        # requests.Response.__bool__ is .ok, so a 4xx response is falsy.
+        response = requests.Response()
+        response.status_code = 400
+        response._content = b'{"message": "bad filter"}'
+        error = requests.exceptions.HTTPError("400", response=response)
+        with mock.patch.object(notion_utils, "pooled_request", side_effect=error):
+            with self.assertLogs(notion_utils.log, level="ERROR") as logs:
+                with self.assertRaises(requests.exceptions.HTTPError):
+                    notion_utils.paginated_database_query({}, "db")
+        self.assertTrue(any("bad filter" in line for line in logs.output))
 
 
 if __name__ == "__main__":
