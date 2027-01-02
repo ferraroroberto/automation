@@ -2,7 +2,7 @@
 """
 Inspiration Samples — One Illustration Per Visual Type
 
-Queries the Notion illustrations / visual types / concepts databases, picks the
+Reads the local illustrations / visual types / concepts tables, picks the
 most-recently-created illustration per visual type, and copies the matching .png
 from the Affinity Designer archive into a curated 'inspiration samples' folder.
 
@@ -10,7 +10,7 @@ Each sample is placed in two locations (big-picture → detail):
   - Flat:   {dest}/all/{concept_type} - {concept} - {visualtype} - {topic}.png
   - Nested: {dest}/{concept_type}/{concept}/{visualtype} - {topic}.png
 
-Also writes an XLS index with text fields paired with their Notion IDs for
+Also writes an XLS index with text fields paired with their row ids for
 traceability.
 
 Usage:
@@ -27,15 +27,13 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import local_tables
 import pandas as pd
 import utils as notion_utils
-from dotenv import load_dotenv
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root, so the shared helper imports when run as a script
 from src.safe_files.safe_export import safe_frame
 from tools.system._lib import runtime_files  # noqa: E402
-
-load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
@@ -99,6 +97,21 @@ def build_illustrations_map(pages: List[Dict[str, Any]]) -> Dict[str, Dict[str, 
             "created": p.get("created_time") or props.get("Created", {}).get("created_time"),
         }
     return out
+
+
+def read_maps(database: Any, config: Dict[str, Any]) -> tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    """`(concepts, visual_types, illustrations)` from an open connection to the local data service."""
+    concepts, visual_types, illustrations = (
+        local_tables.read_pages(database.table(config[key]))
+        for key in ("concepts_db_id", "visual_types_db_id", "illustrations_db_id")
+    )
+    if not illustrations:
+        # main() wipes the destination first, so an empty table must never get that far.
+        raise local_tables.TableNotAvailable("the illustrations table has no rows")
+    # The tables follow their source only when it is imported, so a run says how recent its data is.
+    newest = max(page["last_edited_time"] for page in illustrations)
+    logging.info(f"Read {len(illustrations)} illustrations; newest edit: {newest[:10]}")
+    return build_concepts_map(concepts), build_visual_types_map(visual_types), build_illustrations_map(illustrations)
 
 
 def sanitize(segment: str) -> str:
@@ -204,13 +217,12 @@ def _copy_samples(rows: List[Dict[str, Any]]) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sample illustrations from Notion into folders + XLS.")
+    parser = argparse.ArgumentParser(description="Sample illustrations into folders + XLS.")
     parser.add_argument("--config", default="sample_illustrations.json")
     parser.add_argument("--dry-run", action="store_true", help="Don't copy or write XLS")
     args = parser.parse_args()
 
     config = load_config(args.config)
-    headers = notion_utils.build_notion_headers(notion_utils.require_notion_api_token())
 
     source_folder = Path(config["source_folder"])
     dest_folder = Path(config["dest_folder"])
@@ -220,10 +232,12 @@ def main() -> int:
         logging.error(f"Source folder not found: {source_folder}")
         return 1
 
-    logging.info("Querying Notion…")
-    concepts = build_concepts_map(notion_utils.paginated_database_query(headers, config["concepts_db_id"], {"page_size": 100}))
-    visual_types = build_visual_types_map(notion_utils.paginated_database_query(headers, config["visual_types_db_id"], {"page_size": 100}))
-    illustrations = build_illustrations_map(notion_utils.paginated_database_query(headers, config["illustrations_db_id"], {"page_size": 100}))
+    logging.info("Reading the illustration tables…")
+    try:
+        concepts, visual_types, illustrations = local_tables.ask(lambda database: read_maps(database, config))
+    except local_tables.TableNotAvailable as exc:
+        logging.error(f"The illustration tables could not be read: {exc}")
+        return 1
 
     rows: List[Dict[str, Any]] = []
     skipped_no_illustrations = 0

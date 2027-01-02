@@ -63,7 +63,8 @@ flowchart TB
   NUTILS --> NDB
   NUTILS --> NSYNC
   NUTILS --> NCLEAN
-  NCLEAN -->|journal_table.py: the weekly export, or its check,\nreads the local journal table| JTABLE[("local journal table\n(loopback API)")]
+  NSAMPLE["sample_illustrations.py"] -->|local_tables.py| JTABLE[("local data service\n(loopback API)")]
+  NCLEAN -->|journal_table.py: the weekly export, or its check| JTABLE
   ENV --> NUTILS
   NBUILD --> NOTIONAPI["Notion API"]
   NDB --> NOTIONAPI

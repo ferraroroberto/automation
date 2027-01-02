@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "notion")
 
 import journal_automation  # noqa: E402
 import journal_table  # noqa: E402
+import local_tables  # noqa: E402
 
 KINDS = {"Date": "date", "win": "rich_text", "mood": "multi_select", "calm": "checkbox"}
 CONFIG = {
@@ -48,11 +49,11 @@ class FakeTable:
 
     def rows(self, **asked):
         self.asked = asked
-        return [{"id": str(n), "values": values} for n, values in enumerate(self.values)]
+        return [{"id": f"{n:032x}", "created_at": "", "edited_at": "", "values": values} for n, values in enumerate(self.values)]
 
 
 def table_pages(table):
-    return journal_table.read_pages(table, START, END, "Date")
+    return journal_table.read_week(table, START, END, "Date")
 
 
 class ExportTests(unittest.TestCase):
@@ -70,7 +71,7 @@ class ExportTests(unittest.TestCase):
 
     def test_empty_values_add_nothing(self) -> None:
         for kind in ("rich_text", "multi_select", "select", "date"):
-            prop = {"x": journal_table._as_property(kind, None)}
+            prop = {"x": local_tables.as_property(kind, None)}
             self.assertEqual(journal_automation.extract_property_value(prop, "x"), "")
 
 
@@ -92,7 +93,7 @@ class CheckTests(unittest.TestCase):
         self.assertNotIn("private words", "".join(logs.output))
 
     def test_silence_and_an_empty_week_are_not_confirmed(self) -> None:
-        silent = {"side_effect": journal_table.TableNotAvailable("no answer")}
+        silent = {"side_effect": local_tables.TableNotAvailable("no answer")}
         self.assertEqual(self.check(HOSTED, silent), 2)
         self.assertEqual(self.check([], {"return_value": []}), 2)
 

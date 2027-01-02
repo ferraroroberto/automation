@@ -1,6 +1,6 @@
 # sample_illustrations
 
-Curates a browseable "inspiration samples" folder from the Notion illustrations archive: **one `.png` per visual type** (the most recently created one), organized both flat and nested, plus an XLS index with full Notion-ID traceability.
+Curates a browseable "inspiration samples" folder from the local illustration tables: **one `.png` per visual type** (the most recently created one), organized both flat and nested, plus an XLS index with the row ids for traceability.
 
 ## Why
 
@@ -9,15 +9,15 @@ The `archived/` folder holds 1000+ illustrations. Many visual types have dozens 
 ## Files
 
 - `sample_illustrations.py` — the script
-- `sample_illustrations.json` — config (DB IDs, source + dest folders, xlsx path)
+- `sample_illustrations.json` — config (table ids, source + dest folders, xlsx path)
 
-## What it reads from Notion
+## What it reads
 
-Three databases, queried with standard cursor pagination:
+Three tables of the local data service. Each answers to the id of the hosted database it was imported from:
 
-| DB | ID | Fields consumed |
+| Table | ID | Fields consumed |
 |---|---|---|
-| illustrations | `f7008956ade24505bdc2c7faa9ed7902` | `illustration` (title), `theme` (multi_select), `Tags` (select), `Created` (created_time) |
+| illustrations | `f7008956ade24505bdc2c7faa9ed7902` | `illustration` (title), `theme` (multi_select), `Tags` (select), and the time the row was created |
 | visual types | `81a8464d50af40aab88df43048495844` | `visualtype` (title), `concept` (relation), `illustrations` (relation) |
 | concepts | `569fc5035d6d434796a2e039c66829cd` | `concept` (title), `type` (multi_select) |
 
@@ -25,7 +25,7 @@ Three databases, queried with standard cursor pagination:
 
 For each visual type:
 1. Filter its `illustrations` relation to IDs that exist in the illustrations map.
-2. Sort by `Created` descending.
+2. Sort by creation time, the newest first.
 3. Pick the first → that's the sample.
 4. Visual types with zero linked illustrations are skipped.
 
@@ -67,7 +67,7 @@ Every run wipes the destination folder's contents (folder itself preserved for i
 
 ## XLS index (`samples_index.xlsx`)
 
-One row per sampled visual type. Text fields are paired with their Notion IDs so rows can be traced back to source pages for debugging.
+One row per sampled visual type. Text fields are paired with their row ids so rows can be traced back for debugging.
 
 | Column | Notes |
 |---|---|
@@ -98,14 +98,15 @@ One row per sampled visual type. Text fields are paired with their Notion IDs so
 ..\..\.venv\Scripts\python.exe sample_illustrations.py --config path/to/config.json
 ```
 
-Auth: reads `NOTION_API_TOKEN` from the repo-root `.env` (same env as the other Notion scripts in this folder).
+Settings: `FLEET_DATABASE_URL` and `FLEET_DATABASE_TOKEN` in the repo-root `.env`, and the service's client module in this repo's `.venv`: `.\.venv\Scripts\python.exe -m pip install <checkout of the service>`. When the service gives no answer the run stops before it touches the destination folder.
+
+The tables follow the hosted database only when they are imported. The run prints the newest edit it read, so a recent illustration that is missing means an import is due.
 
 ## Typical output
 
 ```
-Fetched 23 pages from db 569fc503…
-Fetched 510 pages from db 81a8464d…
-Fetched 2700 pages from db f7008956…
+Reading the illustration tables…
+Read 2700 illustrations; newest edit: 2026-01-31
 Planned samples: 502 | Visual types with no illustrations: 8
 48 sample(s) have no matching .png in source
 Copied 454 illustration(s) to flat + nested layouts
@@ -114,12 +115,11 @@ Wrote XLS: …\inspiration samples\samples_index.xlsx (502 rows)
 
 - **Planned samples** — visual types that will appear as xlsx rows.
 - **Visual types with no illustrations** — skipped entirely.
-- **Missing source** — sample picked in Notion but no matching `.png` in `archived/`. Row is still in the xlsx with `missing_source_file=True`; useful for debugging stale/renamed files.
+- **Missing source** — sample picked but no matching `.png` in `archived/`. Row is still in the xlsx with `missing_source_file=True`; useful for debugging stale/renamed files.
 - **Copied** — actual files written (planned − missing).
 
 ## Patterns reused from the rest of the project
 
-- Env loading + `${NOTION_API_TOKEN}` placeholder resolution — same approach as [normalize_names.py](./normalize_names.py).
-- Paginated DB query (`start_cursor` / `has_more`) — same as [normalize_names.py:114-162](./normalize_names.py#L114-L162).
+- Reading a local table ([local_tables.py](./local_tables.py)) — shared with the weekly journal export.
 - Property extraction (title / relation / multi_select / select) — same shapes as [articles_sync/notion_articles_sync.py](./articles_sync/notion_articles_sync.py) `extract_property`.
 - XLS writing via `pd.to_excel(..., engine='openpyxl')` — consistent with the other Notion-to-Excel scripts in the folder.
