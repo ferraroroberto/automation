@@ -1,7 +1,7 @@
 # Pre-ship verification gate.
 #
 # Runs the pipeline documented in CLAUDE.md's "Verification" section as one
-# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, start here, comment, conventions, request budget, runtime write, personal data, port host and clean tree ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
+# pass/fail: byte-compile, the structure, instruction, doc refs, dead code, static, docs, start here, comment, conventions, design lint, request budget, runtime write, personal data, port host and clean tree ratchets, then the unittest suites inside the runtime write probe (--snapshot before, --probe after: any untracked or ignored file they leave under a code folder fails).
 #
 # Usage:
 #   C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -File scripts/verify-before-ship.ps1
@@ -132,6 +132,13 @@ try {
     & $python -m fleet_ratchets.conventions_ratchet
     if ($LASTEXITCODE -eq 3) { Fail "conventions ratchet NOT CONFIRMED (exit 3) -- it could not read or parse the tracked Python." }
     if ($LASTEXITCODE -ne 0) { Fail "conventions ratchet failed (see findings above)." }
+
+    # Opt-in via .fleet.toml [design_lint_ratchet]. Exit 1 is a new hard-coded colour or font beside the
+    # Streamlit theme, above .ratchets/design-lint.json; exit 3 is "not confirmed". Both fail.
+    Write-Host "==> design lint ratchet..." -ForegroundColor Cyan
+    & $python -m fleet_ratchets.design_lint_ratchet
+    if ($LASTEXITCODE -eq 3) { Fail "design lint ratchet NOT CONFIRMED (exit 3) -- it could not read the tree." }
+    if ($LASTEXITCODE -ne 0) { Fail "design lint ratchet failed (see findings above)." }
 
     # Opt-in via .fleet.toml [request_budget_ratchet]. Exit 1 is a file whose count for a request-budget
     # rule (fixed-rate poll, poll floor, unwatched loop, default pool, ...) rose above its baseline; exit 3 is
