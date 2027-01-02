@@ -51,7 +51,11 @@ def query_journal_table(
     """Open the table and read the week, or raise `TableNotAvailable` with the reason."""
     load_dotenv()
     try:
-        from fleet_database_client import FleetDatabase, FleetDatabaseError, FleetDatabaseUnreachable
+        from fleet_database_client import (
+            FleetDatabase,
+            FleetDatabaseError,
+            FleetDatabaseUnreachable,
+        )
     except ImportError as exc:
         raise TableNotAvailable("fleet_database_client is not installed in this .venv") from exc
     try:
