@@ -1,5 +1,13 @@
-"""Notion journal automation: weekly consolidated export for LLM analysis."""
+"""Journal automation: weekly consolidated export for LLM analysis.
 
+    journal_automation.py [OFFSET_DAYS] [--store notion|table] [--check]
+
+The journal is read from the hosted database or from its local table; `input.store` in the config says
+which, and `--store` overrides it. `--check` builds the same week from both and compares them section
+by section: it writes no file and prints no journal text. Exit 0 is equal, 1 different, 2 not confirmed.
+"""
+
+import argparse
 import logging
 import os
 import sys
@@ -7,6 +15,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Optional
 
+import journal_table
+import requests
 import utils as notion_utils
 from utils import load_json_config
 
@@ -18,14 +28,7 @@ logger = logging.getLogger(__name__)
 _ADJUSTED_DATE: Optional[datetime] = None
 _NON_INTERACTIVE = False
 
-def _cli_timedelta() -> Optional[int]:
-    """Return the integer offset from argv[1] if present and valid, else None."""
-    if len(sys.argv) < 2:
-        return None
-    try:
-        return int(sys.argv[1])
-    except ValueError:
-        return None
+STORES = ("notion", "table")
 
 def get_adjusted_date(timedelta_value: Optional[int] = None) -> datetime:
     """Return the adjusted date for processing (cached after first call)."""
@@ -36,16 +39,13 @@ def get_adjusted_date(timedelta_value: Optional[int] = None) -> datetime:
 
     current_date = datetime.now()
     if timedelta_value is None:
-        cli_value = _cli_timedelta()
-        if cli_value is not None:
-            timedelta_value = cli_value
-            _NON_INTERACTIVE = True
-        else:
-            raw = input("📅 Enter an integer number to apply a timedelta to the current date (default is 0): ")
-            try:
-                timedelta_value = int(raw)
-            except ValueError:
-                timedelta_value = 0
+        raw = input("📅 Enter an integer number to apply a timedelta to the current date (default is 0): ")
+        try:
+            timedelta_value = int(raw)
+        except ValueError:
+            timedelta_value = 0
+    else:
+        _NON_INTERACTIVE = True
 
     _ADJUSTED_DATE = current_date + timedelta(days=timedelta_value)
     return _ADJUSTED_DATE
@@ -200,113 +200,143 @@ def _open_folder_in_explorer(folder_path: str) -> None:
     os.startfile(path)
 
 
-def process_journal_consolidated(config: dict[str, Any]) -> Optional[str]:
-    """Process Notion journal entries and write consolidated output file. Returns output path or None."""
-    current_date = get_adjusted_date()
-    start_date, end_date = calculate_week_range(current_date)
-
-    logger.info(
-        "📅 Date range: %s to %s",
-        start_date.strftime("%Y-%m-%d"),
-        end_date.strftime("%Y-%m-%d"),
-    )
-    
-    headers = notion_utils.build_notion_headers(notion_utils.require_notion_api_token())
-
+def read_journal(config: dict[str, Any], store: str, start_date: datetime, end_date: datetime) -> list[dict[str, Any]]:
+    """The week's entries from one store, in the same form from either."""
     database_id = config["input"]["database_id"]
     date_property = config["input"].get("date_property", "Date")
-    
-    pages = query_notion_database(database_id, headers, start_date, end_date, date_property)
+    if store == "table":
+        return journal_table.query_journal_table(database_id, start_date, end_date, date_property)
+    headers = notion_utils.build_notion_headers(notion_utils.require_notion_api_token())
+    return query_notion_database(database_id, headers, start_date, end_date, date_property)
 
-    logger.info("📊 Retrieved %s journal entries for date range", len(pages))
 
+def build_sections(config: dict[str, Any], pages: list[dict[str, Any]]) -> list[tuple[str, str, str]]:
+    """The (title, description, text) of every section that has data, in the config's order."""
+    sections = []
+    for field in config["fields"]:
+        title = field.get("section_title", field["name"].upper())
+        logger.info("🔄 Processing field: %s", title)
+        text = process_field_from_pages(pages, field)
+        if text:
+            sections.append((title, field.get("description", ""), text))
+        else:
+            logger.warning("⚠️ No data found for field: %s", title)
+
+    if config.get("checkboxes"):
+        logger.info("🔄 Processing checkboxes")
+        text = process_checkboxes_from_pages(pages, config["checkboxes"])
+        if text:
+            sections.append(("DAILY PRACTICES", "Days practiced this week", text))
+    return sections
+
+
+def build_export(sections: list[tuple[str, str, str]], start_date: datetime, end_date: datetime) -> str:
+    """The whole text of the week's file."""
+    lines = [
+        "=" * 80,
+        f"WEEKLY JOURNAL SUMMARY - WEEK # {start_date.isocalendar()[1]}",
+        f"Period: {start_date.strftime('%Y-%m-%d')} to {end_date.strftime('%Y-%m-%d')}",
+        "=" * 80,
+        "",
+    ]
+    for title, description, text in sections:
+        lines += ["-" * 80, title]
+        if description:
+            lines.append(f"({description})")
+        lines += ["-" * 80, text, ""]
+    return "\n".join(lines)
+
+
+def process_journal_consolidated(config: dict[str, Any], store: str = "notion") -> Optional[str]:
+    """Write the week's consolidated file from one store. Returns its path, or None without entries."""
+    start_date, end_date = calculate_week_range(get_adjusted_date())
+    logger.info("📅 Date range: %s to %s", start_date.strftime("%Y-%m-%d"), end_date.strftime("%Y-%m-%d"))
+
+    pages = read_journal(config, store, start_date, end_date)
+    logger.info("📊 Retrieved %s journal entries for date range from the %s store", len(pages), store)
     if not pages:
         logger.warning("⚠️ No entries found for this date range")
         return None
 
-    output_sections = []
-    week_number = start_date.isocalendar()[1]
-
-    output_sections.append("=" * 80)
-    output_sections.append(f"WEEKLY JOURNAL SUMMARY - WEEK # {week_number}")
-    output_sections.append(f"Period: {start_date.strftime('%Y-%m-%d')} to {end_date.strftime('%Y-%m-%d')}")
-    output_sections.append("=" * 80)
-    output_sections.append("")
-
-    for field in config["fields"]:
-        section_title = field.get("section_title", field["name"].upper())
-        description = field.get("description", "")
-        
-        logger.info("🔄 Processing field: %s", section_title)
-
-        field_data = process_field_from_pages(pages, field)
-
-        if field_data:
-            output_sections.append("-" * 80)
-            output_sections.append(f"{section_title}")
-            if description:
-                output_sections.append(f"({description})")
-            output_sections.append("-" * 80)
-            output_sections.append(field_data)
-            output_sections.append("")
-        else:
-            logger.warning("⚠️ No data found for field: %s", section_title)
-
-    if config.get("checkboxes"):
-        logger.info("🔄 Processing checkboxes")
-        checkbox_data = process_checkboxes_from_pages(pages, config['checkboxes'])
-        
-        if checkbox_data:
-            output_sections.append("-" * 80)
-            output_sections.append("DAILY PRACTICES")
-            output_sections.append("(Days practiced this week)")
-            output_sections.append("-" * 80)
-            output_sections.append(checkbox_data)
-            output_sections.append("")
-
-    consolidated_output = "\n".join(output_sections)
-
+    consolidated_output = build_export(build_sections(config, pages), start_date, end_date)
     output_dir = config["output"]["directory"]
-    filename_pattern = config["output"]["filename_pattern"]
-    output_filename = filename_pattern.format(
+    output_filename = config["output"]["filename_pattern"].format(
         start_date=start_date.strftime('%Y-%m-%d'),
         end_date=end_date.strftime('%Y-%m-%d')
     )
-    
-    # Ensure output directory exists
     runtime_files.make_dirs(output_dir)
-    
+
     # security-exempt: the folder and file name pattern come from the operator's own config file, not from a caller
     output_path = os.path.join(output_dir, output_filename)
     logger.info("📝 Writing consolidated output: %s", output_filename)
-
     with runtime_files.open_for_write(output_path, "w", encoding="utf-8") as f:
         f.write(consolidated_output)
 
     logger.info("✅ Saved: %s", output_path)
     logger.info("📄 Total characters: %s", len(consolidated_output))
-
     if not _NON_INTERACTIVE:
         _open_folder_in_explorer(output_dir)
-
     return output_path
 
-if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(message)s",
-    )
 
-    config_path = os.path.join(os.path.dirname(__file__), "journal_automation.json")
+def check_stores(config: dict[str, Any]) -> int:
+    """Build the week from both stores and compare. 0 equal, 1 different, 2 not confirmed."""
+    start_date, end_date = calculate_week_range(get_adjusted_date())
+    period = f"{start_date.strftime('%Y-%m-%d')} to {end_date.strftime('%Y-%m-%d')}"
+    found = {}
+    for store in STORES:
+        try:
+            found[store] = read_journal(config, store, start_date, end_date)
+        except (journal_table.TableNotAvailable, requests.exceptions.RequestException, ValueError) as exc:
+            logger.error("❌ %s: not confirmed, the %s store gave no answer: %s", period, store, exc)
+            return 2
+    counts = {store: len(pages) for store, pages in found.items()}
+    if not any(counts.values()):
+        logger.warning("⚠️ %s: not confirmed, neither store has an entry", period)
+        return 2
+
+    sections = {store: build_sections(config, pages) for store, pages in found.items()}
+    one, other = (build_export(sections[store], start_date, end_date) for store in STORES)
+    if one == other and len(set(counts.values())) == 1:
+        logger.info("✅ %s: equal, %s entries in each store, %s characters", period, counts["notion"], len(one))
+        return 0
+    texts = [{title: text for title, _, text in sections[store]} for store in STORES]
+    differing = [title for title in {**texts[0], **texts[1]} if texts[0].get(title) != texts[1].get(title)]
+    logger.warning("⚠️ %s: different, entries %s, sections %s", period, counts, differing)
+    return 1
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    """The command line; a negative offset such as -7 is a number and not an option."""
+    parser = argparse.ArgumentParser(description="Weekly consolidated journal export.")
+    parser.add_argument("offset", nargs="?", type=int, help="days added to today; asked for when left out")
+    parser.add_argument("--store", choices=STORES, help="the store to read, instead of the config's")
+    parser.add_argument("--check", action="store_true", help="compare the export of both stores and write nothing")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str]) -> int:
+    args = parse_args(argv)
     logger.info("📂 Loading configuration...")
-    config = load_json_config(config_path)
+    config = load_json_config(os.path.join(os.path.dirname(__file__), "journal_automation.json"))
+    get_adjusted_date(args.offset)
+    if args.check:
+        return check_stores(config)
 
+    store = args.store or config["input"].get("store", "notion")
+    if store not in STORES:
+        raise ValueError(f"input.store is {store!r}; it must be one of {STORES}")
     logger.info("🚀 Processing journal entries...")
-    output_path = process_journal_consolidated(config)
-
+    output_path = process_journal_consolidated(config, store)
     if output_path:
         logger.info("✅ Journal processing completed!")
         logger.info("📁 Output file: %s", output_path)
         logger.info("💡 Tip: You can now use this consolidated file to prompt an LLM for weekly summary.")
     else:
         logger.warning("⚠️ No output generated (no entries found)")
+    return 0
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    sys.exit(main(sys.argv[1:]))

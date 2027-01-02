@@ -2,7 +2,8 @@
   "description": "Configuration for journal automation - processes Notion journal database exports",
   "input": {
     "database_id": "884de9f611464ca69e6028a6cbbafc00",
-    "date_property": "Date"
+    "date_property": "Date",
+    "store": "notion"
   },
   "output": {
     "directory": "C://path//to//journal-output//",
