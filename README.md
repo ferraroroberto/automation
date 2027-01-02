@@ -101,6 +101,8 @@ A deterministic poller (no LLM) that checks every 15 minutes for a free parking 
 
 ### 📚 Notion Integration (`tools/notion/`)
 
+Which of these read the local data service and which are to be retired: [`tools/notion/README.md`](tools/notion/README.md).
+
 **Database Management**
 - **`build_newsletter.py`** - Newsletter builder from Notion articles — see [`tools/notion/build_newsletter.md`](tools/notion/build_newsletter.md)
 - **`notion_databases_dump.py`** - Export Notion databases to Excel
@@ -109,7 +111,7 @@ A deterministic poller (no LLM) that checks every 15 minutes for a free parking 
 - **`notion_databases_add_editorial.py`** - Add editorial calendar rows (one day per date) to a Notion database — see [`tools/notion/notion_databases_add_editorial.md`](tools/notion/notion_databases_add_editorial.md)
 - **`notion_databases_editorial.py`** - Local Excel-to-Excel refresh of the editorial-calendar workbook (no Notion API calls) — see [`tools/notion/notion_databases_editorial.md`](tools/notion/notion_databases_editorial.md)
 - **`notion_excel_sync.py`** - Push rows from an Excel workbook into a Notion database as new pages — see [`tools/notion/notion_excel_sync.md`](tools/notion/notion_excel_sync.md)
-- **`sample_illustrations.py`** - Sample illustrations from a Notion database — see [`tools/notion/sample_illustrations.md`](tools/notion/sample_illustrations.md)
+- **`sample_illustrations.py`** - One illustration per visual type, from the local illustration tables — see [`tools/notion/sample_illustrations.md`](tools/notion/sample_illustrations.md)
 - **`articles_sync/`** - Notion articles sync and incremental sync — see [`tools/notion/articles_sync/notion_articles_sync_readme.md`](tools/notion/articles_sync/notion_articles_sync_readme.md)
 
 **Content Processing**

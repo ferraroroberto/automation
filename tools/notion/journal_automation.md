@@ -313,7 +313,7 @@ Each checkbox supports:
 ## 📁 Files
 
 - `journal_automation.py` - Main script
-- `journal_table.py` - Reads the week from the local table
+- `journal_table.py`, `local_tables.py` - Read the week from the local table
 - `journal_automation.json` - Configuration file
 - `journal_automation.bat` - Windows launcher
 - `journal_automation.md` - This documentation

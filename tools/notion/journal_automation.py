@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 import journal_table
+import local_tables
 import requests
 import utils as notion_utils
 from utils import load_json_config
@@ -287,7 +288,7 @@ def check_stores(config: dict[str, Any]) -> int:
     for store in STORES:
         try:
             found[store] = read_journal(config, store, start_date, end_date)
-        except (journal_table.TableNotAvailable, requests.exceptions.RequestException, ValueError) as exc:
+        except (local_tables.TableNotAvailable, requests.exceptions.RequestException, ValueError) as exc:
             logger.error("❌ %s: not confirmed, the %s store gave no answer: %s", period, store, exc)
             return 2
     counts = {store: len(pages) for store, pages in found.items()}
