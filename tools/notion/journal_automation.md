@@ -39,6 +39,24 @@ When prompted, enter a number to adjust the date:
 - `-7` = one week ago
 - `7` = next week
 
+The same number can be given on the command line, which also leaves the output folder closed: `journal_automation.py -7`.
+
+### Two stores
+
+The journal can be read from the Notion database or from a local table that holds the same rows behind its own API. `input.store` in the config is `notion` (the default) or `table`; `--store` overrides it for one run.
+
+```bash
+# The previous week from the local table
+..\..\.venv\Scripts\python.exe journal_automation.py 0 --store table
+
+# Build the week from both and compare them; writes no file and prints no journal text
+..\..\.venv\Scripts\python.exe journal_automation.py 0 --check
+```
+
+`--check` exits 0 when both exports are equal, 1 when they differ (it names the sections) and 2 when it could not confirm, because a store gave no answer or neither has an entry.
+
+The table needs `FLEET_DATABASE_URL` and `FLEET_DATABASE_TOKEN` in `.env`, and the service's client module in this repo's `.venv`: `.\.venv\Scripts\python.exe -m pip install <checkout of the service>`.
+
 ### Example Output
 
 ```
@@ -295,6 +313,7 @@ Each checkbox supports:
 ## 📁 Files
 
 - `journal_automation.py` - Main script
+- `journal_table.py` - Reads the week from the local table
 - `journal_automation.json` - Configuration file
 - `journal_automation.bat` - Windows launcher
 - `journal_automation.md` - This documentation
