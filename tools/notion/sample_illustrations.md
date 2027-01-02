@@ -121,5 +121,5 @@ Wrote XLS: …\inspiration samples\samples_index.xlsx (502 rows)
 ## Patterns reused from the rest of the project
 
 - Reading a local table ([local_tables.py](./local_tables.py)) — shared with the weekly journal export.
-- Property extraction (title / relation / multi_select / select) — same shapes as [articles_sync/notion_articles_sync.py](./articles_sync/notion_articles_sync.py) `extract_property`.
-- XLS writing via `pd.to_excel(..., engine='openpyxl')` — consistent with the other Notion-to-Excel scripts in the folder.
+- Property extraction (title / relation / multi_select / select) — the shared helpers in [utils.py](./utils.py).
+- XLS writing via `pd.to_excel(..., engine='openpyxl')` — the format the other spreadsheet tools here write.

@@ -35,7 +35,6 @@ text_expander_config.json
 *.log
 
 # local variables
-tools/notion/articles_sync/notion_articles_sync_last_time.txt
 
 # cache
 __pycache__
@@ -45,7 +44,6 @@ __pycache__
 
 # temporary files
 tools/system/foldersearcher/folder_structure.txt
-tools/notion/build_newsletter.html
 tools/system/textexpander/text_expander_config.json
 tmp*
 

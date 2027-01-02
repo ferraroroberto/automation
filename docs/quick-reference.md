@@ -10,7 +10,6 @@ A set of independent Python tools for one Windows user: media handling, Notion, 
 | Weekly Photos album | app-launcher job, Saturday morning, through `tools\google\run_photos_weekly_album.bat` | builds and shares the week's album and drafts the email, then exits ([doc](../tools/google/photos_weekly_album.md)) |
 | Copilot key remap | Scheduled Task `RemapCopilotKey`, at logon | keeps running and rewrites the Copilot key to Ctrl ([doc](../tools/system/copilot_remap/README.md)) |
 | HWiNFO restart | an external scheduler | restarts HWiNFO64 once, then exits ([doc](../tools/system/README.md)) |
-| Notion articles sync | `tools\notion\articles_sync\notion_articles_sync.bat` | keeps running and syncs every 5 minutes until stopped ([doc](../tools/notion/articles_sync/notion_articles_sync_readme.md)) |
 | Text expander | `tools\system\textexpander\run_text_expander.bat` | stays in the tray ([doc](../tools/system/textexpander/README_Text_Expander.md)) |
 | Profile dashboard | `tools\linkedin\profiles_data_extractor\common\main.bat` | serves the Streamlit pages in the browser ([doc](../tools/linkedin/profiles_data_extractor/README.md)) |
 
@@ -36,7 +35,6 @@ No other tool listens on a port.
 | Parking sign-in | `tools\parking\.browser-profile\` (`PARKING_PROFILE_DIR` moves it) | yes |
 | Photos sign-in | `%USERPROFILE%\.photos-weekly-album-profile` | yes |
 | Outlook sign-in | `%USERPROFILE%\.outlook-web-drafts-profile` (`OUTLOOK_WEB_PROFILE_DIR` moves it) | yes |
-| Notion sync position | `tools\notion\articles_sync\notion_articles_sync_last_time.txt` | yes |
 
 To update: `git pull`, then `& .\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
 

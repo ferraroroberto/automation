@@ -25,7 +25,7 @@ py -3 -m venv .venv
 ```
 
 - **Check:** `& .\.venv\Scripts\python.exe -m pip check` prints `No broken requirements found.`
-- **If it fails:** read the first `ERROR:` line of the install. A download error is usually the network (one package, the spaCy English model, comes from GitHub rather than PyPI); run the install line again.
+- **If it fails:** read the first `ERROR:` line of the install. A download error is usually the network (two packages, the fleet's own helpers and checks, come from GitHub rather than PyPI); run the install line again.
 
 ## 3. Configure
 

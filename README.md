@@ -101,22 +101,12 @@ A deterministic poller (no LLM) that checks every 15 minutes for a free parking 
 
 ### 📚 Notion Integration (`tools/notion/`)
 
-Which of these read the local data service and which are to be retired: [`tools/notion/README.md`](tools/notion/README.md).
+Where each of these reads its data: [`tools/notion/README.md`](tools/notion/README.md).
 
 **Database Management**
-- **`build_newsletter.py`** - Newsletter builder from Notion articles — see [`tools/notion/build_newsletter.md`](tools/notion/build_newsletter.md)
-- **`notion_databases_dump.py`** - Export Notion databases to Excel
-- **`notion_databases_query.py`** - List every database the integration can see and export name/id/url to Excel — see [`tools/notion/notion_databases_query.md`](tools/notion/notion_databases_query.md)
-- **`notion_databases_clean.py`** - Apply per-column extract/keep/rename/reorder rules to dumped databases — see [`tools/notion/notion_databases_clean.md`](tools/notion/notion_databases_clean.md)
-- **`notion_databases_add_editorial.py`** - Add editorial calendar rows (one day per date) to a Notion database — see [`tools/notion/notion_databases_add_editorial.md`](tools/notion/notion_databases_add_editorial.md)
-- **`notion_databases_editorial.py`** - Local Excel-to-Excel refresh of the editorial-calendar workbook (no Notion API calls) — see [`tools/notion/notion_databases_editorial.md`](tools/notion/notion_databases_editorial.md)
-- **`notion_excel_sync.py`** - Push rows from an Excel workbook into a Notion database as new pages — see [`tools/notion/notion_excel_sync.md`](tools/notion/notion_excel_sync.md)
 - **`sample_illustrations.py`** - One illustration per visual type, from the local illustration tables — see [`tools/notion/sample_illustrations.md`](tools/notion/sample_illustrations.md)
-- **`articles_sync/`** - Notion articles sync and incremental sync — see [`tools/notion/articles_sync/notion_articles_sync_readme.md`](tools/notion/articles_sync/notion_articles_sync_readme.md)
 
 **Content Processing**
-- **`normalize_names.py`** - Name normalization and standardization — see [`tools/notion/normalize_names.md`](tools/notion/normalize_names.md)
-- **`normalize_url.py`** - Strip tracking params from URLs in a Notion database — see [`tools/notion/normalize_url.md`](tools/notion/normalize_url.md)
 - **`todoist_migration.py`** - Transform a folder of Todoist CSV exports into a consolidated Excel workbook — see [`tools/notion/todoist_migration.md`](tools/notion/todoist_migration.md)
 - **`journal_automation.py`** - Automated journal entry creation — see [`tools/notion/journal_automation.md`](tools/notion/journal_automation.md)
 
@@ -204,15 +194,6 @@ To install and run, follow [Start here](docs/start-here.md); how the tools work 
 tools/video/screen_recorder.bat
 ```
 
-### **Notion Newsletter Building**
-```bash
-# Build newsletter from Notion articles (writes tools/notion/build_newsletter.html, opens browser,
-# then prompts for must-read 1/2/3 and copies the ordered title line to the clipboard)
-.\.venv\Scripts\python.exe tools/notion/build_newsletter.py --newsletter 057 --config tools/notion/build_newsletter.json
-```
-
-Details: [`tools/notion/build_newsletter.md`](tools/notion/build_newsletter.md).
-
 ## ⚙️ Configuration
 
 ### **Environment Variables**
@@ -221,7 +202,6 @@ Details: [`tools/notion/build_newsletter.md`](tools/notion/build_newsletter.md).
 ### **JSON Configuration Files**
 Most modules use JSON configuration files for flexible settings. A config that holds machine-local paths is gitignored and tracked only as a `<name>.json.sample` template — copy the `.sample` next to it (dropping the `.sample` suffix) and edit the paths for your machine:
 - `illustrations_formatter_config.json` - Illustration formatting options (local; template `illustrations_formatter_config.json.sample`)
-- `build_newsletter.json` - Newsletter configuration
 - `cleaning_patterns.json` - Text cleaning patterns
 
 ## 🔧 Dependencies
@@ -232,7 +212,6 @@ Most modules use JSON configuration files for flexible settings. A config that h
 - **Video**: `opencv-python`, `mss`, `pyautogui`
 - **PDF**: `pypdf`, `openpyxl`
 - **Data**: `pandas`, `numpy`
-- **Notion**: `notion-client`
 - **Windows**: `pywin32`
 
 ### **System Requirements**
