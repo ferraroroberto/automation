@@ -426,4 +426,5 @@ unit         = ["tests"]
 # in the folders named here, to .ratchets/design-lint.json.
 [design_lint_ratchet]
 enabled   = true
+baseline  = ".ratchets/design-lint.json"
 streamlit = ["tools/linkedin/profiles_data_extractor/common"]
